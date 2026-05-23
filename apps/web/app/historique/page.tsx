@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { historiqueHero, historiqueIntro, historiqueYears } from "../../content/historique";
+import {
+  historiqueHero,
+  historiqueIntro,
+  historiqueYears,
+} from "../../content/historique";
 import { HistoriquePdfCallout } from "./historique-pdf-callout";
 import { HistoriqueTimeline } from "./historique-timeline";
 import { HistoriqueToc } from "./historique-toc";
@@ -28,7 +32,10 @@ export default function Historique() {
         </p>
       </header>
 
-      <article lang="mg" className="max-w-3xl pb-16 max-[700px]:max-w-none max-[700px]:pb-10">
+      <article
+        lang="mg"
+        className="max-w-3xl pb-16 max-[700px]:max-w-none max-[700px]:pb-10"
+      >
         <p className={`${proseBody} mb-6 text-[var(--foreground)] max-[700px]:mb-5`}>
           {historiqueIntro}
         </p>

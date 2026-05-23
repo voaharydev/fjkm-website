@@ -59,7 +59,9 @@ export function HistoriquePdfCallout() {
               <span className="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--foreground)]">
                 PDF
               </span>
-              <span className="text-xs text-[var(--muted)]">~{historiquePdf.fileSize}</span>
+              <span className="text-xs text-[var(--muted)]">
+                ~{historiquePdf.fileSize}
+              </span>
             </div>
             <h2
               id="historique-pdf-title"
@@ -67,7 +69,9 @@ export function HistoriquePdfCallout() {
             >
               {historiquePdf.title}
             </h2>
-            <p className="text-sm text-[var(--muted)]">{historiquePdf.documentTitle}</p>
+            <p className="text-sm text-[var(--muted)]">
+              {historiquePdf.documentTitle}
+            </p>
           </div>
 
           <p className="hyphens-auto break-words text-justify text-base leading-7 text-[var(--foreground)] [overflow-wrap:anywhere]">
