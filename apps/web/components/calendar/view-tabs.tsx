@@ -5,13 +5,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { cn } from "@/lib/utils";
 import { useCalendar } from "@/components/calendar/calendar-context";
-import {
-  CalendarRange,
-  List,
-  Columns,
-  Grid3X3,
-  Grid2X2,
-} from "lucide-react";
+import { CalendarRange, List, Columns, Grid3X3, Grid2X2 } from "lucide-react";
 import { TCalendarView } from "@/components/calendar/types";
 import { memo } from "react";
 

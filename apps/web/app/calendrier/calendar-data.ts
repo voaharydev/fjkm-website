@@ -1,11 +1,4 @@
-import {
-  addDays,
-  endOfMonth,
-  endOfWeek,
-  isSameMonth,
-  startOfMonth,
-  startOfWeek,
-} from "date-fns";
+import { addDays, endOfMonth, endOfWeek, isSameMonth, startOfMonth, startOfWeek } from "date-fns";
 
 export type CalendarEvent = {
   color: "blue" | "green" | "orange" | "purple" | "rose";

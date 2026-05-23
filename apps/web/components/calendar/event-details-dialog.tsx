@@ -53,9 +53,7 @@ export function EventDetailsDialog({ event, children }: IProps) {
               <User className="mt-1 size-4 shrink-0 text-muted-foreground" />
               <div>
                 <p className="text-sm font-medium">Responsible</p>
-                <p className="text-sm text-muted-foreground">
-                  {event.user.name}
-                </p>
+                <p className="text-sm text-muted-foreground">{event.user.name}</p>
               </div>
             </div>
 
@@ -87,9 +85,7 @@ export function EventDetailsDialog({ event, children }: IProps) {
               <Text className="mt-1 size-4 shrink-0 text-muted-foreground" />
               <div>
                 <p className="text-sm font-medium">Description</p>
-                <p className="text-sm text-muted-foreground">
-                  {event.description}
-                </p>
+                <p className="text-sm text-muted-foreground">{event.description}</p>
               </div>
             </div>
           </div>

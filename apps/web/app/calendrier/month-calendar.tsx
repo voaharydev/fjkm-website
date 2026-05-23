@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  addMonths,
-  format,
-  isSameDay,
-  isSameMonth,
-  subMonths,
-} from "date-fns";
+import { addMonths, format, isSameDay, isSameMonth, subMonths } from "date-fns";
 import { fr } from "date-fns/locale";
 import { useMemo, useState } from "react";
 import type { CalendarEvent } from "./calendar-data";

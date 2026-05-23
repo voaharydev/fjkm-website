@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from "next/image";
 
 export default function Home() {
   return (
@@ -78,19 +78,26 @@ export default function Home() {
           <p className="italic font-semibold">Ry Havana,</p>
 
           <p>
-            &ldquo;Fiadanana anie ho anao, ary fiadanana ho amin&apos;ny ankohonanao, ary fiadanana ho amin&apos;izay anananao rehetra&rdquo;. (I Sam 25.6 b); izany no firariantsoa tonononay aminao izay mitsidika ity tranokalan&apos;ny Fiangonana FJKM Kebeka – KANADA.
+            &ldquo;Fiadanana anie ho anao, ary fiadanana ho amin&apos;ny ankohonanao, ary fiadanana
+            ho amin&apos;izay anananao rehetra&rdquo;. (I Sam 25.6 b); izany no firariantsoa
+            tonononay aminao izay mitsidika ity tranokalan&apos;ny Fiangonana FJKM Kebeka – KANADA.
           </p>
 
           <p>
-            Araka ny baikon&apos;i Jesoa Kristy dia ny hitory ny Filazantsara amin&apos;ny olona rehetra sy ny olona manontolo maneran-tany no tanjona mba hahatonga an&apos;izao tontolo izao handray ny famonjena.
+            Araka ny baikon&apos;i Jesoa Kristy dia ny hitory ny Filazantsara amin&apos;ny olona
+            rehetra sy ny olona manontolo maneran-tany no tanjona mba hahatonga an&apos;izao tontolo
+            izao handray ny famonjena.
           </p>
 
           <p>
-            Natao izao tranokala izao noho izany, ho fampaherezana, ho fampianarana, ho fanitsiana izay diso.
+            Natao izao tranokala izao noho izany, ho fampaherezana, ho fampianarana, ho fanitsiana
+            izay diso.
           </p>
 
           <p>
-            Izany ezaka izany dia manomboka eto Kebeka manerana an&apos;i KANADA, ary hatrany amin&apos;ny faran&apos;ny tany mihintsy, ka ho tena Filazantsara, manova ny tantara tokoa no ho hita sy ho tsapa ary hiainan&apos;ny isambatan&apos;olona.
+            Izany ezaka izany dia manomboka eto Kebeka manerana an&apos;i KANADA, ary hatrany
+            amin&apos;ny faran&apos;ny tany mihintsy, ka ho tena Filazantsara, manova ny tantara
+            tokoa no ho hita sy ho tsapa ary hiainan&apos;ny isambatan&apos;olona.
           </p>
 
           <p>Mazotoa manaraka ny tranokalantsika Tompoko.</p>

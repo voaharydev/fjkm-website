@@ -107,8 +107,8 @@ export default function Branches() {
           Sampana
         </h1>
         <p className="max-w-2xl text-base leading-7 text-[var(--muted)]">
-          Ireo sampana, fikambanana ary voamiera mandrafitra ny asa fanompoana
-          ato amin&apos;ny FJKM Quebec.
+          Ireo sampana, fikambanana ary voamiera mandrafitra ny asa fanompoana ato amin&apos;ny FJKM
+          Quebec.
         </p>
       </section>
 
@@ -116,9 +116,7 @@ export default function Branches() {
         {sections.map((section) => (
           <section className="grid gap-4" key={section.title}>
             <div className="flex items-end justify-between gap-4 border-b border-[var(--border)] pb-3">
-              <h2 className="text-2xl font-extrabold text-[var(--foreground)]">
-                {section.title}
-              </h2>
+              <h2 className="text-2xl font-extrabold text-[var(--foreground)]">{section.title}</h2>
               <p className="text-sm font-semibold text-[var(--muted)]">
                 {section.items.length} vondrona
               </p>

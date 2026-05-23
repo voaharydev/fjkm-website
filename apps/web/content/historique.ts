@@ -17,8 +17,7 @@ export const historiqueSectionId = (year: string) => `taona-${year}`;
 
 export const historiqueHero = {
   eyebrow: "Tantaran'ny FJKM Québec",
-  subtitle:
-    "Vanin'andro manomboka tamin'ny 2007 ka hatramin'ny ankehitriny.",
+  subtitle: "Vanin'andro manomboka tamin'ny 2007 ka hatramin'ny ankehitriny.",
 };
 
 export const historiqueToc: HistoriqueTocEntry[] = [
@@ -164,7 +163,7 @@ export const historiqueYears: HistoriqueYear[] = [
       },
       {
         date: "Ny 1 juin 2014",
-        text: "Nanomboka ny Sekoly Alahady ho an'ny olondehibe izay hianarana ny boky \"Tokatrano sambatra\"",
+        text: 'Nanomboka ny Sekoly Alahady ho an\'ny olondehibe izay hianarana ny boky "Tokatrano sambatra"',
       },
       {
         date: "……………………….",

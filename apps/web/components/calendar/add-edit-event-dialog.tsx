@@ -46,12 +46,7 @@ interface IProps {
   event?: IEvent;
 }
 
-export function AddEditEventDialog({
-  children,
-  startDate,
-  startTime,
-  event,
-}: IProps) {
+export function AddEditEventDialog({ children, startDate, startTime, event }: IProps) {
   const { isOpen, onClose, onToggle } = useDisclosure();
   const { addEvent, updateEvent } = useCalendar();
   const isEditing = !!event;
@@ -140,18 +135,12 @@ export function AddEditEventDialog({
         <ModalHeader>
           <ModalTitle>{isEditing ? "Edit Event" : "Add New Event"}</ModalTitle>
           <ModalDescription>
-            {isEditing
-              ? "Modify your existing event."
-              : "Create a new event for your calendar."}
+            {isEditing ? "Modify your existing event." : "Create a new event for your calendar."}
           </ModalDescription>
         </ModalHeader>
 
         <Form {...form}>
-          <form
-            id="event-form"
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="grid gap-4 py-4"
-          >
+          <form id="event-form" onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 py-4">
             <FormField
               control={form.control}
               name="title"
@@ -175,16 +164,12 @@ export function AddEditEventDialog({
             <FormField
               control={form.control}
               name="startDate"
-              render={({ field }) => (
-                <DateTimePicker form={form} field={field} />
-              )}
+              render={({ field }) => <DateTimePicker form={form} field={field} />}
             />
             <FormField
               control={form.control}
               name="endDate"
-              render={({ field }) => (
-                <DateTimePicker form={form} field={field} />
-              )}
+              render={({ field }) => <DateTimePicker form={form} field={field} />}
             />
             <FormField
               control={form.control}
@@ -195,9 +180,7 @@ export function AddEditEventDialog({
                   <FormControl>
                     <Select value={field.value} onValueChange={field.onChange}>
                       <SelectTrigger
-                        className={`w-full ${
-                          fieldState.invalid ? "border-red-500" : ""
-                        }`}
+                        className={`w-full ${fieldState.invalid ? "border-red-500" : ""}`}
                       >
                         <SelectValue placeholder="Select a variant" />
                       </SelectTrigger>
