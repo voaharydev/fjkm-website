@@ -9,7 +9,7 @@ const navigation = [
   { href: "/", label: "Accueil" },
   { href: "/historique", label: "Historique" },
   { href: "/branches", label: "Branches" },
-  { href: "/calendrier", label: "Calendrier" },
+  { href: "/calendrier", label: "Alimanaka" },
 ];
 
 export function SiteHeader() {
