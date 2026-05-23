@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Google_Sans } from "next/font/google";
+import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import "./globals.css";
 
@@ -21,9 +22,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body className={`${googleSans.variable} bg-[var(--background)] text-[var(--foreground)]`}>
+      <body
+        className={`${googleSans.variable} bg-[var(--background)] pt-20 text-[var(--foreground)] [background-image:radial-gradient(circle_at_50%_-20%,color-mix(in_srgb,var(--primary)_12%,transparent),transparent_36rem)]`}
+      >
         <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

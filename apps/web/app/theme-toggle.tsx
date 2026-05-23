@@ -31,7 +31,7 @@ export function ThemeToggle() {
 
   return (
     <button
-      className="grid size-10 cursor-pointer place-items-center rounded-full border border-[var(--border)] bg-[var(--surface)] p-0 text-[var(--foreground)] hover:border-[var(--muted)]"
+      className="grid size-10 cursor-pointer place-items-center rounded-full bg-transparent p-0 text-[var(--foreground)] hover:bg-[var(--surface)]"
       type="button"
       aria-label="Basculer le mode sombre"
       aria-pressed={theme === "dark"}
