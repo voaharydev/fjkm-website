@@ -17,8 +17,8 @@ import {
 } from "@/components/ui/popover";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import { useCalendar } from "@/components/calendar-context";
-import type { TEventFormData } from "@/components/schemas";
+import { useCalendar } from "@/components/calendar/calendar-context";
+import type { TEventFormData } from "@/components/calendar/schemas";
 
 interface DatePickerProps {
   form: UseFormReturn<TEventFormData>;
