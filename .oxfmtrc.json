@@ -1,0 +1,10 @@
+{
+  "include": ["apps/**/*.{ts,tsx,js,jsx}", "packages/**/*.{ts,tsx,js,jsx,mjs}"],
+  "exclude": ["**/node_modules/**", "**/.next/**", "**/dist/**", "**/.turbo/**"],
+  "printWidth": 100,
+  "useTabs": false,
+  "tabWidth": 2,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "es5"
+}
