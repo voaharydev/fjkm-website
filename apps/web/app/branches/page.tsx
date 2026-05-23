@@ -1,4 +1,13 @@
-const sections = [
+import Link from "next/link";
+
+type BranchItem = {
+  code: string;
+  name: string;
+  shortName: string;
+  href?: string;
+};
+
+const sections: { title: string; items: BranchItem[] }[] = [
   {
     title: "Sampana",
     items: [
@@ -6,6 +15,7 @@ const sections = [
         code: "SSA",
         name: "Sampana Sekoly Alahady",
         shortName: "SSA",
+        href: "/branches/ssa",
       },
       {
         code: "SAF",
@@ -123,24 +133,45 @@ export default function Branches() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {section.items.map((item) => (
-                <article
-                  className="grid min-h-40 gap-5 rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm transition-colors hover:border-[var(--primary)]"
-                  key={`${section.title}-${item.code}`}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="grid size-12 place-items-center rounded-md bg-[var(--primary)] text-sm font-black text-[var(--primary-foreground)]">
-                      {item.code}
-                    </span>
-                    <span className="rounded-md bg-[var(--secondary)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[var(--secondary-foreground)]">
-                      {item.shortName}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold leading-snug text-[var(--card-foreground)]">
-                    {item.name}
-                  </h3>
-                </article>
-              ))}
+              {section.items.map((item) => {
+                const card = (
+                  <>
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="grid size-12 place-items-center rounded-md bg-[var(--primary)] text-sm font-black text-[var(--primary-foreground)]">
+                        {item.code}
+                      </span>
+                      <span className="rounded-md bg-[var(--secondary)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[var(--secondary-foreground)]">
+                        {item.shortName}
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold leading-snug text-[var(--card-foreground)]">
+                      {item.name}
+                    </h3>
+                    {item.href ? (
+                      <p className="text-sm font-semibold text-[var(--primary)]">
+                        Hamaky ny pejy →
+                      </p>
+                    ) : null}
+                  </>
+                );
+
+                const className =
+                  "grid min-h-40 gap-5 rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm transition-colors hover:border-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]";
+
+                return item.href ? (
+                  <Link
+                    className={className}
+                    href={item.href}
+                    key={`${section.title}-${item.code}`}
+                  >
+                    {card}
+                  </Link>
+                ) : (
+                  <article className={className} key={`${section.title}-${item.code}`}>
+                    {card}
+                  </article>
+                );
+              })}
             </div>
           </section>
         ))}

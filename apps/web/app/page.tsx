@@ -18,8 +18,12 @@ export default function Home() {
             FANOMPOAM-PIVAVAHANA MANARAKA
           </p>
           <div className="flex flex-col gap-1">
-            <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Lohahevitra ny volana</p>
-            <p className="text-2xl md:text-3xl font-bold text-[var(--foreground)]">May 2026: MIASA AO AMIN'NY MINO NY FANAHY MASINA</p>
+            <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">
+              Lohahevitra ny volana
+            </p>
+            <p className="text-2xl md:text-3xl font-bold text-[var(--foreground)]">
+              May 2026: MIASA AO AMIN&apos;NY MINO NY FANAHY MASINA
+            </p>
           </div>
         </div>
 
@@ -28,7 +32,9 @@ export default function Home() {
           <div className="flex flex-col gap-2 flex-1">
             <div className="flex items-center gap-3">
               <div className="w-1 h-8 bg-[var(--muted)] opacity-30 rounded-full"></div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Daty</p>
+              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">
+                Daty
+              </p>
             </div>
             <p className="text-lg font-bold text-[var(--foreground)]">Alahady 24 may 2026</p>
           </div>
@@ -37,7 +43,9 @@ export default function Home() {
           <div className="flex flex-col gap-2 flex-1">
             <div className="flex items-center gap-3">
               <div className="w-1 h-8 bg-[var(--muted)] opacity-30 rounded-full"></div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Ora</p>
+              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">
+                Ora
+              </p>
             </div>
             <p className="text-lg font-bold text-[var(--foreground)]">10:00 AM</p>
             <p className="text-sm text-[var(--foreground)] opacity-70">Ora Kebeka</p>
@@ -47,10 +55,14 @@ export default function Home() {
           <div className="flex flex-col gap-2 flex-1">
             <div className="flex items-center gap-3">
               <div className="w-1 h-8 bg-[var(--muted)] opacity-30 rounded-full"></div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Toerana</p>
+              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">
+                Toerana
+              </p>
             </div>
             <p className="text-lg font-bold text-[var(--foreground)]">Église De Saint-Etienne</p>
-            <p className="text-sm text-[var(--foreground)] opacity-70">4105 Route des rivières, Lévis, QC G6J 1J3</p>
+            <p className="text-sm text-[var(--foreground)] opacity-70">
+              4105 Route des rivières, Lévis, QC G6J 1J3
+            </p>
             <p className="text-sm text-[var(--foreground)] opacity-70">Kebeka, KANADA</p>
           </div>
         </div>
