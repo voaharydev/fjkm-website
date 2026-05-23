@@ -1,18 +1,12 @@
 import Image from "next/image";
+import { AccueilCarousel } from "@/components/accueil-carousel";
 
 export default function Home() {
   return (
-    <main className="mx-auto min-h-[calc(100svh-80px)] w-[min(1120px,calc(100%_-_32px))] py-16 max-[700px]:py-10">
-      <section className="flex flex-col gap-4 py-16 max-[700px]:py-10">
-        <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
-          PEJY FANDRAISANA
-        </p>
-        <h1 className="max-w-[680px] text-[clamp(36px,5vw,64px)] font-extrabold leading-none text-[var(--foreground)]">
-          Pejy fandraisana
-        </h1>
-      </section>
+    <main className="mx-auto min-h-[calc(100svh-80px)] w-[min(1120px,calc(100%_-_32px))] pb-16 pt-8 max-[700px]:pb-10 max-[700px]:pt-5">
+      <AccueilCarousel />
 
-      <section className="flex flex-col gap-8 py-12 max-[700px]:py-8 border-t border-[var(--muted)] pt-12">
+      <section className="flex flex-col gap-8 py-12 max-[700px]:py-8">
         <div className="flex flex-col gap-3">
           <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
             FANOMPOAM-PIVAVAHANA MANARAKA
@@ -68,12 +62,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="flex flex-col md:flex-row gap-8 py-12 max-[700px]:py-8">
+      <section className="flex flex-col md:flex-row gap-8 py-12 max-[700px]:py-8 border-t border-[var(--muted)] pt-12">
         {/* Photo du Pasteur */}
         <div className="flex-shrink-0 md:w-1/3">
           <Image
             src="/images/pasteur.png"
-            alt="Pasteur Rakotondrabe Andrianahardjdaona Ndrianja"
+            alt="Pasteur Rakotondrabe Andrianaharijaona Ndrianja"
             width={300}
             height={400}
             className="rounded-lg shadow-lg object-cover"
