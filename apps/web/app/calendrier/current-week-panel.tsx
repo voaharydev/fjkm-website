@@ -1,6 +1,7 @@
 import { format, isSameDay } from "date-fns";
 import { fr } from "date-fns/locale";
-import type { CalendarEvent } from "./calendar-data";
+import { parseLocalDateKey } from "@/lib/calendar/date-utils";
+import type { CalendarEvent } from "@/lib/calendar/types";
 import { eventDotClasses } from "./event-colors";
 
 type CurrentWeekPanelProps = {
@@ -20,7 +21,9 @@ export function CurrentWeekPanel({ days, events }: CurrentWeekPanelProps) {
 
       <div className="divide-y divide-[var(--calendar-border)]">
         {days.map((day) => {
-          const dayEvents = events.filter((event) => isSameDay(event.date, day));
+          const dayEvents = events.filter((event) =>
+            isSameDay(parseLocalDateKey(event.dateKey), day)
+          );
 
           return (
             <section className="py-3 first:pt-0 last:pb-0" key={day.toISOString()}>

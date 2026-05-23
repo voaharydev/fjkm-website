@@ -147,6 +147,32 @@ pnpm exec turbo link
 pnpm exec turbo link
 ```
 
+## Calendrier (Google Sheet)
+
+La page `/calendrier` lit les événements depuis un **Google Sheet publié** (export CSV public).
+
+### Configuration
+
+1. Copier `apps/web/.env.example` vers `apps/web/.env.local`
+2. Créer une feuille avec ces colonnes (ligne 1 = en-têtes) :
+
+| Colonne       | Obligatoire | Exemple                     |
+| ------------- | ----------- | --------------------------- |
+| `date`        | oui         | `2026-05-24`                |
+| `time`        | oui         | `10:00`                     |
+| `title`       | oui         | `Fotoam-pivavahana Alahady` |
+| `color`       | non         | `blue`                      |
+| `branch`      | non         | `SSA`                       |
+| `description` | non         | `…`                         |
+
+Couleurs acceptées : `blue`, `green`, `orange`, `purple`, `rose`.
+
+3. **Partager** la feuille : « Toute personne disposant du lien » en lecteur
+4. Copier l’ID depuis l’URL : `https://docs.google.com/spreadsheets/d/{GOOGLE_SHEET_ID}/edit`
+5. Renseigner `GOOGLE_SHEET_ID` (et `GOOGLE_SHEET_GID` si plusieurs onglets)
+
+Les données sont mises en cache côté serveur pendant 5 minutes.
+
 ## Useful Links
 
 Learn more about the power of Turborepo:

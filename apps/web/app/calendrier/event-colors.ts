@@ -1,4 +1,4 @@
-import type { CalendarEvent } from "./calendar-data";
+import type { CalendarEvent } from "@/lib/calendar/types";
 
 export const eventColorClasses: Record<CalendarEvent["color"], string> = {
   blue: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
