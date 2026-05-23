@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 type BranchItem = {
@@ -5,6 +6,8 @@ type BranchItem = {
   name: string;
   shortName: string;
   href?: string;
+  image?: string;
+  imageAlt?: string;
 };
 
 const sections: { title: string; items: BranchItem[] }[] = [
@@ -21,26 +24,36 @@ const sections: { title: string; items: BranchItem[] }[] = [
         code: "SAF",
         name: "Sampana Fifohazana",
         shortName: "SAFIF",
+        image: "/images/safif.png",
+        imageAlt: "Sampana Fifohazana (SAFIF)",
       },
       {
         code: "SAM",
         name: "Sampana Mpanazava sy Tily",
         shortName: "SAMPATI",
+        image: "/images/sampati.png",
+        imageAlt: "Sampana Mpanazava sy Tily (SAMPATI)",
       },
       {
         code: "DOR",
         name: "Sampana Dorkasy",
         shortName: "DORKASY",
+        image: "/images/dorkasy.jpg",
+        imageAlt: "Sampana Dorkasy (DORKASY)",
       },
       {
         code: "SLK",
         name: "Sampana Lehilahy Kristiana",
         shortName: "SLK",
+        image: "/images/slk.jpg",
+        imageAlt: "Sampana Lehilahy Kristiana (SLK)",
       },
       {
         code: "STK",
         name: "Sampana Tanora Kristiana",
         shortName: "STK",
+        image: "/images/stk.jpg",
+        imageAlt: "Sampana Tanora Kristiana (STK)",
       },
     ],
   },
@@ -56,6 +69,8 @@ const sections: { title: string; items: BranchItem[] }[] = [
         code: "AFF",
         name: "Asa sy Fitoriana ny Filazantsara",
         shortName: "AFF",
+        image: "/images/aff.png",
+        imageAlt: "Asa sy Fitoriana ny Filazantsara (AFF)",
       },
       {
         code: "FIM",
@@ -136,14 +151,31 @@ export default function Branches() {
               {section.items.map((item) => {
                 const card = (
                   <>
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="grid size-12 place-items-center rounded-md bg-[var(--primary)] text-sm font-black text-[var(--primary-foreground)]">
-                        {item.code}
-                      </span>
-                      <span className="rounded-md bg-[var(--secondary)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[var(--secondary-foreground)]">
-                        {item.shortName}
-                      </span>
-                    </div>
+                    {item.image ? (
+                      <div className="flex flex-col items-center gap-3">
+                        <div className="relative h-28 w-full max-w-[200px]">
+                          <Image
+                            src={item.image}
+                            alt={item.imageAlt ?? item.name}
+                            fill
+                            className="object-contain"
+                            sizes="200px"
+                          />
+                        </div>
+                        <span className="rounded-md bg-[var(--secondary)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[var(--secondary-foreground)]">
+                          {item.shortName}
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="flex items-start justify-between gap-4">
+                        <span className="grid size-12 place-items-center rounded-md bg-[var(--primary)] text-sm font-black text-[var(--primary-foreground)]">
+                          {item.code}
+                        </span>
+                        <span className="rounded-md bg-[var(--secondary)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[var(--secondary-foreground)]">
+                          {item.shortName}
+                        </span>
+                      </div>
+                    )}
                     <h3 className="text-xl font-bold leading-snug text-[var(--card-foreground)]">
                       {item.name}
                     </h3>
