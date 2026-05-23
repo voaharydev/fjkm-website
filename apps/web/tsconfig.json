@@ -1,5 +1,5 @@
 {
-  "extends": "@repo/typescript-config/nextjs.json",
+  "extends": "@fjkm-quebec/typescript-config/nextjs.json",
   "compilerOptions": {
     "plugins": [
       {
