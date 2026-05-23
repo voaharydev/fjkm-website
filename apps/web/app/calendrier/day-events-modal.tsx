@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
-import type { CalendarEvent } from "./calendar-data";
+import type { CalendarEvent } from "@/lib/calendar/types";
 import { eventDotClasses } from "./event-colors";
 
 type DayEventsModalProps = {
@@ -74,7 +74,9 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
                       />
                       <h3 className="truncate text-sm font-semibold">{event.title}</h3>
                     </div>
-                    <p className="mt-1 text-sm text-[var(--muted)]">Hetsika voalahatra</p>
+                    {event.description ? (
+                      <p className="mt-1 text-sm text-[var(--muted)]">{event.description}</p>
+                    ) : null}
                   </div>
                 </article>
               ))}

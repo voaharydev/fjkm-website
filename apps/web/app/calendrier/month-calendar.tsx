@@ -3,7 +3,8 @@
 import { addMonths, format, isSameDay, isSameMonth, subMonths } from "date-fns";
 import { fr } from "date-fns/locale";
 import { useMemo, useState } from "react";
-import type { CalendarEvent } from "./calendar-data";
+import { parseLocalDateKey } from "@/lib/calendar/date-utils";
+import type { CalendarEvent } from "@/lib/calendar/types";
 import { getMonthDays } from "./calendar-data";
 import { DayEventsModal } from "./day-events-modal";
 import { eventColorClasses } from "./event-colors";
@@ -20,7 +21,7 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
   const days = useMemo(() => getMonthDays(visibleMonth), [visibleMonth]);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const selectedDateEvents = selectedDate
-    ? events.filter((event) => isSameDay(event.date, selectedDate))
+    ? events.filter((event) => isSameDay(parseLocalDateKey(event.dateKey), selectedDate))
     : [];
 
   return (
@@ -76,7 +77,9 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
 
         <div className="grid min-w-[720px] grid-cols-7 sm:min-w-0">
           {days.map((day) => {
-            const dayEvents = events.filter((event) => isSameDay(event.date, day));
+            const dayEvents = events.filter((event) =>
+              isSameDay(parseLocalDateKey(event.dateKey), day)
+            );
             const isCurrentMonth = isSameMonth(day, visibleMonth);
 
             return (
