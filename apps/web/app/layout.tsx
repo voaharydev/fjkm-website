@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Google_Sans } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import "./globals.css";
@@ -25,9 +27,12 @@ export default function RootLayout({
       <body
         className={`${googleSans.variable} bg-[var(--background)] pt-20 text-[var(--foreground)] [background-image:radial-gradient(circle_at_50%_-20%,color-mix(in_srgb,var(--primary)_12%,transparent),transparent_36rem)]`}
       >
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+        <TooltipProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+          <Toaster />
+        </TooltipProvider>
       </body>
     </html>
   );
