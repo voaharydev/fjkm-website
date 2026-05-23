@@ -17,6 +17,11 @@
   --popover: #ffffff;
   --popover-foreground: #111827;
   --primary: #2563eb;
+  --site-header-height: 80px;
+  --historique-sticky-header-height: 44px;
+  --historique-scroll-offset: calc(
+    var(--site-header-height) + var(--historique-sticky-header-height)
+  );
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
   --secondary-foreground: #111827;
@@ -122,10 +127,14 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--historique-scroll-offset);
+}
+
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
 }
 
 body {
@@ -144,4 +153,10 @@ html[data-theme="light"] {
 
 html[data-theme="dark"] {
   color-scheme: dark;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --historique-sticky-header-height: 36px;
+  }
 }
