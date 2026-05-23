@@ -8,7 +8,7 @@ import { ThemeToggle } from "./theme-toggle";
 const navigation = [
   { href: "/", label: "Accueil" },
   { href: "/historique", label: "Historique" },
-  { href: "/branches", label: "Branches" },
+  { href: "/branches", label: "Sampana" },
   { href: "/calendrier", label: "Alimanaka" },
 ];
 
