@@ -76,22 +76,22 @@ export default function SekolyAlahadyPage() {
         <section className="grid gap-6">
           <h2 className={sectionTitle}>Verset / Adin&apos;ny teny</h2>
           <div className="grid gap-6 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 md:grid-cols-2 md:gap-8">
-          <BilingualColumn lang="fr" label="Français">
-            <blockquote className="border-l-4 border-[var(--primary)] pl-4">
-              <p className={`${proseBody} italic`}>&laquo; {ssaPage.verse.text.fr} &raquo;</p>
-              <footer className="mt-2 text-sm font-semibold text-[var(--muted)]">
-                {ssaPage.verse.reference.fr}
-              </footer>
-            </blockquote>
-          </BilingualColumn>
-          <BilingualColumn lang="mg" label="Malagasy">
-            <blockquote className="border-l-4 border-[var(--primary)] pl-4">
-              <p className={`${proseBody} italic`}>&laquo; {ssaPage.verse.text.mg} &raquo;</p>
-              <footer className="mt-2 text-sm font-semibold text-[var(--muted)]">
-                {ssaPage.verse.reference.mg}
-              </footer>
-            </blockquote>
-          </BilingualColumn>
+            <BilingualColumn lang="fr" label="Français">
+              <blockquote className="border-l-4 border-[var(--primary)] pl-4">
+                <p className={`${proseBody} italic`}>&laquo; {ssaPage.verse.text.fr} &raquo;</p>
+                <footer className="mt-2 text-sm font-semibold text-[var(--muted)]">
+                  {ssaPage.verse.reference.fr}
+                </footer>
+              </blockquote>
+            </BilingualColumn>
+            <BilingualColumn lang="mg" label="Malagasy">
+              <blockquote className="border-l-4 border-[var(--primary)] pl-4">
+                <p className={`${proseBody} italic`}>&laquo; {ssaPage.verse.text.mg} &raquo;</p>
+                <footer className="mt-2 text-sm font-semibold text-[var(--muted)]">
+                  {ssaPage.verse.reference.mg}
+                </footer>
+              </blockquote>
+            </BilingualColumn>
           </div>
         </section>
 
