@@ -12,30 +12,45 @@ export default function Home() {
         </h1>
       </section>
 
-      <section className="flex flex-col gap-6 py-12 max-[700px]:py-8 border-t border-[var(--muted)] pt-12">
-        <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
-          FANOMPOAM-PIVAVAHANA MANARAKA
-        </p>
-        
-        <div className="flex flex-col gap-2 p-6 bg-gradient-to-r from-[var(--muted)] via-[var(--muted)] to-[var(--muted)] bg-opacity-5 rounded-lg border border-[var(--muted)] border-opacity-20">
-          <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Lohahevitra ny volana</p>
-          <p className="text-lg font-bold text-[var(--foreground)]">May 2026: MIASA AO AMIN'NY MINO NY FANAHY MASINA</p>
+      <section className="flex flex-col gap-8 py-12 max-[700px]:py-8 border-t border-[var(--muted)] pt-12">
+        <div className="flex flex-col gap-3">
+          <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
+            FANOMPOAM-PIVAVAHANA MANARAKA
+          </p>
+          <div className="flex flex-col gap-1">
+            <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Lohahevitra ny volana</p>
+            <p className="text-2xl md:text-3xl font-bold text-[var(--foreground)]">May 2026: MIASA AO AMIN'NY MINO NY FANAHY MASINA</p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="flex flex-col gap-2 p-6 bg-[var(--muted)] bg-opacity-10 rounded-lg">
-            <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Daty</p>
-            <p className="text-xl font-bold text-[var(--foreground)]">Alahady 24 may 2026</p>
-            <p className="text-sm text-[var(--foreground)] opacity-70"></p>
+        <div className="flex flex-col md:flex-row gap-8 md:items-start md:gap-12">
+          {/* Date */}
+          <div className="flex flex-col gap-2 flex-1">
+            <div className="flex items-center gap-3">
+              <div className="w-1 h-8 bg-[var(--muted)] opacity-30 rounded-full"></div>
+              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Daty</p>
+            </div>
+            <p className="text-lg font-bold text-[var(--foreground)]">Alahady 24 may 2026</p>
           </div>
-          <div className="flex flex-col gap-2 p-6 bg-[var(--muted)] bg-opacity-10 rounded-lg">
-            <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Ora</p>
-            <p className="text-xl font-bold text-[var(--foreground)]">10:00 AM</p>
+
+          {/* Time */}
+          <div className="flex flex-col gap-2 flex-1">
+            <div className="flex items-center gap-3">
+              <div className="w-1 h-8 bg-[var(--muted)] opacity-30 rounded-full"></div>
+              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Ora</p>
+            </div>
+            <p className="text-lg font-bold text-[var(--foreground)]">10:00 AM</p>
             <p className="text-sm text-[var(--foreground)] opacity-70">Ora Kebeka</p>
           </div>
-          <div className="flex flex-col gap-2 p-6 bg-[var(--muted)] bg-opacity-10 rounded-lg">
-            <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Toerana</p>
-            <p className="text-xl font-bold text-[var(--foreground)]">Église De Saint-Etienne, 4105 Route des rivières, Lévis, QC G6J 1J3</p>
+
+          {/* Location */}
+          <div className="flex flex-col gap-2 flex-1">
+            <div className="flex items-center gap-3">
+              <div className="w-1 h-8 bg-[var(--muted)] opacity-30 rounded-full"></div>
+              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">Toerana</p>
+            </div>
+            <p className="text-lg font-bold text-[var(--foreground)]">Église De Saint-Etienne</p>
+            <p className="text-sm text-[var(--foreground)] opacity-70">4105 Route des rivières, Lévis, QC G6J 1J3</p>
             <p className="text-sm text-[var(--foreground)] opacity-70">Kebeka, KANADA</p>
           </div>
         </div>
