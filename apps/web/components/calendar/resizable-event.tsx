@@ -1,14 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import {
-  addMinutes,
-  differenceInMinutes,
-  format,
-  isAfter,
-  isBefore,
-  parseISO,
-} from "date-fns";
+import { addMinutes, differenceInMinutes, format, isAfter, isBefore, parseISO } from "date-fns";
 import { motion } from "framer-motion";
 import { Resizable, type ResizeCallback } from "re-resizable";
 import type React from "react";
@@ -28,11 +21,7 @@ const PIXELS_PER_HOUR = 96;
 const MINUTES_PER_PIXEL = 60 / PIXELS_PER_HOUR;
 const MIN_DURATION = 15; // in minutes
 
-export function ResizableEvent({
-  event,
-  children,
-  className,
-}: ResizableEventBlockProps) {
+export function ResizableEvent({ event, children, className }: ResizableEventBlockProps) {
   const { updateEvent, use24HourFormat } = useCalendar();
 
   const [isResizing, setIsResizing] = useState(false);
@@ -43,10 +32,7 @@ export function ResizableEvent({
 
   const start = useMemo(() => parseISO(event.startDate), [event.startDate]);
   const end = useMemo(() => parseISO(event.endDate), [event.endDate]);
-  const durationInMinutes = useMemo(
-    () => differenceInMinutes(end, start),
-    [start, end],
-  );
+  const durationInMinutes = useMemo(() => differenceInMinutes(end, start), [start, end]);
 
   const resizeBoundaries = useMemo(() => {
     const dayStart = new Date(start);
@@ -65,10 +51,7 @@ export function ResizableEvent({
   const handleResize: ResizeCallback = useCallback(
     (_, direction, ref) => {
       const newHeight = parseInt(ref.style.height, 10);
-      const newDuration = Math.max(
-        MIN_DURATION,
-        Math.round((newHeight + 8) * MINUTES_PER_PIXEL),
-      );
+      const newDuration = Math.max(MIN_DURATION, Math.round((newHeight + 8) * MINUTES_PER_PIXEL));
       const delta = newDuration - durationInMinutes;
 
       let newStart = start;
@@ -98,15 +81,7 @@ export function ResizableEvent({
         endDate: newEnd.toISOString(),
       });
     },
-    [
-      start,
-      end,
-      durationInMinutes,
-      resizeBoundaries,
-      use24HourFormat,
-      updateEvent,
-      event,
-    ],
+    [start, end, durationInMinutes, resizeBoundaries, use24HourFormat, updateEvent, event]
   );
 
   const handleResizeStop = useCallback(() => {
@@ -147,12 +122,9 @@ export function ResizableEvent({
       onResizeStart: handleResizeStart,
       onResize: handleResize,
       onResizeStop: handleResizeStop,
-      className: cn(
-        "transition-all duration-200",
-        isResizing && "z-50 shadow-lg",
-      ),
+      className: cn("transition-all duration-200", isResizing && "z-50 shadow-lg"),
     }),
-    [handleResizeStart, handleResize, handleResizeStop, isResizing],
+    [handleResizeStart, handleResize, handleResizeStop, isResizing]
   );
 
   return (

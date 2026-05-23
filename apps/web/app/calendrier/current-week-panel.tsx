@@ -15,9 +15,7 @@ export function CurrentWeekPanel({ days, events }: CurrentWeekPanelProps) {
         <h3 className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
           Amin&apos;ity herinandro ity
         </h3>
-        <p className="mt-1 text-sm text-[var(--muted)]">
-          {events.length} hetsika
-        </p>
+        <p className="mt-1 text-sm text-[var(--muted)]">{events.length} hetsika</p>
       </div>
 
       <div className="divide-y divide-[var(--calendar-border)]">
@@ -35,22 +33,22 @@ export function CurrentWeekPanel({ days, events }: CurrentWeekPanelProps) {
                     <article
                       className="grid grid-cols-[48px_minmax(0,1fr)] items-center gap-3 rounded-lg bg-[var(--surface)] px-3 py-2"
                       key={event.id}
-                      >
-                        <p className="text-xs font-semibold text-[var(--primary)]">{event.time}</p>
-                        <div className="flex min-w-0 items-center gap-2">
-                          <span
-                            className={`size-2 shrink-0 rounded-full ${eventDotClasses[event.color]}`}
-                            aria-hidden="true"
-                          />
-                          <p className="truncate text-sm font-semibold text-[var(--foreground)]">
-                            {event.title}
-                          </p>
-                        </div>
-                      </article>
+                    >
+                      <p className="text-xs font-semibold text-[var(--primary)]">{event.time}</p>
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span
+                          className={`size-2 shrink-0 rounded-full ${eventDotClasses[event.color]}`}
+                          aria-hidden="true"
+                        />
+                        <p className="truncate text-sm font-semibold text-[var(--foreground)]">
+                          {event.title}
+                        </p>
+                      </div>
+                    </article>
                   ))}
                 </div>
               ) : (
-                  <p className="text-sm text-[var(--muted)]">Tsy misy hetsika</p>
+                <p className="text-sm text-[var(--muted)]">Tsy misy hetsika</p>
               )}
             </section>
           );

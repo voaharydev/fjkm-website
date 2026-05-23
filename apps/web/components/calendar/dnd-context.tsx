@@ -26,9 +26,7 @@ interface DndProviderProps {
   children: ReactNode;
 }
 
-const DragDropContext = createContext<DragDropContextType | undefined>(
-  undefined,
-);
+const DragDropContext = createContext<DragDropContextType | undefined>(undefined);
 
 export function DndProvider({ children }: DndProviderProps) {
   const { updateEvent } = useCalendar();
@@ -59,12 +57,7 @@ export function DndProvider({ children }: DndProviderProps) {
       if (hour !== undefined) {
         newStart.setHours(hour, minute || 0, 0, 0);
       } else {
-        newStart.setHours(
-          originalStart.getHours(),
-          originalStart.getMinutes(),
-          0,
-          0,
-        );
+        newStart.setHours(originalStart.getHours(), originalStart.getMinutes(), 0, 0);
       }
 
       return {
@@ -72,7 +65,7 @@ export function DndProvider({ children }: DndProviderProps) {
         newEnd: new Date(newStart.getTime() + duration),
       };
     },
-    [],
+    []
   );
 
   const isSamePosition = useCallback((date1: Date, date2: Date) => {
@@ -84,12 +77,7 @@ export function DndProvider({ children }: DndProviderProps) {
       const { draggedEvent } = dragState;
       if (!draggedEvent) return;
 
-      const { newStart, newEnd } = calculateNewDates(
-        draggedEvent,
-        targetDate,
-        hour,
-        minute,
-      );
+      const { newStart, newEnd } = calculateNewDates(draggedEvent, targetDate, hour, minute);
       const originalStart = new Date(draggedEvent.startDate);
 
       // Check if dropped in same position
@@ -105,7 +93,7 @@ export function DndProvider({ children }: DndProviderProps) {
       }
       endDrag();
     },
-    [dragState, calculateNewDates, isSamePosition, endDrag],
+    [dragState, calculateNewDates, isSamePosition, endDrag]
   );
 
   // Default event update handler
@@ -123,7 +111,7 @@ export function DndProvider({ children }: DndProviderProps) {
         toast.error("Failed to update event");
       }
     },
-    [updateEvent],
+    [updateEvent]
   );
 
   // Set default callback
@@ -139,14 +127,10 @@ export function DndProvider({ children }: DndProviderProps) {
       endDrag,
       handleEventDrop,
     }),
-    [dragState, startDrag, endDrag, handleEventDrop],
+    [dragState, startDrag, endDrag, handleEventDrop]
   );
 
-  return (
-    <DragDropContext.Provider value={contextValue}>
-      {children}
-    </DragDropContext.Provider>
-  );
+  return <DragDropContext.Provider value={contextValue}>{children}</DragDropContext.Provider>;
 }
 
 export function useDragDrop() {

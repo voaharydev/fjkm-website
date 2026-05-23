@@ -11,11 +11,7 @@ interface DraggableEventProps {
   className?: string;
 }
 
-export function DraggableEvent({
-  event,
-  children,
-  className,
-}: DraggableEventProps) {
+export function DraggableEvent({ event, children, className }: DraggableEventProps) {
   const { startDrag, endDrag, isDragging, draggedEvent } = useDragDrop();
 
   const isCurrentlyDragged = isDragging && draggedEvent?.id === event.id;
@@ -30,10 +26,7 @@ export function DraggableEvent({
       draggable
       onClick={(e: React.MouseEvent<HTMLDivElement>) => handleClick(e)}
       onDragStart={(e) => {
-        (e as DragEvent).dataTransfer!.setData(
-          "text/plain",
-          event.id.toString(),
-        );
+        (e as DragEvent).dataTransfer!.setData("text/plain", event.id.toString());
         startDrag(event);
       }}
       onDragEnd={() => {

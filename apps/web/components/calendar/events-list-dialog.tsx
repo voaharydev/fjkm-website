@@ -51,9 +51,7 @@ export function EventListDialog({
           <ModalTitle className="my-2">
             <div className="flex items-center gap-2">
               <EventBullet color={cellEvents[0]?.color} className="" />
-              <p className="text-sm font-medium">
-                Events on {format(date, "EEEE, MMMM d, yyyy")}
-              </p>
+              <p className="text-sm font-medium">Events on {format(date, "EEEE, MMMM d, yyyy")}</p>
             </div>
           </ModalTitle>
         </ModalHeader>
@@ -65,25 +63,20 @@ export function EventListDialog({
                   className={cn(
                     "flex items-center gap-2 p-2 border rounded-md hover:bg-muted cursor-pointer",
                     {
-                      [dayCellVariants({ color: event.color })]:
-                        badgeVariant === "colored",
-                    },
+                      [dayCellVariants({ color: event.color })]: badgeVariant === "colored",
+                    }
                   )}
                 >
                   <EventBullet color={event.color} />
                   <div className="flex justify-between items-center w-full">
                     <p className="text-sm font-medium">{event.title}</p>
-                    <p className="text-xs">
-                      {formatTime(event.startDate, use24HourFormat)}
-                    </p>
+                    <p className="text-xs">{formatTime(event.startDate, use24HourFormat)}</p>
                   </div>
                 </div>
               </EventDetailsDialog>
             ))
           ) : (
-            <p className="text-sm text-muted-foreground">
-              No events for this date.
-            </p>
+            <p className="text-sm text-muted-foreground">No events for this date.</p>
           )}
         </div>
       </ModalContent>

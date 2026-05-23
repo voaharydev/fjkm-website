@@ -5,9 +5,7 @@ export function HistoriqueEventItem({ event }: { event: HistoriqueEvent }) {
   if (event.date) {
     return (
       <>
-        <span className="font-semibold text-[var(--foreground)]">
-          {event.date}
-        </span>
+        <span className="font-semibold text-[var(--foreground)]">{event.date}</span>
         {`: ${event.text}`}
       </>
     );

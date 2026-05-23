@@ -1,11 +1,5 @@
 // @ts-nocheck
-import {
-  DotIcon,
-  MoonIcon,
-  PaletteIcon,
-  SettingsIcon,
-  SunMediumIcon,
-} from "lucide-react";
+import { DotIcon, MoonIcon, PaletteIcon, SettingsIcon, SunMediumIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import {
@@ -60,9 +54,7 @@ export function Settings() {
                   )
                 }
                 checked={isDarkMode}
-                onCheckedChange={(checked) =>
-                  setTheme(checked ? "dark" : "light")
-                }
+                onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
               />
             </DropdownMenuShortcut>
           </DropdownMenuItem>
@@ -79,9 +71,7 @@ export function Settings() {
                   )
                 }
                 checked={isDotVariant}
-                onCheckedChange={(checked) =>
-                  setBadgeVariant(checked ? "dot" : "colored")
-                }
+                onCheckedChange={(checked) => setBadgeVariant(checked ? "dot" : "colored")}
               />
             </DropdownMenuShortcut>
           </DropdownMenuItem>
@@ -144,9 +134,7 @@ export function Settings() {
           <DropdownMenuLabel>Agenda view group by</DropdownMenuLabel>
           <DropdownMenuRadioGroup
             value={agendaModeGroupBy}
-            onValueChange={(value) =>
-              setAgendaModeGroupBy(value as "date" | "color")
-            }
+            onValueChange={(value) => setAgendaModeGroupBy(value as "date" | "color")}
           >
             <DropdownMenuRadioItem value="date">Date</DropdownMenuRadioItem>
             <DropdownMenuRadioItem value="color">Color</DropdownMenuRadioItem>

@@ -9,7 +9,10 @@ export function SiteFooter() {
     <footer className="border-t border-[var(--border)] bg-[var(--background)]">
       <div className="mx-auto flex w-[min(1120px,calc(100%_-_32px))] flex-col gap-6 py-8 text-sm md:flex-row md:items-center md:justify-between">
         <p className="font-semibold">2026 &copy; FJKM Quebec</p>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-[var(--muted)]" aria-label="Navigation pied de page">
+        <nav
+          className="flex flex-wrap gap-x-5 gap-y-2 text-[var(--muted)]"
+          aria-label="Navigation pied de page"
+        >
           {footerLinks.map((link) => (
             <a
               className="hover:text-[var(--primary)]"

@@ -4,17 +4,8 @@ import { CalendarIcon } from "lucide-react";
 import type { ControllerRenderProps, UseFormReturn } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import {
-  FormControl,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { FormControl, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { useCalendar } from "@/components/calendar/calendar-context";
@@ -56,9 +47,7 @@ export function DateTimePicker({ form, field }: DatePickerProps) {
 
   return (
     <FormItem className="flex flex-col">
-      <FormLabel>
-        {field.name === "startDate" ? "Start Date" : "End Date"}
-      </FormLabel>
+      <FormLabel>{field.name === "startDate" ? "Start Date" : "End Date"}</FormLabel>
       <Popover modal={true}>
         <PopoverTrigger asChild>
           <FormControl>
@@ -66,14 +55,11 @@ export function DateTimePicker({ form, field }: DatePickerProps) {
               variant={"outline"}
               className={cn(
                 "w-full pl-3 text-left font-normal",
-                !field.value && "text-muted-foreground",
+                !field.value && "text-muted-foreground"
               )}
             >
               {field.value ? (
-                format(
-                  field.value,
-                  use24HourFormat ? "MM/dd/yyyy HH:mm" : "MM/dd/yyyy hh:mm aa",
-                )
+                format(field.value, use24HourFormat ? "MM/dd/yyyy HH:mm" : "MM/dd/yyyy hh:mm aa")
               ) : (
                 <span>MM/DD/YYYY hh:mm aa</span>
               )}
@@ -92,10 +78,7 @@ export function DateTimePicker({ form, field }: DatePickerProps) {
             <div className="flex flex-col sm:flex-row sm:h-[300px] divide-y sm:divide-y-0 sm:divide-x">
               <ScrollArea className="w-64 sm:w-auto">
                 <div className="flex sm:flex-col p-2">
-                  {Array.from(
-                    { length: use24HourFormat ? 24 : 12 },
-                    (_, i) => i,
-                  ).map((hour) => (
+                  {Array.from({ length: use24HourFormat ? 24 : 12 }, (_, i) => i).map((hour) => (
                     <Button
                       key={hour}
                       size="icon"
@@ -122,14 +105,10 @@ export function DateTimePicker({ form, field }: DatePickerProps) {
                       key={minute}
                       size="icon"
                       variant={
-                        field.value && field.value.getMinutes() === minute
-                          ? "default"
-                          : "ghost"
+                        field.value && field.value.getMinutes() === minute ? "default" : "ghost"
                       }
                       className="sm:w-full shrink-0 aspect-square"
-                      onClick={() =>
-                        handleTimeChange("minute", minute.toString())
-                      }
+                      onClick={() => handleTimeChange("minute", minute.toString())}
                     >
                       {minute.toString().padStart(2, "0")}
                     </Button>

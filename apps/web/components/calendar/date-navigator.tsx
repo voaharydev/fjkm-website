@@ -8,11 +8,7 @@ import { Button } from "@/components/ui/button";
 import { buttonHover, transition } from "@/components/calendar/animations";
 import { useCalendar } from "@/components/calendar/calendar-context";
 
-import {
-  getEventsCount,
-  navigateDate,
-  rangeText,
-} from "@/components/calendar/helpers";
+import { getEventsCount, navigateDate, rangeText } from "@/components/calendar/helpers";
 
 import type { IEvent } from "@/components/calendar/interfaces";
 import type { TCalendarView } from "@/components/calendar/types";
@@ -33,13 +29,11 @@ export function DateNavigator({ view, events }: IProps) {
 
   const eventCount = useMemo(
     () => getEventsCount(events, selectedDate, view),
-    [events, selectedDate, view],
+    [events, selectedDate, view]
   );
 
-  const handlePrevious = () =>
-    setSelectedDate(navigateDate(selectedDate, view, "previous"));
-  const handleNext = () =>
-    setSelectedDate(navigateDate(selectedDate, view, "next"));
+  const handlePrevious = () => setSelectedDate(navigateDate(selectedDate, view, "previous"));
+  const handleNext = () => setSelectedDate(navigateDate(selectedDate, view, "next"));
 
   return (
     <div className="space-y-0.5">

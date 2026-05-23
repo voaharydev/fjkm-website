@@ -24,13 +24,7 @@ import {
 import { EventBullet } from "@/components/calendar/event-bullet";
 
 export const AgendaEvents: FC = () => {
-  const {
-    events,
-    use24HourFormat,
-    badgeVariant,
-    agendaModeGroupBy,
-    selectedDate,
-  } = useCalendar();
+  const { events, use24HourFormat, badgeVariant, agendaModeGroupBy, selectedDate } = useCalendar();
 
   const monthEvents = getEventsForMonth(events, selectedDate);
 
@@ -41,7 +35,7 @@ export const AgendaEvents: FC = () => {
   });
 
   const groupedAndSortedEvents = Object.entries(agendaEvents).sort(
-    (a, b) => new Date(a[0]).getTime() - new Date(b[0]).getTime(),
+    (a, b) => new Date(a[0]).getTime() - new Date(b[0]).getTime()
   );
 
   return (
@@ -66,10 +60,9 @@ export const AgendaEvents: FC = () => {
                   "mb-2 p-4 border rounded-md data-[selected=true]:bg-bg transition-all data-[selected=true]:text-none hover:cursor-pointer",
                   {
                     [getColorClass(event.color)]: badgeVariant === "colored",
-                    "hover:bg-zinc-200 dark:hover:bg-gray-900":
-                      badgeVariant === "dot",
+                    "hover:bg-zinc-200 dark:hover:bg-gray-900": badgeVariant === "dot",
                     "hover:opacity-60": badgeVariant === "colored",
-                  },
+                  }
                 )}
               >
                 <EventDetailsDialog event={event}>
@@ -102,23 +95,15 @@ export const AgendaEvents: FC = () => {
                     <div className="w-40 flex justify-center items-center gap-1">
                       {agendaModeGroupBy === "date" ? (
                         <>
-                          <p className="text-sm">
-                            {formatTime(event.startDate, use24HourFormat)}
-                          </p>
+                          <p className="text-sm">{formatTime(event.startDate, use24HourFormat)}</p>
                           <span className="text-muted-foreground">-</span>
-                          <p className="text-sm">
-                            {formatTime(event.endDate, use24HourFormat)}
-                          </p>
+                          <p className="text-sm">{formatTime(event.endDate, use24HourFormat)}</p>
                         </>
                       ) : (
                         <>
-                          <p className="text-sm">
-                            {format(event.startDate, "MM/dd/yyyy")}
-                          </p>
+                          <p className="text-sm">{format(event.startDate, "MM/dd/yyyy")}</p>
                           <span className="text-sm">at</span>
-                          <p className="text-sm">
-                            {formatTime(event.startDate, use24HourFormat)}
-                          </p>
+                          <p className="text-sm">{formatTime(event.startDate, use24HourFormat)}</p>
                         </>
                       )}
                     </div>

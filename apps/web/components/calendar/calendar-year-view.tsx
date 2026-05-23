@@ -62,9 +62,7 @@ export function CalendarYearView({ singleDayEvents, multiDayEvents }: IProps) {
               <button
                 type="button"
                 className="w-full px-3 py-2 text-center font-semibold text-sm sm:text-base cursor-pointer hover:bg-primary/20 transition-colors bg-transparent border-none appearance-none"
-                onClick={() =>
-                  setSelectedDate(new Date(currentYear, monthIndex, 1))
-                }
+                onClick={() => setSelectedDate(new Date(currentYear, monthIndex, 1))}
                 aria-label={`Select ${month}`}
               >
                 {month}
@@ -83,7 +81,7 @@ export function CalendarYearView({ singleDayEvents, multiDayEvents }: IProps) {
                   const isCurrentMonth = isSameMonth(cell.date, monthDate);
                   const isToday = isSameDay(cell.date, new Date());
                   const dayEvents = allEvents.filter((event) =>
-                    isSameDay(new Date(event.startDate), cell.date),
+                    isSameDay(new Date(event.startDate), cell.date)
                   );
                   const hasEvents = dayEvents.length > 0;
 
@@ -95,7 +93,7 @@ export function CalendarYearView({ singleDayEvents, multiDayEvents }: IProps) {
                         !isCurrentMonth && "text-muted-foreground/40",
                         hasEvents && isCurrentMonth
                           ? "cursor-pointer hover:bg-accent/20 hover:rounded-md"
-                          : "cursor-default",
+                          : "cursor-default"
                       )}
                     >
                       {isCurrentMonth && hasEvents ? (
@@ -104,8 +102,7 @@ export function CalendarYearView({ singleDayEvents, multiDayEvents }: IProps) {
                             <span
                               className={cn(
                                 "size-5 flex items-center justify-center font-medium",
-                                isToday &&
-                                  "rounded-full bg-primary text-primary-foreground",
+                                isToday && "rounded-full bg-primary text-primary-foreground"
                               )}
                             >
                               {cell.day}
@@ -123,13 +120,8 @@ export function CalendarYearView({ singleDayEvents, multiDayEvents }: IProps) {
                                   ))
                               ) : (
                                 <div className="flex flex-col justify-center items-center">
-                                  <EventBullet
-                                    color={dayEvents[0].color}
-                                    className="size-1.5"
-                                  />
-                                  <span className="text-[0.6rem]">
-                                    +{dayEvents.length - 1}
-                                  </span>
+                                  <EventBullet color={dayEvents[0].color} className="size-1.5" />
+                                  <span className="text-[0.6rem]">+{dayEvents.length - 1}</span>
                                 </div>
                               )}
                             </div>
@@ -138,9 +130,7 @@ export function CalendarYearView({ singleDayEvents, multiDayEvents }: IProps) {
                       ) : (
                         <div className="w-full h-full flex flex-col items-center justify-start">
                           <span
-                            className={cn(
-                              "size-5 flex items-center justify-center font-medium",
-                            )}
+                            className={cn("size-5 flex items-center justify-center font-medium")}
                           >
                             {cell.day}
                           </span>

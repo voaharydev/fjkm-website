@@ -60,32 +60,21 @@ export function CalendarProvider({
   view?: TCalendarView;
   badge?: "dot" | "colored";
 }) {
-  const [settings, setSettings] = useLocalStorage<CalendarSettings>(
-    "calendar-settings",
-    {
-      ...DEFAULT_SETTINGS,
-      badgeVariant: badge,
-      view: view,
-    },
-  );
+  const [settings, setSettings] = useLocalStorage<CalendarSettings>("calendar-settings", {
+    ...DEFAULT_SETTINGS,
+    badgeVariant: badge,
+    view: view,
+  });
 
-  const [badgeVariant, setBadgeVariantState] = useState<"dot" | "colored">(
-    settings.badgeVariant,
+  const [badgeVariant, setBadgeVariantState] = useState<"dot" | "colored">(settings.badgeVariant);
+  const [currentView, setCurrentViewState] = useState<TCalendarView>(settings.view);
+  const [use24HourFormat, setUse24HourFormatState] = useState<boolean>(settings.use24HourFormat);
+  const [agendaModeGroupBy, setAgendaModeGroupByState] = useState<"date" | "color">(
+    settings.agendaModeGroupBy
   );
-  const [currentView, setCurrentViewState] = useState<TCalendarView>(
-    settings.view,
-  );
-  const [use24HourFormat, setUse24HourFormatState] = useState<boolean>(
-    settings.use24HourFormat,
-  );
-  const [agendaModeGroupBy, setAgendaModeGroupByState] = useState<
-    "date" | "color"
-  >(settings.agendaModeGroupBy);
 
   const [selectedDate, setSelectedDate] = useState(new Date());
-  const [selectedUserId, setSelectedUserId] = useState<IUser["id"] | "all">(
-    "all",
-  );
+  const [selectedUserId, setSelectedUserId] = useState<IUser["id"] | "all">("all");
   const [selectedColors, setSelectedColors] = useState<TEventColor[]>([]);
 
   const [allEvents, setAllEvents] = useState<IEvent[]>(events || []);
@@ -166,9 +155,7 @@ export function CalendarProvider({
     };
 
     setAllEvents((prev) => prev.map((e) => (e.id === event.id ? updated : e)));
-    setFilteredEvents((prev) =>
-      prev.map((e) => (e.id === event.id ? updated : e)),
-    );
+    setFilteredEvents((prev) => prev.map((e) => (e.id === event.id ? updated : e)));
   };
 
   const removeEvent = (eventId: number) => {
@@ -206,16 +193,11 @@ export function CalendarProvider({
     clearFilter,
   };
 
-  return (
-    <CalendarContext.Provider value={value}>
-      {children}
-    </CalendarContext.Provider>
-  );
+  return <CalendarContext.Provider value={value}>{children}</CalendarContext.Provider>;
 }
 
 export function useCalendar(): ICalendarContext {
   const context = useContext(CalendarContext);
-  if (!context)
-    throw new Error("useCalendar must be used within a CalendarProvider.");
+  if (!context) throw new Error("useCalendar must be used within a CalendarProvider.");
   return context;
 }

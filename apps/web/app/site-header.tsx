@@ -31,10 +31,7 @@ export function SiteHeader() {
         </Link>
 
         <div className="hidden flex-1 items-center justify-end gap-8 md:flex">
-          <nav
-            className="flex items-center gap-6"
-            aria-label="Navigation principale"
-          >
+          <nav className="flex items-center gap-6" aria-label="Navigation principale">
             {navigation.map((item) => {
               const isActive =
                 item.href === "/" ? pathname === item.href : pathname.startsWith(item.href);

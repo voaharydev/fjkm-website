@@ -37,8 +37,7 @@ const eventBadgeVariants = cva(
       },
       multiDayPosition: {
         first: "relative z-10 mr-0 rounded-r-none border-r-0 [&>span]:mr-2.5",
-        middle:
-          "relative z-10 mx-0 w-[calc(100%_+_1px)] rounded-none border-x-0",
+        middle: "relative z-10 mx-0 w-[calc(100%_+_1px)] rounded-none border-x-0",
         last: "ml-0 rounded-l-none border-l-0",
         none: "",
       },
@@ -46,7 +45,7 @@ const eventBadgeVariants = cva(
     defaultVariants: {
       color: "blue-dot",
     },
-  },
+  }
 );
 
 interface IProps extends Omit<
@@ -95,12 +94,12 @@ export function MonthEventBadge({
   const renderBadgeText = ["first", "none"].includes(position);
   const renderBadgeTime = ["last", "none"].includes(position);
 
-  const color = (
-    badgeVariant === "dot" ? `${event.color}-dot` : event.color
-  ) as VariantProps<typeof eventBadgeVariants>["color"];
+  const color = (badgeVariant === "dot" ? `${event.color}-dot` : event.color) as VariantProps<
+    typeof eventBadgeVariants
+  >["color"];
 
   const eventBadgeClasses = cn(
-    eventBadgeVariants({ color, multiDayPosition: position, className }),
+    eventBadgeVariants({ color, multiDayPosition: position, className })
   );
 
   const marginClass = {
@@ -115,8 +114,9 @@ export function MonthEventBadge({
       <EventDetailsDialog event={event}>
         <button type="button" className={eventBadgeClasses}>
           <div className="flex items-center gap-1.5 truncate">
-            {!["middle", "last"].includes(position) &&
-              badgeVariant === "dot" && <EventBullet color={event.color} />}
+            {!["middle", "last"].includes(position) && badgeVariant === "dot" && (
+              <EventBullet color={event.color} />
+            )}
 
             {renderBadgeText && (
               <p className="flex-1 truncate font-semibold">
@@ -132,9 +132,7 @@ export function MonthEventBadge({
 
           <div className="hidden sm:block">
             {renderBadgeTime && (
-              <span>
-                {formatTime(new Date(event.startDate), use24HourFormat)}
-              </span>
+              <span>{formatTime(new Date(event.startDate), use24HourFormat)}</span>
             )}
           </div>
         </button>

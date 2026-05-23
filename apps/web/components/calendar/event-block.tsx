@@ -46,7 +46,7 @@ const calendarWeekEventCardVariants = cva(
     defaultVariants: {
       color: "blue-dot",
     },
-  },
+  }
 );
 
 interface IProps
@@ -64,13 +64,13 @@ export function EventBlock({ event, className }: IProps) {
   const durationInMinutes = differenceInMinutes(end, start);
   const heightInPixels = (durationInMinutes / 60) * 96 - 8;
 
-  const color = (
-    badgeVariant === "dot" ? `${event.color}-dot` : event.color
-  ) as VariantProps<typeof calendarWeekEventCardVariants>["color"];
+  const color = (badgeVariant === "dot" ? `${event.color}-dot` : event.color) as VariantProps<
+    typeof calendarWeekEventCardVariants
+  >["color"];
 
   const calendarWeekEventCardClasses = cn(
     calendarWeekEventCardVariants({ color, className }),
-    durationInMinutes < 35 && "py-0 justify-center",
+    durationInMinutes < 35 && "py-0 justify-center"
   );
 
   return (
@@ -101,8 +101,7 @@ export function EventBlock({ event, className }: IProps) {
 
             {durationInMinutes > 25 && (
               <p>
-                {formatTime(start, use24HourFormat)} -{" "}
-                {formatTime(end, use24HourFormat)}
+                {formatTime(start, use24HourFormat)} - {formatTime(end, use24HourFormat)}
               </p>
             )}
           </button>
