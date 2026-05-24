@@ -74,6 +74,9 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
                       />
                       <h3 className="truncate text-sm font-semibold">{event.title}</h3>
                     </div>
+                    {event.recurring ? (
+                      <p className="mt-1 text-xs text-[var(--muted)]">Miverimberina / Récurrent</p>
+                    ) : null}
                     {event.description ? (
                       <p className="mt-1 text-sm text-[var(--muted)]">{event.description}</p>
                     ) : null}

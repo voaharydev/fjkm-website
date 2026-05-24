@@ -27,22 +27,38 @@ The `/calendrier` page loads events from a published Google Sheet exported as CS
 ```bash
 GOOGLE_SHEET_ID=your_sheet_id
 GOOGLE_SHEET_GID=0
+GOOGLE_SHEET_RECURRING_GID=995235577
 ```
 
-The sheet ID is the long string in the spreadsheet URL: `https://docs.google.com/spreadsheets/d/{GOOGLE_SHEET_ID}/edit`. Use `GOOGLE_SHEET_GID` to select a tab (default `0` is the first sheet).
+The sheet ID is the long string in the spreadsheet URL: `https://docs.google.com/spreadsheets/d/{GOOGLE_SHEET_ID}/edit`. Use `GOOGLE_SHEET_GID` for one-off events and `GOOGLE_SHEET_RECURRING_GID` for the recurring tab (`gid` from the tab URL).
 
-### Column template
+### One-off events (tab 1)
 
 First row must be headers (case-insensitive):
 
 | Column        | Required | Example                     | Notes                                                               |
 | ------------- | -------- | --------------------------- | ------------------------------------------------------------------- |
-| `date`        | yes      | `2026-05-24`                | ISO format `YYYY-MM-DD`                                             |
-| `time`        | yes      | `10:00`                     | 24-hour `HH:mm`                                                     |
+| `date`        | yes      | `2026-05-24`                | ISO `YYYY-MM-DD` or `DD/MM/YYYY`                                    |
+| `time`        | yes      | `10:00`                     | 24-hour `HH:mm` (seconds optional)                                  |
 | `title`       | yes      | `Fotoam-pivavahana Alahady` | Event title                                                         |
 | `color`       | no       | `blue`                      | `blue`, `green`, `orange`, `purple`, or `rose` (defaults to `blue`) |
 | `branch`      | no       | `SSA`                       | Reserved for future branch filtering                                |
 | `description` | no       | `…`                         | Shown in the day detail modal when present                          |
+
+### Recurring events (tab 2)
+
+| Column               | Required | Example   | Notes                                                |
+| -------------------- | -------- | --------- | ---------------------------------------------------- |
+| `frequency`          | yes      | `weekly`  | `weekly` or `monthly`                                |
+| `weekday`            | yes      | `sunday`  | `monday`…`sunday` (FR/MG aliases supported)          |
+| `week_of_month`      | monthly  | `1`       | `1`–`5` or `last`                                    |
+| `shift_if_5_sundays` | no       | `yes`     | Shifts 3rd/4th Sunday rules when month has 5 Sundays |
+| `time`               | yes      | `10:00`   | 24-hour `HH:mm`                                      |
+| `title`              | yes      | `…`       | Event title                                          |
+| `color`              | no       | `blue`    | Same palette as one-off events                       |
+| `category`           | no       | `sampana` | `fitandremana`, `sampana`, or `voamiera`             |
+| `branch`             | no       | `SSA`     | Branch code                                          |
+| `description`        | no       | `…`       | Shown in the day detail modal                        |
 
 ### Publish the sheet
 

@@ -8,13 +8,14 @@ export const metadata: Metadata = {
 };
 
 export default async function AlimanakaPage() {
-  const { events, error } = await fetchCalendarEvents();
+  const { events, recurringRules, error } = await fetchCalendarEvents();
 
   return (
     <CalendrierClient
       configured={isCalendarConfigured()}
       fetchError={error}
       initialEvents={events}
+      recurringRules={recurringRules}
     />
   );
 }
