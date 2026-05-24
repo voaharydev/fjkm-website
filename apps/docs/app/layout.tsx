@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Google_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const googleSans = Google_Sans({
-  subsets: ["latin"],
+const sansFont = localFont({
+  src: "./fonts/GeistVF.woff",
   variable: "--font-google-sans",
   display: "swap",
 });
@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${googleSans.variable}`}>{children}</body>
+      <body className={`${sansFont.variable}`}>{children}</body>
     </html>
   );
 }
