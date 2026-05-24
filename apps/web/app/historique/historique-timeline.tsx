@@ -11,7 +11,7 @@ function stickyHeaderStyle(yearIndex: number): CSSProperties {
 }
 
 const stickyHeaderClass =
-  "sticky -mx-1 border-b border-[var(--border)] bg-[var(--background)] px-1 py-2 text-lg font-bold uppercase tracking-[0.06em] text-[var(--foreground)] shadow-[0_1px_0_var(--border)] backdrop-blur-sm supports-[backdrop-filter]:bg-[var(--background)]/95 max-[700px]:py-1.5 max-[700px]:text-base";
+  "sticky -mx-1 border-b border-border bg-[var(--background)] px-1 py-2 text-lg font-bold uppercase tracking-[0.06em] text-foreground shadow-[0_1px_0_var(--border)] backdrop-blur-sm supports-[backdrop-filter]:bg-[var(--background)]/95 max-[700px]:py-1.5 max-[700px]:text-base";
 
 const sectionScrollMargin = "scroll-mt-[var(--historique-scroll-offset)]";
 
@@ -19,9 +19,9 @@ const proseBody =
   "hyphens-auto break-words text-justify [overflow-wrap:anywhere] text-base leading-7 max-[700px]:text-[15px] max-[700px]:leading-[1.65]";
 
 const listBase =
-  "flex list-disc flex-col gap-2.5 pl-5 text-[var(--muted)] max-[700px]:gap-3 max-[700px]:pl-4";
+  "flex list-disc flex-col gap-2.5 pl-5 text-muted max-[700px]:gap-3 max-[700px]:pl-4";
 
-const sectionYear = "border-t border-[var(--border)] pt-8 max-[700px]:pt-6";
+const sectionYear = "border-t border-border pt-8 max-[700px]:pt-6";
 
 type HistoriqueTimelineProps = {
   years: HistoriqueYear[];

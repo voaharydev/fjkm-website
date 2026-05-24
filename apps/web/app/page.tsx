@@ -1,163 +1,154 @@
 import Image from "next/image";
+import Link from "next/link";
+import { CalendarDays, Clock, FileText, MapPin } from "lucide-react";
 import { AccueilPresentation } from "@/components/accueil-presentation";
+import { HomepageEventRow, type HomepageEvent } from "./homepage-event-row";
+
+const events: HomepageEvent[] = [
+  {
+    title: "Androm-bavaka",
+    day: "30",
+    month: "Mey",
+    date: "Zoma 2026",
+    branch: "FJKM Kebeka - Fototra",
+    location: "Fiangonana FJKM Kebeka",
+  },
+  {
+    title: "Fivoriana",
+    day: "6",
+    month: "Jona",
+    date: "Sabotsy 2026",
+    branch: "Sampana Rehetra",
+    location: "Salle paroissiale",
+  },
+];
 
 export default function Home() {
   return (
-    <main className="mx-auto min-h-[calc(100svh-80px)] w-[min(1120px,calc(100%_-_32px))] pb-16 pt-8 max-[700px]:pb-10 max-[700px]:pt-5">
+    <main className="min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)] pb-16 max-[700px]:pb-10">
       <AccueilPresentation />
 
-      <section className="flex flex-col gap-8 py-12 max-[700px]:py-8">
-        <div className="flex flex-col gap-3">
-          <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
-            FANOMPOAM-PIVAVAHANA MANARAKA
-          </p>
-          <div className="flex flex-col gap-1">
-            <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">
+      <section className="border-y border-border bg-[var(--surface)]">
+        <div className="mx-auto flex w-[min(1120px,calc(100%_-_32px))] flex-col gap-5 py-12">
+          <article className="border border-border bg-[var(--card)] p-5">
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-primary">
               Lohahevitra ny volana
             </p>
-            <p className="text-2xl md:text-3xl font-bold text-[var(--foreground)]">
-              May 2026: MIASA AO AMIN&apos;NY MINO NY FANAHY MASINA
+            <h2 className="mt-3 max-w-[560px] text-3xl font-black leading-tight text-foreground md:text-4xl">
+              Miasa ao amin&apos;ny mino ny Fanahy Masina.
+            </h2>
+            <p className="mt-4 max-w-[540px] text-base leading-7 text-muted">
+              Hafatra ho an&apos;ny volana Mey 2026: aoka hovelomina amin&apos;ny finoana sy asa
+              fanompoana ny fiainana tarihin&apos;ny Fanahy Masina.
             </p>
-          </div>
-        </div>
+          </article>
 
-        <div className="flex flex-col md:flex-row gap-8 md:items-start md:gap-12">
-          {/* Date */}
-          <div className="flex flex-col gap-2 flex-1">
-            <div className="flex items-center gap-3">
-              <div className="w-1 h-8 bg-[var(--muted)] opacity-30 rounded-full"></div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">
-                Daty
-              </p>
-            </div>
-            <p className="text-lg font-bold text-[var(--foreground)]">Alahady 24 may 2026</p>
-          </div>
+          <article className="border border-border bg-[var(--card)] p-5">
+            <div className="flex flex-col gap-5">
+              <div className="border-b border-border pb-5">
+                <p className="text-xs font-black uppercase tracking-[0.16em] text-primary">
+                  Alahady 24 may 2026
+                </p>
+                <p className="mt-2 text-xl font-black leading-7 text-foreground md:text-2xl">
+                  Fotoam-pivavahana iombonana sy fampaherezana.
+                </p>
+              </div>
 
-          {/* Time */}
-          <div className="flex flex-col gap-2 flex-1">
-            <div className="flex items-center gap-3">
-              <div className="w-1 h-8 bg-[var(--muted)] opacity-30 rounded-full"></div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">
-                Ora
-              </p>
+              <div className="grid gap-3 text-sm font-semibold leading-6 text-foreground/80">
+                <div className="flex items-start gap-2">
+                  <Clock className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span>10:00 AM · Ora Kebeka</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="text-muted">
+                    Église De Saint-Etienne, 4105 Route des rivières, Lévis
+                  </span>
+                </div>
+              </div>
             </div>
-            <p className="text-lg font-bold text-[var(--foreground)]">10:00 AM</p>
-            <p className="text-sm text-[var(--foreground)] opacity-70">Ora Kebeka</p>
-          </div>
-
-          {/* Location */}
-          <div className="flex flex-col gap-2 flex-1">
-            <div className="flex items-center gap-3">
-              <div className="w-1 h-8 bg-[var(--muted)] opacity-30 rounded-full"></div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--foreground)] opacity-60">
-                Toerana
-              </p>
-            </div>
-            <p className="text-lg font-bold text-[var(--foreground)]">Église De Saint-Etienne</p>
-            <p className="text-sm text-[var(--foreground)] opacity-70">
-              4105 Route des rivières, Lévis, QC G6J 1J3
-            </p>
-            <p className="text-sm text-[var(--foreground)] opacity-70">Kebeka, KANADA</p>
-          </div>
+          </article>
         </div>
       </section>
 
-      <section className="flex flex-col md:flex-row gap-3 py-5 max-[700px]:py-4 border-t border-[var(--muted)]">
-        {/* Photo du Pasteur */}
-        <div className="flex-shrink-0 md:w-1/6">
-          <div className="relative aspect-[3/4] w-full max-w-[200px] overflow-hidden rounded-lg shadow-lg">
+      <section className="mx-auto grid w-[min(1120px,calc(100%_-_32px))] gap-12 py-20 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
+        <div className="lg:sticky lg:top-[calc(var(--site-header-height)+32px)]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden border border-border bg-[var(--surface)] md:max-w-[360px]">
             <Image
               src="/images/pasteur.png"
-              alt="Pasteur Rakotondgdrabe Andrianaharijaona Ndrianja"
+              alt="Pasteur Rakotondrabe Andrianaharijaona Ndrianja"
               fill
-              sizes="(min-width: 768px) 300px, calc(100vw - 32px)"
+              sizes="(min-width: 768px) 360px, calc(100vw - 32px)"
               className="object-cover"
-              priority
             />
           </div>
-          <p className="mt-4 text-sm font-semibold text-[var(--foreground)]">
-            RAKOTONDRABE ANDRIANAHARIJAONA Ndrianja
-          </p>
-          <p className="text-xs text-[var(--muted)]">Ny Mpitandrina</p>
+          <div className="mt-5 border-l border-border pl-4">
+            <p className="text-base font-black text-foreground">
+              RAKOTONDRABE ANDRIANAHARIJAONA Ndrianja
+            </p>
+            <p className="mt-1 text-sm font-medium text-muted">Ny Mpitandrina</p>
+          </div>
         </div>
 
-        {/* Contenu du message */}
-        <div className="flex-1 text-base leading-7 text-[var(--foreground)] space-y-3">
-          <p className="italic font-semibold">Ry Havana,</p>
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-4">
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-primary">
+              Hafatry ny mpitandrina
+            </p>
+            <h2 className="text-4xl font-black leading-tight text-foreground md:text-5xl">
+              Fiangonana miorina amin&apos;ny Filazantsara, manompo eto Kebeka.
+            </h2>
+          </div>
 
-          <p>
-            &ldquo;Fiadanana anie ho anao, ary fiadanana ho amin&apos;ny ankohonanao, ary fiadanana
-            ho amin&apos;izay anananao rehetra&rdquo;. (I Sam 25.6 b); izany no firariantsoa
-            tonononay aminao izay mitsidika ity tranokalan&apos;ny Fiangonana FJKM Kebeka – KANADA.
-          </p>
-
-          <p>
-            Araka ny baikon&apos;i Jesoa Kristy dia ny hitory ny Filazantsara amin&apos;ny olona
-            rehetra sy ny olona manontolo maneran-tany no tanjona mba hahatonga an&apos;izao tontolo
-            izao handray ny famonjena.
-          </p>
-
-          <p>
-            Natao izao tranokala izao noho izany, ho fampaherezana, ho fampianarana, ho fanitsiana
-            izay diso.
-          </p>
-
-          <p>
-            Izany ezaka izany dia manomboka eto Kebeka manerana an&apos;i KANADA, ary hatrany
-            amin&apos;ny faran&apos;ny tany mihintsy, ka ho tena Filazantsara, manova ny tantara
-            tokoa no ho hita sy ho tsapa ary hiainan&apos;ny isambatan&apos;olona.
-          </p>
-
-          <p>Mazotoa manaraka ny tranokalantsika Tompoko.</p>
-
-          <p className="italic font-semibold">
-            &ldquo;Miorena tsara, aza miova&rdquo; I Kor 15. 58
+          <div className="space-y-5 text-base leading-8 text-foreground">
+            <p>
+              &ldquo;Fiadanana anie ho anao, ary fiadanana ho amin&apos;ny ankohonanao, ary
+              fiadanana ho amin&apos;izay anananao rehetra&rdquo;. (I Sam 25.6 b)
+            </p>
+            <p>
+              Araka ny baikon&apos;i Jesoa Kristy dia ny hitory ny Filazantsara amin&apos;ny olona
+              rehetra sy ny olona manontolo maneran-tany no tanjona.
+            </p>
+            <p>
+              Natao izao tranokala izao ho fampaherezana, ho fampianarana, ary ho fanitsiana izay
+              diso. Mazotoa manaraka ny tranokalantsika Tompoko.
+            </p>
+          </div>
+          <p className="text-xl font-semibold italic leading-8 text-foreground">
+            &ldquo;Miorena tsara, aza miova&rdquo; I Kor 15.58
           </p>
         </div>
       </section>
 
-      <section className="flex flex-col gap-6 py-12 max-[700px]:py-8 border-t border-[var(--muted)] pt-12">
-        <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
-          HETSIKA HO AVY
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="flex flex-col gap-4 p-6 border border-[var(--muted)] border-opacity-30 rounded-lg hover:border-opacity-60 transition-colors">
-            <div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Lohateny</p>
-              <p className="text-lg font-bold text-[var(--foreground)]">Androm-bavaka</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Daty</p>
-              <p className="text-sm text-[var(--foreground)]">Zoma, 30 Mey 2026</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Sampana</p>
-              <p className="text-sm text-[var(--foreground)]">FJKM Kebeka - Fototra</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Toerana</p>
-              <p className="text-sm text-[var(--foreground)]">Fiangonana FJKM Kebeka</p>
-            </div>
+      <section className="mx-auto flex w-[min(1120px,calc(100%_-_32px))] flex-col gap-10 py-20">
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-primary">
+              Hetsika ho avy
+            </p>
+            <h2 className="text-4xl font-black leading-tight text-foreground md:text-5xl">
+              Araho ny fotoana sy ny fihaonana manaraka.
+            </h2>
           </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/calendrier"
+              className="animated-border-button bg-[var(--foreground)] text-[var(--background)]"
+            >
+              <CalendarDays className="size-4" aria-hidden="true" />
+              Hijery alimanaka
+            </Link>
+            <Link href="/historique" className="animated-border-button">
+              <FileText className="size-4" aria-hidden="true" />
+              Tantara
+            </Link>
+          </div>
+        </div>
 
-          <div className="flex flex-col gap-4 p-6 border border-[var(--muted)] border-opacity-30 rounded-lg hover:border-opacity-60 transition-colors">
-            <div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Lohateny</p>
-              <p className="text-lg font-bold text-[var(--foreground)]">Fivoriana</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Daty</p>
-              <p className="text-sm text-[var(--foreground)]">Sabotsy, 6 Jona 2026</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Sampana</p>
-              <p className="text-sm text-[var(--foreground)]">Sampana Rehetra</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Toerana</p>
-              <p className="text-sm text-[var(--foreground)]">Salle paroissiale</p>
-            </div>
-          </div>
+        <div className="border border-border">
+          {events.map((event) => (
+            <HomepageEventRow event={event} key={event.title} />
+          ))}
         </div>
       </section>
     </main>

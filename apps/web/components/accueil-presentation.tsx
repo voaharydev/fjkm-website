@@ -1,26 +1,56 @@
+import Link from "next/link";
+import { ArrowRight, CalendarDays } from "lucide-react";
+
 const image = "/images/background.jpg";
 
 export function AccueilPresentation() {
   return (
     <section
-      className="relative isolate mb-8 min-h-[560px] overflow-hidden rounded-lg shadow-xl bg-fixed text-white max-[700px]:mb-6 max-[700px]:min-h-[460px] bg-[length:60%] bg-[position:center_15%] max-[700px]:bg-[length:100%] max-[700px]:bg-[position:center_30%]"
+      className="relative isolate flex min-h-[calc(100svh-var(--site-header-height))] overflow-hidden bg-cover bg-center text-white"
       aria-label="Pejy fandraisana"
       style={{
         backgroundImage: `url(${image})`,
         backgroundRepeat: "no-repeat",
       }}
     >
-      <div className="absolute inset-0 bg-black/45" />
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/70 to-transparent" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.34)_0%,rgba(0,0,0,0.16)_48%,rgba(0,0,0,0.02)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/35 to-transparent" />
 
-      <div className="relative z-10 flex min-h-[420px] max-w-[760px] flex-col justify-end gap-5 p-10 max-[700px]:min-h-[360px] max-[700px]:p-6">
-        <p className="text-sm font-bold uppercase tracking-[0.08em] text-white/75">FJKM KEBEKA</p>
-        <h1 className="text-[clamp(36px,5vw,64px)] font-extrabold leading-none text-white">
-          Pejy fandraisana
-        </h1>
-        <p className="max-w-[560px] text-lg leading-7 text-white/85 max-[700px]:text-base">
-          Tongasoa eto amin&apos;ny tranokalan&apos;ny Fiangonana FJKM Kebeka - Kanada.
-        </p>
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-var(--site-header-height))] w-[min(1120px,calc(100%_-_32px))] flex-col justify-end py-12 max-[700px]:py-8">
+        <div className="flex max-w-[780px] flex-col gap-6">
+          <div className="flex flex-wrap items-center gap-3 text-sm font-bold uppercase tracking-[0.08em] text-white/80">
+            <span>FJKM Kebeka</span>
+            <span className="h-px w-10 bg-white/40" aria-hidden="true" />
+            <span>Kanada</span>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <h1 className="text-[clamp(44px,7vw,88px)] font-black leading-[0.95] text-white">
+              Fiangonana FJKM Kebeka
+            </h1>
+            <p className="max-w-[640px] text-lg leading-8 text-white/88 md:text-xl">
+              Tongasoa eto amin&apos;ny tranokalan&apos;ny Fiangonana FJKM Kebeka - Kanada. Toerana
+              iombonana amin&apos;ny vavaka, fampianarana ary asa fanompoana.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/calendrier"
+              className="animated-border-button inline-flex items-center gap-2 rounded-lg bg-white px-4 py-3 text-sm font-bold text-slate-950"
+            >
+              <CalendarDays className="size-4" aria-hidden="true" />
+              Hijery alimanaka
+            </Link>
+            <Link
+              href="/branches"
+              className="animated-border-button inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-sm font-bold text-white backdrop-blur transition-colors hover:bg-white/18"
+            >
+              Sampana
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

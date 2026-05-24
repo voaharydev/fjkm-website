@@ -61,7 +61,7 @@ export function CalendarYearView({ singleDayEvents, multiDayEvents }: IProps) {
               {/* Month header */}
               <button
                 type="button"
-                className="w-full px-3 py-2 text-center font-semibold text-sm sm:text-base cursor-pointer hover:bg-primary/20 transition-colors bg-transparent border-none appearance-none"
+                className="animated-border-button w-full px-3 py-2 text-center text-sm font-semibold sm:text-base"
                 onClick={() => setSelectedDate(new Date(currentYear, monthIndex, 1))}
                 aria-label={`Select ${month}`}
               >

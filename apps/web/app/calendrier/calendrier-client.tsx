@@ -86,14 +86,14 @@ export function CalendrierClient({
   return (
     <main className="mx-auto min-h-[calc(100svh-80px)] w-[min(1120px,calc(100%_-_32px))] py-12 max-[700px]:py-8">
       <section className="mb-8 flex flex-col gap-4">
-        <h1 className="max-w-[680px] text-[clamp(36px,5vw,64px)] font-extrabold leading-none text-[var(--foreground)]">
+        <h1 className="max-w-[680px] text-[clamp(36px,5vw,64px)] font-extrabold leading-none text-foreground">
           Alimanaka
         </h1>
-        <p className="max-w-xl text-base leading-7 text-[var(--muted)]">
+        <p className="max-w-xl text-base leading-7 text-muted">
           Topimaso amin&apos;ireo hetsika sy fotoana ho avy.
         </p>
         <Link
-          className="inline-flex w-fit items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+          className="inline-flex w-fit items-center gap-2 rounded-lg border border-border bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-[var(--primary)] hover:text-primary"
           href="/calendrier/recurrent"
         >
           Hetsika miverimberina
@@ -109,7 +109,7 @@ export function CalendrierClient({
 
       {fetchError ? (
         <div
-          className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-6 text-[var(--foreground)]"
+          className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-6 text-foreground"
           role="alert"
         >
           Tsy afaka mampiditra ny alimanaka / Impossible de charger le calendrier. Andramo indray
@@ -118,7 +118,7 @@ export function CalendrierClient({
       ) : null}
 
       {showUnconfiguredState ? (
-        <div className="mb-6 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm leading-6 text-[var(--muted)]">
+        <div className="mb-6 rounded-xl border border-border bg-[var(--surface)] px-4 py-3 text-sm leading-6 text-muted">
           Calendrier non configuré / Tsy voarindra ny alimanaka.
         </div>
       ) : null}

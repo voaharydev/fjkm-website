@@ -10,10 +10,9 @@ export const metadata: Metadata = {
 };
 
 const proseBody =
-  "hyphens-auto break-words text-justify [overflow-wrap:anywhere] text-base leading-7 text-[var(--foreground)] max-[700px]:text-[15px] max-[700px]:leading-[1.65]";
+  "hyphens-auto break-words text-justify [overflow-wrap:anywhere] text-base leading-7 text-foreground max-[700px]:text-[15px] max-[700px]:leading-[1.65]";
 
-const sectionTitle =
-  "text-xl font-extrabold text-[var(--foreground)] border-b border-[var(--border)] pb-3";
+const sectionTitle = "text-xl font-extrabold text-foreground border-b border-border pb-3";
 
 function BilingualColumn({
   lang,
@@ -26,7 +25,7 @@ function BilingualColumn({
 }) {
   return (
     <div lang={lang} className="grid gap-3">
-      <p className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">{label}</p>
+      <p className="text-xs font-bold uppercase tracking-[0.08em] text-muted">{label}</p>
       {children}
     </div>
   );
@@ -35,25 +34,25 @@ function BilingualColumn({
 export default function SekolyAlahadyPage() {
   return (
     <main className="mx-auto min-h-[calc(100svh-80px)] w-[min(1120px,calc(100%_-_32px))] py-12 max-[700px]:py-8">
-      <nav className="mb-6 text-sm font-medium text-[var(--muted)]" aria-label="Fil d'Ariane">
+      <nav className="mb-6 text-sm font-medium text-muted" aria-label="Fil d'Ariane">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
             <Link
               href="/branches"
-              className="transition-colors hover:text-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+              className="transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
             >
               Sampana
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="text-[var(--foreground)]" aria-current="page">
+          <li className="text-foreground" aria-current="page">
             {ssaPage.code}
           </li>
         </ol>
       </nav>
 
       <header className="mb-10 max-w-3xl max-[700px]:mb-8">
-        <p className="mb-2 text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
+        <p className="mb-2 text-sm font-bold uppercase tracking-[0.08em] text-muted">
           {ssaPage.eyebrow}
         </p>
         <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -64,10 +63,10 @@ export default function SekolyAlahadyPage() {
             {ssaPage.fullName}
           </span>
         </div>
-        <h1 className="text-[clamp(32px,5vw,56px)] font-extrabold leading-tight text-[var(--foreground)]">
+        <h1 className="text-[clamp(32px,5vw,56px)] font-extrabold leading-tight text-foreground">
           {ssaPage.title}
         </h1>
-        <p className="mt-3 text-base text-[var(--muted)]">
+        <p className="mt-3 text-base text-muted">
           {ssaPage.subtitle.fr} · {ssaPage.subtitle.mg}
         </p>
       </header>
@@ -75,11 +74,11 @@ export default function SekolyAlahadyPage() {
       <div className="grid max-w-4xl gap-10 pb-16 max-[700px]:max-w-none max-[700px]:pb-10">
         <section className="grid gap-6">
           <h2 className={sectionTitle}>Verset / Adin&apos;ny teny</h2>
-          <div className="grid gap-6 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 md:grid-cols-2 md:gap-8">
+          <div className="grid gap-6 rounded-lg border border-border bg-[var(--surface)] p-6 md:grid-cols-2 md:gap-8">
             <BilingualColumn lang="fr" label="Français">
               <blockquote className="border-l-4 border-[var(--primary)] pl-4">
                 <p className={`${proseBody} italic`}>&laquo; {ssaPage.verse.text.fr} &raquo;</p>
-                <footer className="mt-2 text-sm font-semibold text-[var(--muted)]">
+                <footer className="mt-2 text-sm font-semibold text-muted">
                   {ssaPage.verse.reference.fr}
                 </footer>
               </blockquote>
@@ -87,7 +86,7 @@ export default function SekolyAlahadyPage() {
             <BilingualColumn lang="mg" label="Malagasy">
               <blockquote className="border-l-4 border-[var(--primary)] pl-4">
                 <p className={`${proseBody} italic`}>&laquo; {ssaPage.verse.text.mg} &raquo;</p>
-                <footer className="mt-2 text-sm font-semibold text-[var(--muted)]">
+                <footer className="mt-2 text-sm font-semibold text-muted">
                   {ssaPage.verse.reference.mg}
                 </footer>
               </blockquote>
@@ -117,7 +116,7 @@ export default function SekolyAlahadyPage() {
             {ssaPage.teaching.items.map((item, index) => (
               <li
                 key={index}
-                className="grid gap-4 rounded-lg border border-[var(--border)] p-5 md:grid-cols-2"
+                className="grid gap-4 rounded-lg border border-border p-5 md:grid-cols-2"
               >
                 <p className={proseBody} lang="fr">
                   {item.fr}
@@ -138,13 +137,13 @@ export default function SekolyAlahadyPage() {
             {ssaPage.members.stats.map((stat) => (
               <li
                 key={stat.labelFr}
-                className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 text-center shadow-sm"
+                className="rounded-lg border border-border bg-[var(--card)] p-4 text-center shadow-sm"
               >
-                <p className="text-3xl font-extrabold text-[var(--primary)]">{stat.value}</p>
-                <p className="mt-1 text-sm font-semibold text-[var(--foreground)]" lang="fr">
+                <p className="text-3xl font-extrabold text-primary">{stat.value}</p>
+                <p className="mt-1 text-sm font-semibold text-foreground" lang="fr">
                   {stat.labelFr}
                 </p>
-                <p className="text-xs text-[var(--muted)]" lang="mg">
+                <p className="text-xs text-muted" lang="mg">
                   {stat.labelMg}
                 </p>
               </li>
@@ -152,20 +151,20 @@ export default function SekolyAlahadyPage() {
           </ul>
 
           <div className="grid gap-4">
-            <h3 className="text-lg font-bold text-[var(--foreground)]">
+            <h3 className="text-lg font-bold text-foreground">
               {ssaPage.members.classesTitle.fr} / {ssaPage.members.classesTitle.mg}
             </h3>
             <ul className="grid gap-2 sm:grid-cols-2">
               {ssaPage.members.classLevels.map((level) => (
                 <li
                   key={level.code}
-                  className="flex items-baseline gap-3 rounded-md border border-[var(--border)] px-4 py-3"
+                  className="flex items-baseline gap-3 rounded-md border border-border px-4 py-3"
                 >
-                  <span className="text-sm font-black text-[var(--primary)]">{level.code}</span>
-                  <span className="text-sm text-[var(--foreground)]" lang="fr">
+                  <span className="text-sm font-black text-primary">{level.code}</span>
+                  <span className="text-sm text-foreground" lang="fr">
                     {level.ageFr}
                   </span>
-                  <span className="text-sm text-[var(--muted)]" lang="mg">
+                  <span className="text-sm text-muted" lang="mg">
                     ({level.ageMg})
                   </span>
                 </li>
@@ -173,7 +172,7 @@ export default function SekolyAlahadyPage() {
             </ul>
           </div>
 
-          <p className={`${proseBody} text-center text-[var(--muted)]`}>
+          <p className={`${proseBody} text-center text-muted`}>
             <span lang="fr">{ssaPage.members.parentsNote.fr}</span>
             {" · "}
             <span lang="mg">{ssaPage.members.parentsNote.mg}</span>
@@ -202,7 +201,7 @@ export default function SekolyAlahadyPage() {
             <span aria-hidden="true">📧 </span>
             <a
               href={`mailto:${ssaPage.contact.email}`}
-              className="font-semibold text-[var(--primary)] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+              className="font-semibold text-primary underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
             >
               {ssaPage.contact.email}
             </a>
@@ -220,7 +219,7 @@ export default function SekolyAlahadyPage() {
         <p>
           <Link
             href="/branches"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--primary)] transition-colors hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
           >
             ← Miverina any amin&apos;ny lisitry ny sampana
           </Link>

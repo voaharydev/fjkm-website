@@ -21,21 +21,21 @@ export function FitandremanaSchedule({ rules }: FitandremanaScheduleProps) {
   return (
     <div className="grid gap-4">
       {timeLabel ? (
-        <p className="text-sm leading-6 text-[var(--muted)]">
+        <p className="text-sm leading-6 text-muted">
           Fotoam-pivavahana isam-bolana — manomboka amin&apos;ny{" "}
-          <span className="font-semibold text-[var(--foreground)]">{timeLabel}</span>.
+          <span className="font-semibold text-foreground">{timeLabel}</span>.
         </p>
       ) : null}
 
-      <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]">
+      <div className="overflow-hidden rounded-xl border border-border bg-[var(--card)]">
         <div className="hidden min-w-0 sm:block">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-b border-[var(--border)] bg-[var(--surface)]">
-                <th className="w-[34%] px-4 py-3 text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted)]">
+              <tr className="border-b border-border bg-[var(--surface)]">
+                <th className="w-[34%] px-4 py-3 text-xs font-bold uppercase tracking-[0.06em] text-muted">
                   Alahady
                 </th>
-                <th className="px-4 py-3 text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted)]">
+                <th className="px-4 py-3 text-xs font-bold uppercase tracking-[0.06em] text-muted">
                   Hetsika
                 </th>
               </tr>
@@ -46,15 +46,15 @@ export function FitandremanaSchedule({ rules }: FitandremanaScheduleProps) {
 
                 return (
                   <tr
-                    className={`border-b border-[var(--border)] last:border-b-0 ${
+                    className={`border-b border-border last:border-b-0 ${
                       index % 2 === 1 ? "bg-[var(--surface)]/50" : ""
                     }`}
                     key={rule.id}
                   >
-                    <td className="px-4 py-4 align-top text-sm font-semibold capitalize text-[var(--foreground)]">
+                    <td className="px-4 py-4 align-top text-sm font-semibold capitalize text-foreground">
                       {sundayLabel}
                     </td>
-                    <td className="px-4 py-4 align-top text-sm leading-6 text-[var(--foreground)]">
+                    <td className="px-4 py-4 align-top text-sm leading-6 text-foreground">
                       {rule.title}
                     </td>
                   </tr>
@@ -70,17 +70,17 @@ export function FitandremanaSchedule({ rules }: FitandremanaScheduleProps) {
 
             return (
               <article className="grid gap-2 px-4 py-4" key={rule.id}>
-                <p className="text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted)]">
+                <p className="text-xs font-bold uppercase tracking-[0.06em] text-muted">
                   {sundayLabel}
                 </p>
-                <p className="text-sm leading-6 text-[var(--foreground)]">{rule.title}</p>
+                <p className="text-sm leading-6 text-foreground">{rule.title}</p>
               </article>
             );
           })}
         </div>
       </div>
 
-      <p className="text-sm leading-6 text-[var(--muted)]">{fitandremanaTableNote}</p>
+      <p className="text-sm leading-6 text-muted">{fitandremanaTableNote}</p>
     </div>
   );
 }

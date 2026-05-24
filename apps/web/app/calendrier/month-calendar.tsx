@@ -29,7 +29,7 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
       <div className="min-w-0 overflow-x-auto">
         <header className="flex items-center justify-between gap-4 border-b border-[var(--calendar-border)] px-4 py-3">
           <button
-            className="grid size-9 place-items-center rounded-full text-[var(--foreground)] hover:bg-[var(--surface)]"
+            className="animated-border-button animated-icon-button grid size-9 place-items-center text-foreground"
             type="button"
             aria-label="Volana teo aloha"
             onClick={() => {
@@ -45,12 +45,12 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
             </svg>
           </button>
 
-          <h2 className="text-base font-semibold capitalize text-[var(--foreground)] sm:text-lg">
+          <h2 className="text-base font-semibold capitalize text-foreground sm:text-lg">
             {format(visibleMonth, "MMMM yyyy", { locale: fr })}
           </h2>
 
           <button
-            className="grid size-9 place-items-center rounded-full text-[var(--foreground)] hover:bg-[var(--surface)]"
+            className="animated-border-button animated-icon-button grid size-9 place-items-center text-foreground"
             type="button"
             aria-label="Volana manaraka"
             onClick={() => {
@@ -67,7 +67,7 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
           </button>
         </header>
 
-        <div className="grid min-w-[720px] grid-cols-7 border-b border-[var(--calendar-border)] text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--muted)] sm:min-w-0 sm:text-xs">
+        <div className="grid min-w-[720px] grid-cols-7 border-b border-[var(--calendar-border)] text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-muted sm:min-w-0 sm:text-xs">
           {weekDays.map((day) => (
             <div className="py-2.5 sm:py-3" key={day}>
               {day}
@@ -94,7 +94,7 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
                 <div className="flex h-5 shrink-0 items-start justify-end">
                   <span
                     className={`text-sm font-semibold ${
-                      isCurrentMonth ? "text-[var(--foreground)]" : "text-[var(--muted)]/50"
+                      isCurrentMonth ? "text-foreground" : "text-muted/50"
                     }`}
                   >
                     {format(day, "d")}

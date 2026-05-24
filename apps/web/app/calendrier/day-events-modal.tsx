@@ -22,24 +22,22 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
     >
       <section
         aria-labelledby="day-events-title"
-        className="w-full max-w-lg overflow-hidden rounded-2xl bg-[var(--background)] text-[var(--foreground)] shadow-2xl ring-1 ring-[var(--border)]"
+        className="w-full max-w-lg overflow-hidden rounded-2xl bg-[var(--background)] text-foreground shadow-2xl ring-1 ring-[var(--border)]"
         role="dialog"
         aria-modal="true"
         onClick={(event) => {
           event.stopPropagation();
         }}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
-              Hetsika
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.08em] text-muted">Hetsika</p>
             <h2 id="day-events-title" className="mt-1 text-lg font-semibold capitalize">
               {format(date, "EEEE d MMMM yyyy", { locale: fr })}
             </h2>
           </div>
           <button
-            className="grid size-9 shrink-0 place-items-center rounded-full text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
+            className="animated-border-button animated-icon-button grid size-9 shrink-0 place-items-center text-muted hover:text-foreground"
             type="button"
             aria-label="Hidio"
             onClick={onClose}
@@ -64,7 +62,7 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
                   key={event.id}
                 >
                   <div className="grid min-h-12 place-items-center rounded-lg bg-[var(--background)] px-2 text-center">
-                    <p className="text-sm font-bold text-[var(--primary)]">{event.time}</p>
+                    <p className="text-sm font-bold text-primary">{event.time}</p>
                   </div>
                   <div className="min-w-0">
                     <div className="flex min-w-0 items-center gap-2">
@@ -75,10 +73,10 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
                       <h3 className="truncate text-sm font-semibold">{event.title}</h3>
                     </div>
                     {event.recurring ? (
-                      <p className="mt-1 text-xs text-[var(--muted)]">Miverimberina / Récurrent</p>
+                      <p className="mt-1 text-xs text-muted">Miverimberina / Récurrent</p>
                     ) : null}
                     {event.description ? (
-                      <p className="mt-1 text-sm text-[var(--muted)]">{event.description}</p>
+                      <p className="mt-1 text-sm text-muted">{event.description}</p>
                     ) : null}
                   </div>
                 </article>
@@ -86,8 +84,8 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
             </div>
           ) : (
             <div className="rounded-xl bg-[var(--surface)] px-4 py-8 text-center">
-              <p className="text-sm font-semibold text-[var(--foreground)]">Tsy misy hetsika</p>
-              <p className="mt-1 text-sm leading-6 text-[var(--muted)]">
+              <p className="text-sm font-semibold text-foreground">Tsy misy hetsika</p>
+              <p className="mt-1 text-sm leading-6 text-muted">
                 Tsy misy voalahatra amin&apos;ity andro ity.
               </p>
             </div>

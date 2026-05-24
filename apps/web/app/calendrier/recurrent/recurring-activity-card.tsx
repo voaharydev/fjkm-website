@@ -28,8 +28,8 @@ export function RecurringActivityCard({ rule }: RecurringActivityCardProps) {
   const showLocation = shouldShowLocation(when, location);
 
   return (
-    <article className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm">
-      <p className="text-sm font-medium leading-6 text-[var(--foreground)]">{when}</p>
+    <article className="flex flex-col gap-3 rounded-xl border border-border bg-[var(--card)] p-5 shadow-sm">
+      <p className="text-sm font-medium leading-6 text-foreground">{when}</p>
 
       <div className="flex items-start gap-3">
         <span
@@ -37,22 +37,20 @@ export function RecurringActivityCard({ rule }: RecurringActivityCardProps) {
           aria-hidden="true"
         />
         <div className="min-w-0 flex-1">
-          <h3 className="text-base font-bold leading-snug text-[var(--foreground)]">
-            {rule.title}
-          </h3>
+          <h3 className="text-base font-bold leading-snug text-foreground">{rule.title}</h3>
           {branchName ? (
-            <p className="mt-2 text-sm font-semibold text-[var(--primary)]">{branchName}</p>
+            <p className="mt-2 text-sm font-semibold text-primary">{branchName}</p>
           ) : null}
         </div>
       </div>
 
       {showLocation ? (
-        <p className="text-sm text-[var(--muted)]">
-          <span className="font-semibold text-[var(--foreground)]">Toerana :</span> {location}
+        <p className="text-sm text-muted">
+          <span className="font-semibold text-foreground">Toerana :</span> {location}
         </p>
       ) : null}
 
-      {note ? <p className="text-xs italic leading-5 text-[var(--muted)]">{note}</p> : null}
+      {note ? <p className="text-xs italic leading-5 text-muted">{note}</p> : null}
     </article>
   );
 }

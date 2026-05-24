@@ -5,7 +5,7 @@ export function HistoriqueEventItem({ event }: { event: HistoriqueEvent }) {
   if (event.date) {
     return (
       <>
-        <span className="font-semibold text-[var(--foreground)]">{event.date}</span>
+        <span className="font-semibold text-foreground">{event.date}</span>
         {`: ${event.text}`}
       </>
     );
@@ -13,7 +13,7 @@ export function HistoriqueEventItem({ event }: { event: HistoriqueEvent }) {
 
   const match = event.text.match(/^(.+?:)\s*/);
   if (!match) {
-    return <span className="text-[var(--foreground)]">{event.text}</span>;
+    return <span className="text-foreground">{event.text}</span>;
   }
 
   const prefix = match[1];
@@ -21,7 +21,7 @@ export function HistoriqueEventItem({ event }: { event: HistoriqueEvent }) {
 
   return (
     <>
-      <span className="font-semibold text-[var(--foreground)]">{prefix}</span>
+      <span className="font-semibold text-foreground">{prefix}</span>
       {rest ? ` ${rest}` : null}
     </>
   );
