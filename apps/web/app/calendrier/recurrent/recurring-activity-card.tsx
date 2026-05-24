@@ -37,7 +37,9 @@ export function RecurringActivityCard({ rule }: RecurringActivityCardProps) {
           aria-hidden="true"
         />
         <div className="min-w-0 flex-1">
-          <h3 className="text-base font-bold leading-snug text-[var(--foreground)]">{rule.title}</h3>
+          <h3 className="text-base font-bold leading-snug text-[var(--foreground)]">
+            {rule.title}
+          </h3>
           {branchName ? (
             <p className="mt-2 text-sm font-semibold text-[var(--primary)]">{branchName}</p>
           ) : null}

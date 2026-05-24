@@ -19,7 +19,9 @@ function ruleSortKey(rule: RecurringEventRule): string {
   return `${rule.weekday}|${week}|${rule.time}|${rule.title}`;
 }
 
-export function groupRecurringRulesByCategory(rules: RecurringEventRule[]): RecurringCategorySection[] {
+export function groupRecurringRulesByCategory(
+  rules: RecurringEventRule[]
+): RecurringCategorySection[] {
   const buckets = new Map<RecurringEventCategory | "other", RecurringEventRule[]>();
 
   for (const rule of rules) {

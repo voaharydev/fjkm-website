@@ -15,8 +15,12 @@ export function RecurringRulesList({ rules }: RecurringRulesListProps) {
   if (sections.length === 0) {
     return (
       <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-10 text-center">
-        <p className="text-sm font-semibold text-[var(--foreground)]">{recurringPageStates.emptyTitle}</p>
-        <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{recurringPageStates.emptyBody}</p>
+        <p className="text-sm font-semibold text-[var(--foreground)]">
+          {recurringPageStates.emptyTitle}
+        </p>
+        <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+          {recurringPageStates.emptyBody}
+        </p>
       </div>
     );
   }

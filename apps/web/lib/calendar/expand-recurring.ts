@@ -68,7 +68,11 @@ function getLastWeekdayOfMonth(year: number, monthIndex: number, weekday: number
   return last;
 }
 
-function resolveMonthlyDate(year: number, monthIndex: number, rule: RecurringEventRule): Date | null {
+function resolveMonthlyDate(
+  year: number,
+  monthIndex: number,
+  rule: RecurringEventRule
+): Date | null {
   if (rule.weekOfMonth === "last") {
     return getLastWeekdayOfMonth(year, monthIndex, rule.weekday);
   }
@@ -79,7 +83,11 @@ function resolveMonthlyDate(year: number, monthIndex: number, rule: RecurringEve
 
   let week = rule.weekOfMonth;
 
-  if (rule.weekday === 0 && rule.shiftIf5Sundays && countWeekdaysInMonth(year, monthIndex, 0) === 5) {
+  if (
+    rule.weekday === 0 &&
+    rule.shiftIf5Sundays &&
+    countWeekdaysInMonth(year, monthIndex, 0) === 5
+  ) {
     if (week === 3) {
       week = 4;
     } else if (week === 4) {
@@ -125,7 +133,11 @@ export function expandRecurringRules(
   toDate: Date
 ): CalendarEvent[] {
   const events: CalendarEvent[] = [];
-  const fromKey = formatDateKey(fromDate.getFullYear(), fromDate.getMonth() + 1, fromDate.getDate());
+  const fromKey = formatDateKey(
+    fromDate.getFullYear(),
+    fromDate.getMonth() + 1,
+    fromDate.getDate()
+  );
   const toKey = formatDateKey(toDate.getFullYear(), toDate.getMonth() + 1, toDate.getDate());
   const rangeStart = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
   const rangeEnd = new Date(toDate.getFullYear(), toDate.getMonth(), toDate.getDate());
@@ -139,7 +151,11 @@ export function expandRecurringRules(
       }
 
       while (cursor <= rangeEnd) {
-        const dateKey = formatDateKey(cursor.getFullYear(), cursor.getMonth() + 1, cursor.getDate());
+        const dateKey = formatDateKey(
+          cursor.getFullYear(),
+          cursor.getMonth() + 1,
+          cursor.getDate()
+        );
 
         if (dateKey >= fromKey && dateKey <= toKey && isInRuleRange(dateKey, rule)) {
           events.push(ruleToEvent(rule, dateKey));

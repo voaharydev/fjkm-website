@@ -41,7 +41,8 @@ export const recurringCategoryMeta: RecurringCategoryMeta[] = [
 
 export const recurringPageStates = {
   emptyTitle: "Tsy misy hetsika miverimberina",
-  emptyBody: "Mbola tsy voalaza ny fandaharan'ny asa miverimberina. Andraso kely na mifandraisa amin'ny birao.",
+  emptyBody:
+    "Mbola tsy voalaza ny fandaharan'ny asa miverimberina. Andraso kely na mifandraisa amin'ny birao.",
   error:
     "Tsy afaka mampiditra ny fandaharan'ny asa miverimberina amin'izao. Andramo indray afaka kelikely.",
   unconfigured: "Tsy mbola voarindra ny fandaharan'ny asa miverimberina.",

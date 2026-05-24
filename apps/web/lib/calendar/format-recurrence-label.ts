@@ -146,7 +146,10 @@ export function formatHumanLocation(description: string | undefined): string | u
     return undefined;
   }
 
-  if (locationPart.toLowerCase().includes("zoom") && locationPart.toLowerCase().includes("fiangonana")) {
+  if (
+    locationPart.toLowerCase().includes("zoom") &&
+    locationPart.toLowerCase().includes("fiangonana")
+  ) {
     return "Fiangonana na Zoom";
   }
 

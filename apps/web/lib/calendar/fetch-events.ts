@@ -51,7 +51,11 @@ export async function fetchCalendarEvents(): Promise<FetchCalendarResult> {
       return { events, recurringRules: [], error: true };
     }
 
-    if (process.env.NODE_ENV === "development" && events.length === 0 && oneOffResult.csv.trim().includes(",")) {
+    if (
+      process.env.NODE_ENV === "development" &&
+      events.length === 0 &&
+      oneOffResult.csv.trim().includes(",")
+    ) {
       console.warn(
         "[calendar] CSV fetched but no one-off events parsed — check column headers (date, time, title)"
       );

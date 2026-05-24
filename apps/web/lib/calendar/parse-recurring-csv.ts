@@ -1,6 +1,11 @@
 import { fitandremanaWorshipTime } from "@/content/recurring-page";
 import { formatDateKey, isValidDateKey } from "./date-utils";
-import type { CalendarEventColor, RecurrenceFrequency, RecurringEventRule, WeekOfMonth } from "./types";
+import type {
+  CalendarEventColor,
+  RecurrenceFrequency,
+  RecurringEventRule,
+  WeekOfMonth,
+} from "./types";
 
 const VALID_COLORS: CalendarEventColor[] = ["blue", "green", "orange", "purple", "rose"];
 
@@ -164,7 +169,9 @@ function parseWeekOfMonth(value: string | undefined): WeekOfMonth | undefined {
 function parseShiftIf5Sundays(value: string | undefined): boolean {
   const normalized = value?.trim().toLowerCase();
 
-  return normalized === "yes" || normalized === "true" || normalized === "1" || normalized === "oui";
+  return (
+    normalized === "yes" || normalized === "true" || normalized === "1" || normalized === "oui"
+  );
 }
 
 export function parseRecurringSheetCsv(csv: string): RecurringEventRule[] {
@@ -234,7 +241,9 @@ export function parseRecurringSheetCsv(csv: string): RecurringEventRule[] {
     const categoryValue = cells[columnIndex.category]?.trim().toLowerCase();
     const category =
       columnIndex.category === -1 ||
-      (categoryValue !== "fitandremana" && categoryValue !== "sampana" && categoryValue !== "voamiera")
+      (categoryValue !== "fitandremana" &&
+        categoryValue !== "sampana" &&
+        categoryValue !== "voamiera")
         ? undefined
         : categoryValue;
     const branch =
@@ -244,9 +253,7 @@ export function parseRecurringSheetCsv(csv: string): RecurringEventRule[] {
         ? undefined
         : cells[columnIndex.description]?.trim() || undefined;
     const startDateKey =
-      columnIndex.startDate === -1
-        ? undefined
-        : parseDateKey(cells[columnIndex.startDate]?.trim());
+      columnIndex.startDate === -1 ? undefined : parseDateKey(cells[columnIndex.startDate]?.trim());
     const endDateKey =
       columnIndex.endDate === -1 ? undefined : parseDateKey(cells[columnIndex.endDate]?.trim());
     const shiftIf5Sundays =

@@ -47,18 +47,18 @@ First row must be headers (case-insensitive):
 
 ### Recurring events (tab 2)
 
-| Column               | Required | Example    | Notes                                              |
-| -------------------- | -------- | ---------- | -------------------------------------------------- |
-| `frequency`          | yes      | `weekly`   | `weekly` or `monthly`                              |
-| `weekday`            | yes      | `sunday`   | `monday`…`sunday` (FR/MG aliases supported)         |
-| `week_of_month`      | monthly  | `1`        | `1`–`5` or `last`                                  |
-| `shift_if_5_sundays` | no       | `yes`      | Shifts 3rd/4th Sunday rules when month has 5 Sundays |
-| `time`               | yes      | `10:00`    | 24-hour `HH:mm`                                    |
-| `title`              | yes      | `…`        | Event title                                        |
-| `color`              | no       | `blue`     | Same palette as one-off events                     |
-| `category`           | no       | `sampana`  | `fitandremana`, `sampana`, or `voamiera`           |
-| `branch`             | no       | `SSA`      | Branch code                                        |
-| `description`        | no       | `…`        | Shown in the day detail modal                      |
+| Column               | Required | Example   | Notes                                                |
+| -------------------- | -------- | --------- | ---------------------------------------------------- |
+| `frequency`          | yes      | `weekly`  | `weekly` or `monthly`                                |
+| `weekday`            | yes      | `sunday`  | `monday`…`sunday` (FR/MG aliases supported)          |
+| `week_of_month`      | monthly  | `1`       | `1`–`5` or `last`                                    |
+| `shift_if_5_sundays` | no       | `yes`     | Shifts 3rd/4th Sunday rules when month has 5 Sundays |
+| `time`               | yes      | `10:00`   | 24-hour `HH:mm`                                      |
+| `title`              | yes      | `…`       | Event title                                          |
+| `color`              | no       | `blue`    | Same palette as one-off events                       |
+| `category`           | no       | `sampana` | `fitandremana`, `sampana`, or `voamiera`             |
+| `branch`             | no       | `SSA`     | Branch code                                          |
+| `description`        | no       | `…`       | Shown in the day detail modal                        |
 
 ### Publish the sheet
 
