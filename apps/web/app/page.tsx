@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { AccueilCarousel } from "@/components/accueil-carousel";
+import { AccueilPresentation } from "@/components/accueil-presentation";
 
 export default function Home() {
   return (
     <main className="mx-auto min-h-[calc(100svh-80px)] w-[min(1120px,calc(100%_-_32px))] pb-16 pt-8 max-[700px]:pb-10 max-[700px]:pt-5">
-      <AccueilCarousel />
+      <AccueilPresentation />
 
       <section className="flex flex-col gap-8 py-12 max-[700px]:py-8">
         <div className="flex flex-col gap-3">
@@ -62,10 +62,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="flex flex-col md:flex-row gap-8 py-12 max-[700px]:py-8 border-t border-[var(--muted)] pt-12">
+      <section className="flex flex-col md:flex-row gap-3 py-5 max-[700px]:py-4 border-t border-[var(--muted)]">
         {/* Photo du Pasteur */}
-        <div className="flex-shrink-0 md:w-1/3">
-          <div className="relative aspect-[3/4] w-full max-w-[300px] overflow-hidden rounded-lg shadow-lg">
+        <div className="flex-shrink-0 md:w-1/6">
+          <div className="relative aspect-[3/4] w-full max-w-[200px] overflow-hidden rounded-lg shadow-lg">
             <Image
               src="/images/pasteur.png"
               alt="Pasteur Rakotondgdrabe Andrianaharijaona Ndrianja"
@@ -82,7 +82,7 @@ export default function Home() {
         </div>
 
         {/* Contenu du message */}
-        <div className="flex-1 text-base leading-8 text-[var(--foreground)] space-y-4">
+        <div className="flex-1 text-base leading-7 text-[var(--foreground)] space-y-3">
           <p className="italic font-semibold">Ry Havana,</p>
 
           <p>
