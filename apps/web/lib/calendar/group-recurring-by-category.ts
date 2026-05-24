@@ -1,3 +1,4 @@
+import { recurringCategoryMeta } from "@/content/recurring-page";
 import type { RecurringEventCategory, RecurringEventRule } from "./types";
 
 export type RecurringCategorySection = {
@@ -6,33 +7,6 @@ export type RecurringCategorySection = {
   description: string;
   rules: RecurringEventRule[];
 };
-
-const CATEGORY_META: {
-  category: RecurringEventCategory | "other";
-  title: string;
-  description: string;
-}[] = [
-  {
-    category: "fitandremana",
-    title: "Fandaharan'ny fitandremana",
-    description: "Fotoam-pivavahana sy hetsika ara-pivavahana isam-bolana.",
-  },
-  {
-    category: "sampana",
-    title: "Hetsika sampana",
-    description: "Fivoriana sy asa ataon'ny sampana isaky ny herinandro na isam-bolana.",
-  },
-  {
-    category: "voamiera",
-    title: "Voamiera",
-    description: "Asa ataon'ny voamiera mandrafitra ny fiangonana.",
-  },
-  {
-    category: "other",
-    title: "Hetsika hafa",
-    description: "Hetsika miverimberina tsy voarakitra amin'ny sokajy ambony.",
-  },
-];
 
 function ruleSortKey(rule: RecurringEventRule): string {
   const week =
@@ -55,16 +29,18 @@ export function groupRecurringRulesByCategory(rules: RecurringEventRule[]): Recu
     buckets.set(key, list);
   }
 
-  return CATEGORY_META.map((meta) => {
-    const sectionRules = (buckets.get(meta.category) ?? []).sort((a, b) =>
-      ruleSortKey(a).localeCompare(ruleSortKey(b))
-    );
+  return recurringCategoryMeta
+    .map((meta) => {
+      const sectionRules = (buckets.get(meta.category) ?? []).sort((a, b) =>
+        ruleSortKey(a).localeCompare(ruleSortKey(b))
+      );
 
-    return {
-      category: meta.category,
-      title: meta.title,
-      description: meta.description,
-      rules: sectionRules,
-    };
-  }).filter((section) => section.rules.length > 0);
+      return {
+        category: meta.category,
+        title: meta.title,
+        description: meta.description,
+        rules: sectionRules,
+      };
+    })
+    .filter((section) => section.rules.length > 0);
 }

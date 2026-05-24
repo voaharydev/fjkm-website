@@ -1,3 +1,4 @@
+import { fitandremanaWorshipTime } from "@/content/recurring-page";
 import { formatDateKey, isValidDateKey } from "./date-utils";
 import type { CalendarEventColor, RecurrenceFrequency, RecurringEventRule, WeekOfMonth } from "./types";
 
@@ -253,12 +254,14 @@ export function parseRecurringSheetCsv(csv: string): RecurringEventRule[] {
         ? undefined
         : parseShiftIf5Sundays(cells[columnIndex.shiftIf5Sundays]?.trim());
 
-    const ruleKey = `${frequency}|${weekday}|${weekOfMonth ?? ""}|${time}|${titleValue}`;
+    const resolvedTime = category === "fitandremana" ? fitandremanaWorshipTime : time;
+
+    const ruleKey = `${frequency}|${weekday}|${weekOfMonth ?? ""}|${resolvedTime}|${titleValue}`;
 
     rules.push({
       id: createRuleId(ruleKey),
       title: titleValue,
-      time,
+      time: resolvedTime,
       frequency,
       weekday,
       weekOfMonth,
