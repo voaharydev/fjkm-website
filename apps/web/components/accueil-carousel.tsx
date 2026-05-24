@@ -14,7 +14,7 @@ type TextSlide = {
 
 const textSlides: [TextSlide, ...TextSlide[]] = [
   {
-    main: "PEJY FANDRAISANA",
+    main: "FJKM KEBEKA",
     title: "Pejy fandraisana",
     description: "Tongasoa eto amin'ny tranokalan'ny Fiangonana FJKM Kebeka - Kanada.",
     image: "/images/fjkm.jpg",

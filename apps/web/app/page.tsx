@@ -65,14 +65,16 @@ export default function Home() {
       <section className="flex flex-col md:flex-row gap-8 py-12 max-[700px]:py-8 border-t border-[var(--muted)] pt-12">
         {/* Photo du Pasteur */}
         <div className="flex-shrink-0 md:w-1/3">
-          <Image
-            src="/images/pasteur.png"
-            alt="Pasteur Rakotondrabe Andrianaharijaona Ndrianja"
-            width={300}
-            height={400}
-            className="rounded-lg shadow-lg object-cover"
-            priority
-          />
+          <div className="relative aspect-[3/4] w-full max-w-[300px] overflow-hidden rounded-lg shadow-lg">
+            <Image
+              src="/images/pasteur.png"
+              alt="Pasteur Rakotondgdrabe Andrianaharijaona Ndrianja"
+              fill
+              sizes="(min-width: 768px) 300px, calc(100vw - 32px)"
+              className="object-cover"
+              priority
+            />
+          </div>
           <p className="mt-4 text-sm font-semibold text-[var(--foreground)]">
             RAKOTONDRABE ANDRIANAHARIJAONA Ndrianja
           </p>
