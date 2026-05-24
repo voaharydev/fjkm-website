@@ -1,6 +1,9 @@
-import { parseRecurringSheetCsv } from "./parse-recurring-csv";
-import { parseSheetCsv } from "./parse-sheet-csv";
 import type { FetchCalendarResult } from "./types";
+
+function readEnv(name: string): string | undefined {
+  const value = process.env[name]?.trim();
+  return value ? value : undefined;
+}
 
 async function fetchSheetCsv(sheetId: string, gid: string): Promise<{ csv: string; ok: boolean }> {
   const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`;
@@ -14,9 +17,9 @@ async function fetchSheetCsv(sheetId: string, gid: string): Promise<{ csv: strin
 }
 
 export async function fetchCalendarEvents(): Promise<FetchCalendarResult> {
-  const sheetId = process.env.GOOGLE_SHEET_ID;
-  const gid = process.env.GOOGLE_SHEET_GID ?? "0";
-  const recurringGid = process.env.GOOGLE_SHEET_RECURRING_GID;
+  const sheetId = readEnv("GOOGLE_SHEET_ID");
+  const gid = readEnv("GOOGLE_SHEET_GID") ?? "0";
+  const recurringGid = readEnv("GOOGLE_SHEET_RECURRING_GID");
 
   if (!sheetId) {
     if (process.env.NODE_ENV === "development") {
@@ -27,6 +30,10 @@ export async function fetchCalendarEvents(): Promise<FetchCalendarResult> {
   }
 
   try {
+    const [{ parseRecurringSheetCsv }, { parseSheetCsv }] = await Promise.all([
+      import("./parse-recurring-csv"),
+      import("./parse-sheet-csv"),
+    ]);
     const fetches = [fetchSheetCsv(sheetId, gid)];
 
     if (recurringGid) {
@@ -80,25 +87,26 @@ export async function fetchCalendarEvents(): Promise<FetchCalendarResult> {
 }
 
 export function isCalendarConfigured(): boolean {
-  return Boolean(process.env.GOOGLE_SHEET_ID);
+  return Boolean(readEnv("GOOGLE_SHEET_ID"));
 }
 
 export function isRecurringConfigured(): boolean {
-  return Boolean(process.env.GOOGLE_SHEET_ID && process.env.GOOGLE_SHEET_RECURRING_GID);
+  return Boolean(readEnv("GOOGLE_SHEET_ID") && readEnv("GOOGLE_SHEET_RECURRING_GID"));
 }
 
 export async function fetchRecurringRules(): Promise<{
   rules: FetchCalendarResult["recurringRules"];
   error?: boolean;
 }> {
-  const sheetId = process.env.GOOGLE_SHEET_ID;
-  const recurringGid = process.env.GOOGLE_SHEET_RECURRING_GID;
+  const sheetId = readEnv("GOOGLE_SHEET_ID");
+  const recurringGid = readEnv("GOOGLE_SHEET_RECURRING_GID");
 
   if (!sheetId || !recurringGid) {
     return { rules: [] };
   }
 
   try {
+    const { parseRecurringSheetCsv } = await import("./parse-recurring-csv");
     const result = await fetchSheetCsv(sheetId, recurringGid);
 
     if (!result.ok) {
