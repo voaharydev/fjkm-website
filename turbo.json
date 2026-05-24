@@ -1,7 +1,7 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
-  "globalEnv": ["GOOGLE_SHEET_ID", "GOOGLE_SHEET_GID", "NODE_ENV"],
+  "globalEnv": ["GOOGLE_SHEET_ID", "GOOGLE_SHEET_GID", "GOOGLE_SHEET_RECURRING_GID", "NODE_ENV"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

@@ -1,48 +1,110 @@
+import { parseRecurringSheetCsv } from "./parse-recurring-csv";
 import { parseSheetCsv } from "./parse-sheet-csv";
 import type { FetchCalendarResult } from "./types";
+
+async function fetchSheetCsv(sheetId: string, gid: string): Promise<{ csv: string; ok: boolean }> {
+  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`;
+  const response = await fetch(url, { next: { revalidate: 300 } });
+
+  if (!response.ok) {
+    return { csv: "", ok: false };
+  }
+
+  return { csv: await response.text(), ok: true };
+}
 
 export async function fetchCalendarEvents(): Promise<FetchCalendarResult> {
   const sheetId = process.env.GOOGLE_SHEET_ID;
   const gid = process.env.GOOGLE_SHEET_GID ?? "0";
+  const recurringGid = process.env.GOOGLE_SHEET_RECURRING_GID;
 
   if (!sheetId) {
     if (process.env.NODE_ENV === "development") {
       console.warn("[calendar] GOOGLE_SHEET_ID is not configured");
     }
 
-    return { events: [] };
+    return { events: [], recurringRules: [] };
   }
 
-  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`;
-
   try {
-    const response = await fetch(url, { next: { revalidate: 300 } });
+    const fetches = [fetchSheetCsv(sheetId, gid)];
 
-    if (!response.ok) {
-      console.error(
-        "[calendar] Failed to fetch Google Sheet:",
-        response.status,
-        response.statusText
-      );
-      return { events: [], error: true };
+    if (recurringGid) {
+      fetches.push(fetchSheetCsv(sheetId, recurringGid));
     }
 
-    const csv = await response.text();
-    const events = parseSheetCsv(csv);
+    const results = await Promise.all(fetches);
+    const oneOffResult = results[0];
 
-    if (process.env.NODE_ENV === "development" && events.length === 0 && csv.trim().includes(",")) {
+    if (!oneOffResult?.ok) {
+      console.error("[calendar] Failed to fetch one-off Google Sheet tab");
+      return { events: [], recurringRules: [], error: true };
+    }
+
+    const events = parseSheetCsv(oneOffResult.csv);
+    const recurringResult = results[1];
+    const recurringRules =
+      recurringGid && recurringResult?.ok ? parseRecurringSheetCsv(recurringResult.csv) : [];
+
+    if (recurringGid && recurringResult && !recurringResult.ok) {
+      console.error("[calendar] Failed to fetch recurring Google Sheet tab");
+      return { events, recurringRules: [], error: true };
+    }
+
+    if (process.env.NODE_ENV === "development" && events.length === 0 && oneOffResult.csv.trim().includes(",")) {
       console.warn(
-        "[calendar] CSV fetched but no events parsed — check column headers (date, time, title)"
+        "[calendar] CSV fetched but no one-off events parsed — check column headers (date, time, title)"
       );
     }
 
-    return { events };
+    if (
+      process.env.NODE_ENV === "development" &&
+      recurringGid &&
+      recurringRules.length === 0 &&
+      recurringResult?.csv.trim().includes(",")
+    ) {
+      console.warn(
+        "[calendar] Recurring CSV fetched but no rules parsed — check column headers (frequency, weekday, time, title)"
+      );
+    }
+
+    return { events, recurringRules };
   } catch (error) {
     console.error("[calendar] Failed to fetch Google Sheet:", error);
-    return { events: [], error: true };
+    return { events: [], recurringRules: [], error: true };
   }
 }
 
 export function isCalendarConfigured(): boolean {
   return Boolean(process.env.GOOGLE_SHEET_ID);
+}
+
+export function isRecurringConfigured(): boolean {
+  return Boolean(process.env.GOOGLE_SHEET_ID && process.env.GOOGLE_SHEET_RECURRING_GID);
+}
+
+export async function fetchRecurringRules(): Promise<{
+  rules: FetchCalendarResult["recurringRules"];
+  error?: boolean;
+}> {
+  const sheetId = process.env.GOOGLE_SHEET_ID;
+  const recurringGid = process.env.GOOGLE_SHEET_RECURRING_GID;
+
+  if (!sheetId || !recurringGid) {
+    return { rules: [] };
+  }
+
+  try {
+    const result = await fetchSheetCsv(sheetId, recurringGid);
+
+    if (!result.ok) {
+      console.error("[calendar] Failed to fetch recurring Google Sheet tab");
+      return { rules: [], error: true };
+    }
+
+    return { rules: parseRecurringSheetCsv(result.csv) };
+  } catch (error) {
+    console.error("[calendar] Failed to fetch recurring Google Sheet:", error);
+    return { rules: [], error: true };
+  }
 }
