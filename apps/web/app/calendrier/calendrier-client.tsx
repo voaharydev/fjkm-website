@@ -77,15 +77,13 @@ export function CalendrierClient({ initialEvents, recurringRules }: CalendrierCl
   }, [currentWeekDays, events]);
 
   return (
-    <main className="homepage themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
-      <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(54svh-var(--site-header-height))]">
+    <main className="themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
+      <section className="flex items-center md:min-h-[calc(54svh-var(--site-header-height))]">
         <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24">
           <div className="flex flex-col gap-4">
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-muted">Fiangonana</p>
-            <h1 className="max-w-[780px] text-[clamp(42px,8vw,76px)] font-black leading-[0.95] text-foreground">
-              Alimanaka
-            </h1>
-            <p className="max-w-[640px] text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            <p className="page-eyebrow text-muted">Fiangonana</p>
+            <h1 className="page-title max-w-[780px] text-foreground">Alimanaka</h1>
+            <p className="body-copy-lg max-w-[640px] text-muted">
               Topimaso amin&apos;ireo hetsika sy fotoana ho avy.
             </p>
           </div>
@@ -96,14 +94,16 @@ export function CalendrierClient({ initialEvents, recurringRules }: CalendrierCl
         </div>
       </section>
 
-      <section className="home-section">
+      <section>
         <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24">
           <MonthCalendar
             events={monthEvents}
             onMonthChange={setVisibleMonth}
             visibleMonth={visibleMonth}
           />
-          <CurrentWeekPanel days={currentWeekDays} events={currentWeekEvents} />
+          {currentWeekEvents.length > 0 ? (
+            <CurrentWeekPanel days={currentWeekDays} events={currentWeekEvents} />
+          ) : null}
         </div>
       </section>
     </main>

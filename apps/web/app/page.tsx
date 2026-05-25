@@ -41,13 +41,11 @@ export default function Home() {
       <section className="home-section flex items-center bg-[var(--surface)] md:min-h-[calc(100svh-var(--site-header-height))]">
         <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-4 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:gap-5 sm:py-16 md:py-20 lg:py-24">
           <article className="home-card bg-[var(--background)] p-5 sm:p-6 lg:p-8">
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-primary">
-              Lohahevitra ny volana
-            </p>
-            <h2 className="mt-3 max-w-[560px] text-[clamp(28px,8vw,40px)] font-black leading-tight text-foreground">
+            <p className="page-eyebrow text-primary">Lohahevitra ny volana</p>
+            <h2 className="subsection-title mt-3 max-w-[560px] text-foreground">
               Miasa ao amin&apos;ny mino ny Fanahy Masina.
             </h2>
-            <p className="mt-4 max-w-[540px] text-[15px] leading-7 text-muted sm:text-base">
+            <p className="body-copy mt-4 max-w-[540px] text-muted">
               Hafatra ho an&apos;ny volana Mey 2026: aoka hovelomina amin&apos;ny finoana sy asa
               fanompoana ny fiainana tarihin&apos;ny Fanahy Masina.
             </p>
@@ -79,15 +77,13 @@ export default function Home() {
 
           <div className="flex max-w-[700px] flex-col gap-6 md:gap-8">
             <div className="flex flex-col gap-4">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-primary">
-                Hafatry ny mpitandrina
-              </p>
-              <h2 className="text-[clamp(30px,7vw,48px)] font-black leading-tight text-foreground md:text-[clamp(34px,4.8vw,48px)]">
+              <p className="page-eyebrow text-primary">Hafatry ny mpitandrina</p>
+              <h2 className="section-title text-foreground">
                 Fiangonana miorina amin&apos;ny Filazantsara, manompo eto Kebeka.
               </h2>
             </div>
 
-            <div className="space-y-4 text-[15px] leading-7 text-foreground sm:text-base sm:leading-8 lg:space-y-5">
+            <div className="body-copy space-y-4 text-foreground lg:space-y-5">
               <p>
                 &ldquo;Fiadanana anie ho anao, ary fiadanana ho amin&apos;ny ankohonanao, ary
                 fiadanana ho amin&apos;izay anananao rehetra&rdquo;. (I Sam 25.6 b)
@@ -101,7 +97,7 @@ export default function Home() {
                 diso. Mazotoa manaraka ny tranokalantsika Tompoko.
               </p>
             </div>
-            <p className="text-lg font-semibold italic leading-7 text-foreground sm:text-xl sm:leading-8">
+            <p className="body-copy-lg font-semibold italic text-foreground">
               &ldquo;Miorena tsara, aza miova&rdquo; I Kor 15.58
             </p>
           </div>
@@ -112,10 +108,8 @@ export default function Home() {
         <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
           <div className="flex flex-col gap-5 sm:gap-6">
             <div className="flex flex-col gap-4">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-primary">
-                Hetsika ho avy
-              </p>
-              <h2 className="text-[clamp(32px,9vw,48px)] font-black leading-tight text-foreground">
+              <p className="page-eyebrow text-primary">Hetsika ho avy</p>
+              <h2 className="section-title text-foreground">
                 Araho ny fotoana sy ny fihaonana manaraka.
               </h2>
             </div>

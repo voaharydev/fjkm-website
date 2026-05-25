@@ -17,13 +17,10 @@ export function HistoriquePdfCallout() {
       aria-labelledby="historique-pdf-title"
     >
       <div className="flex flex-col gap-4">
-        <h1
-          id="historique-pdf-title"
-          className="text-[clamp(44px,9vw,72px)] font-black leading-[0.98] text-foreground"
-        >
+        <h1 id="historique-pdf-title" className="page-title text-foreground">
           Tantaran&apos;ny fiangonana
         </h1>
-        <p className="hyphens-auto break-words text-justify text-[15px] leading-7 text-foreground [overflow-wrap:anywhere] sm:text-base sm:leading-8">
+        <p className="body-copy hyphens-auto break-words text-justify text-foreground [overflow-wrap:anywhere]">
           Ny tantara eto ambany dia famintinana fotsiny. Ny rakitra PDF manontolo misy ny fanolorana
           feno momba ny FJKM Québec dia azo jerena na alaina eto.
         </p>

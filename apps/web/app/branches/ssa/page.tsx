@@ -17,16 +17,12 @@ export default function SekolyAlahadyPage() {
         <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-8 py-10 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:py-16">
           <header className="order-2 grid gap-6 lg:order-1">
             <div className="grid gap-4">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-muted">
-                {ssaPage.code}
-              </p>
-              <h1 className="text-[clamp(42px,8vw,76px)] font-black leading-[0.96] text-foreground">
-                {ssaPage.title}
-              </h1>
+              <p className="page-eyebrow text-muted">{ssaPage.code}</p>
+              <h1 className="page-title text-foreground">{ssaPage.title}</h1>
             </div>
 
             <blockquote>
-              <p className="text-[15px] italic leading-7 text-muted sm:text-base sm:leading-8">
+              <p className="body-copy italic text-muted">
                 &laquo; {ssaPage.verse.text.mg} &raquo;{" "}
                 <cite className="not-italic font-semibold text-foreground">
                   {ssaPage.verse.reference.mg}
@@ -67,10 +63,8 @@ export default function SekolyAlahadyPage() {
 
       <section className="home-section bg-[var(--background)]">
         <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
-          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
-            {ssaPage.about.title.mg}
-          </h2>
-          <p className="text-[15px] leading-7 text-foreground sm:text-base sm:leading-8" lang="mg">
+          <h2 className="subsection-title text-foreground">{ssaPage.about.title.mg}</h2>
+          <p className="body-copy text-foreground" lang="mg">
             {ssaPage.about.mg}
           </p>
         </div>
@@ -78,10 +72,8 @@ export default function SekolyAlahadyPage() {
 
       <section className="home-section bg-[var(--background)]">
         <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
-          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
-            {ssaPage.mission.title.mg}
-          </h2>
-          <p className="text-[15px] leading-7 text-foreground sm:text-base sm:leading-8" lang="mg">
+          <h2 className="subsection-title text-foreground">{ssaPage.mission.title.mg}</h2>
+          <p className="body-copy text-foreground" lang="mg">
             {ssaPage.mission.mg}
           </p>
         </div>
@@ -89,13 +81,11 @@ export default function SekolyAlahadyPage() {
 
       <section className="home-section bg-[var(--background)]">
         <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
-          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
-            {ssaPage.teaching.title.mg}
-          </h2>
+          <h2 className="subsection-title text-foreground">{ssaPage.teaching.title.mg}</h2>
           <ol className="grid gap-3">
             {ssaPage.teaching.items.map((item, index) => (
               <li
-                className="grid grid-cols-[28px_minmax(0,1fr)] gap-3 text-[15px] leading-7 text-foreground sm:text-base"
+                className="body-copy grid grid-cols-[28px_minmax(0,1fr)] gap-3 text-foreground"
                 key={item.mg}
                 lang="mg"
               >
@@ -111,9 +101,7 @@ export default function SekolyAlahadyPage() {
 
       <section className="home-section bg-[var(--background)]">
         <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
-          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
-            {ssaPage.members.title.mg}
-          </h2>
+          <h2 className="subsection-title text-foreground">{ssaPage.members.title.mg}</h2>
           <dl className="grid border-l border-t border-border sm:grid-cols-2">
             {ssaPage.members.stats.map((stat) => (
               <div
@@ -132,9 +120,7 @@ export default function SekolyAlahadyPage() {
 
       <section className="home-section bg-[var(--background)]">
         <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
-          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
-            {ssaPage.members.classesTitle.mg}
-          </h2>
+          <h2 className="subsection-title text-foreground">{ssaPage.members.classesTitle.mg}</h2>
           <ul className="grid border-l border-t border-border sm:grid-cols-2">
             {ssaPage.members.classLevels.map((level) => (
               <li
@@ -151,9 +137,7 @@ export default function SekolyAlahadyPage() {
 
       <section className="home-section bg-[var(--background)]" id="contact">
         <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
-          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
-            {ssaPage.contact.title.mg}
-          </h2>
+          <h2 className="subsection-title text-foreground">{ssaPage.contact.title.mg}</h2>
           <a
             href={`mailto:${ssaPage.contact.email}`}
             className="inline-flex w-fit items-center gap-3 text-base font-bold text-foreground underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
@@ -161,7 +145,7 @@ export default function SekolyAlahadyPage() {
             <Mail className="size-4" aria-hidden="true" />
             {ssaPage.contact.email}
           </a>
-          <p className="text-[15px] leading-7 text-muted sm:text-base" lang="mg">
+          <p className="body-copy text-muted" lang="mg">
             {ssaPage.contact.interac.mg}
           </p>
         </div>

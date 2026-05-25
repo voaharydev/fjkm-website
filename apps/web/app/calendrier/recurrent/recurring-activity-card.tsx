@@ -29,7 +29,7 @@ export function RecurringActivityCard({ rule }: RecurringActivityCardProps) {
 
   return (
     <article className="flex flex-col gap-3 rounded-xl border border-border bg-[var(--card)] p-5 shadow-sm">
-      <p className="text-sm font-medium leading-6 text-foreground">{when}</p>
+      <p className="body-copy-sm font-medium text-foreground">{when}</p>
 
       <div className="flex items-start gap-3">
         <span
@@ -45,7 +45,7 @@ export function RecurringActivityCard({ rule }: RecurringActivityCardProps) {
       </div>
 
       {showLocation ? (
-        <p className="text-sm text-muted">
+        <p className="body-copy-sm text-muted">
           <span className="font-semibold text-foreground">Toerana :</span> {location}
         </p>
       ) : null}

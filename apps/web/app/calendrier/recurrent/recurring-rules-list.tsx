@@ -22,12 +22,12 @@ export function RecurringRulesList({ rules }: RecurringRulesListProps) {
   }
 
   return (
-    <div className="grid gap-12 pb-16">
+    <div className="grid gap-12 pb-16" aria-label="Liste des activités récurrentes">
       {sections.map((section) => (
         <section className="grid gap-5" key={section.category}>
           <div className="max-w-2xl border-b border-border pb-4">
-            <h2 className="text-2xl font-extrabold text-foreground">{section.title}</h2>
-            <p className="mt-2 text-base leading-7 text-muted">{section.description}</p>
+            <h2 className="subsection-title text-foreground">{section.title}</h2>
+            <p className="body-copy mt-2 text-muted">{section.description}</p>
           </div>
 
           {section.category === "fitandremana" ? (

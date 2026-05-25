@@ -103,13 +103,13 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
 
                 <div className="mt-2 min-h-0 space-y-1 overflow-hidden">
                   {dayEvents.map((event) => (
-                    <article
+                    <span
                       className={`flex min-w-0 items-center gap-1 rounded-md px-2 py-1 text-[11px] leading-none sm:text-xs ${eventColorClasses[event.color]}`}
                       key={event.id}
                     >
                       <span className="shrink-0 font-semibold opacity-80">{event.time}</span>
                       <span className="truncate font-semibold">{event.title}</span>
-                    </article>
+                    </span>
                   ))}
                 </div>
               </button>

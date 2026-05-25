@@ -17,12 +17,8 @@ export function HomepageEventRow({ event }: { event: HomepageEvent }) {
         <div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
-              <p className="text-xs font-black uppercase tracking-[0.16em] text-primary">
-                {event.date}
-              </p>
-              <p className="mt-2 text-[clamp(20px,6vw,24px)] font-black leading-7 text-foreground">
-                {event.title}
-              </p>
+              <p className="page-eyebrow text-primary">{event.date}</p>
+              <h3 className="item-title mt-2 text-foreground">{event.title}</h3>
             </div>
 
             <span className="w-fit max-w-full shrink-0 bg-[var(--surface)] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-muted">

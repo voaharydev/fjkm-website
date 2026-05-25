@@ -120,7 +120,7 @@ const branches: BranchSection[] = [
 
 export function BranchSections() {
   return (
-    <div className="grid">
+    <>
       {branches.map((branch) => (
         <section
           className="home-section flex items-center bg-[var(--background)]"
@@ -129,9 +129,7 @@ export function BranchSections() {
         >
           <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-8 md:py-20 lg:py-24">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <h2 className="text-[clamp(30px,7vw,48px)] font-black leading-tight text-foreground">
-                {branch.title}
-              </h2>
+              <h2 className="section-title text-foreground">{branch.title}</h2>
             </div>
 
             <div className="grid border-l border-t border-border sm:grid-cols-2">
@@ -142,6 +140,6 @@ export function BranchSections() {
           </div>
         </section>
       ))}
-    </div>
+    </>
   );
 }

@@ -31,7 +31,7 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
       >
         <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.08em] text-muted">Hetsika</p>
+            <p className="page-eyebrow text-muted">Hetsika</p>
             <h2 id="day-events-title" className="mt-1 text-lg font-semibold capitalize">
               {format(date, "EEEE d MMMM yyyy", { locale: fr })}
             </h2>
@@ -76,7 +76,7 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
                       <p className="mt-1 text-xs text-muted">Miverimberina / Récurrent</p>
                     ) : null}
                     {event.description ? (
-                      <p className="mt-1 text-sm text-muted">{event.description}</p>
+                      <p className="body-copy-sm mt-1 text-muted">{event.description}</p>
                     ) : null}
                   </div>
                 </article>
@@ -85,7 +85,7 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
           ) : (
             <div className="rounded-xl bg-[var(--surface)] px-4 py-8 text-center">
               <p className="text-sm font-semibold text-foreground">Tsy misy hetsika</p>
-              <p className="mt-1 text-sm leading-6 text-muted">
+              <p className="body-copy-sm mt-1 text-muted">
                 Tsy misy voalahatra amin&apos;ity andro ity.
               </p>
             </div>

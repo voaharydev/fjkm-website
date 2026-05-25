@@ -21,7 +21,7 @@ export function FitandremanaSchedule({ rules }: FitandremanaScheduleProps) {
   return (
     <div className="grid gap-4">
       {timeLabel ? (
-        <p className="text-sm leading-6 text-muted">
+        <p className="body-copy-sm text-muted">
           Fotoam-pivavahana isam-bolana — manomboka amin&apos;ny{" "}
           <span className="font-semibold text-foreground">{timeLabel}</span>.
         </p>
@@ -70,17 +70,15 @@ export function FitandremanaSchedule({ rules }: FitandremanaScheduleProps) {
 
             return (
               <article className="grid gap-2 px-4 py-4" key={rule.id}>
-                <p className="text-xs font-bold uppercase tracking-[0.06em] text-muted">
-                  {sundayLabel}
-                </p>
-                <p className="text-sm leading-6 text-foreground">{rule.title}</p>
+                <p className="page-eyebrow text-muted">{sundayLabel}</p>
+                <p className="body-copy-sm text-foreground">{rule.title}</p>
               </article>
             );
           })}
         </div>
       </div>
 
-      <p className="text-sm leading-6 text-muted">{fitandremanaTableNote}</p>
+      <p className="body-copy-sm text-muted">{fitandremanaTableNote}</p>
     </div>
   );
 }

@@ -13,12 +13,8 @@ export function CurrentWeekPanel({ days, events }: CurrentWeekPanelProps) {
   return (
     <section className="border border-[var(--calendar-border)] bg-[var(--background)]">
       <div className="border-b border-[var(--calendar-border)] px-4 py-4 sm:px-5">
-        <h2 className="text-xs font-black uppercase tracking-[0.18em] text-muted">
-          Amin&apos;ity herinandro ity
-        </h2>
-        <p className="mt-2 text-[clamp(22px,5vw,30px)] font-black leading-tight text-foreground">
-          {events.length} hetsika
-        </p>
+        <h2 className="page-eyebrow text-muted">Amin&apos;ity herinandro ity</h2>
+        <p className="subsection-title mt-2 text-foreground">{events.length} hetsika</p>
       </div>
 
       <div className="divide-y divide-[var(--calendar-border)]">
@@ -29,7 +25,7 @@ export function CurrentWeekPanel({ days, events }: CurrentWeekPanelProps) {
 
           return (
             <section className="px-4 py-4 sm:px-5" key={day.toISOString()}>
-              <h3 className="mb-3 text-xs font-black uppercase tracking-[0.14em] text-primary">
+              <h3 className="page-eyebrow mb-3 text-primary">
                 {format(day, "EEE d MMM", { locale: fr })}
               </h3>
               {dayEvents.length > 0 ? (

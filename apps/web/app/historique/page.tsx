@@ -8,8 +8,7 @@ export const metadata: Metadata = {
   description: "Tantaran'ny FJKM Québec — vanin'andro manomboka tamin'ny 2007 ka hatramin'ny 2013.",
 };
 
-const proseBody =
-  "hyphens-auto break-words text-justify [overflow-wrap:anywhere] text-base leading-7 max-[700px]:text-[15px] max-[700px]:leading-[1.65]";
+const proseBody = "body-copy hyphens-auto break-words text-justify [overflow-wrap:anywhere]";
 
 export default function Historique() {
   return (
@@ -24,10 +23,8 @@ export default function Historique() {
         <section>
           <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
             <div className="flex max-w-[780px] flex-col gap-4">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-primary">
-                Famintinana
-              </p>
-              <h2 className="text-[clamp(32px,9vw,48px)] font-black leading-tight text-foreground">
+              <p className="page-eyebrow text-primary">Famintinana</p>
+              <h2 className="section-title text-foreground">
                 Vanin&apos;andro lehibe teo amin&apos;ny fiangonana.
               </h2>
               <p className={`${proseBody} max-w-[820px] text-foreground`}>{historiqueIntro}</p>
