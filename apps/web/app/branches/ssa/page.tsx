@@ -1,230 +1,171 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { CalendarDays, Mail } from "lucide-react";
 import { ssaPage } from "../../../content/sampana-sekoly-alahady";
 
 export const metadata: Metadata = {
   title: "Sekoly Alahady (SSA) | FJKM Quebec",
   description:
-    "École du dimanche / Sekoly Alahady — branche éducative chrétienne de la FJKM Québec depuis 2012.",
+    "Sekoly Alahady — sampana fanabeazana kristiana ao amin'ny FJKM Québec nanomboka tamin'ny 2012.",
 };
-
-const proseBody =
-  "hyphens-auto break-words text-justify [overflow-wrap:anywhere] text-base leading-7 text-foreground max-[700px]:text-[15px] max-[700px]:leading-[1.65]";
-
-const sectionTitle = "text-xl font-extrabold text-foreground border-b border-border pb-3";
-
-function BilingualColumn({
-  lang,
-  label,
-  children,
-}: {
-  lang: "fr" | "mg";
-  label: string;
-  children: ReactNode;
-}) {
-  return (
-    <div lang={lang} className="grid gap-3">
-      <p className="text-xs font-bold uppercase tracking-[0.08em] text-muted">{label}</p>
-      {children}
-    </div>
-  );
-}
 
 export default function SekolyAlahadyPage() {
   return (
-    <main className="mx-auto min-h-[calc(100svh-80px)] w-[min(1120px,calc(100%_-_32px))] py-12 max-[700px]:py-8">
-      <nav className="mb-6 text-sm font-medium text-muted" aria-label="Fil d'Ariane">
-        <ol className="flex flex-wrap items-center gap-2">
-          <li>
-            <Link
-              href="/branches"
-              className="transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
-            >
-              Sampana
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li className="text-foreground" aria-current="page">
-            {ssaPage.code}
-          </li>
-        </ol>
-      </nav>
+    <main className="homepage themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
+      <section className="home-section border-b border-border bg-[var(--background)]">
+        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-8 py-10 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:py-16">
+          <header className="order-2 grid gap-6 lg:order-1">
+            <div className="grid gap-4">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-muted">
+                {ssaPage.code}
+              </p>
+              <h1 className="text-[clamp(42px,8vw,76px)] font-black leading-[0.96] text-foreground">
+                {ssaPage.title}
+              </h1>
+            </div>
 
-      <header className="mb-10 max-w-3xl max-[700px]:mb-8">
-        <p className="mb-2 text-sm font-bold uppercase tracking-[0.08em] text-muted">
-          {ssaPage.eyebrow}
-        </p>
-        <div className="mb-4 flex flex-wrap items-center gap-3">
-          <span className="grid size-14 place-items-center rounded-lg bg-[var(--primary)] text-base font-black text-[var(--primary-foreground)]">
-            {ssaPage.code}
-          </span>
-          <span className="rounded-md bg-[var(--secondary)] px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[var(--secondary-foreground)]">
-            {ssaPage.fullName}
-          </span>
-        </div>
-        <h1 className="text-[clamp(32px,5vw,56px)] font-extrabold leading-tight text-foreground">
-          {ssaPage.title}
-        </h1>
-        <p className="mt-3 text-base text-muted">
-          {ssaPage.subtitle.fr} · {ssaPage.subtitle.mg}
-        </p>
-      </header>
-
-      <div className="grid max-w-4xl gap-10 pb-16 max-[700px]:max-w-none max-[700px]:pb-10">
-        <section className="grid gap-6">
-          <h2 className={sectionTitle}>Verset / Adin&apos;ny teny</h2>
-          <div className="grid gap-6 rounded-lg border border-border bg-[var(--surface)] p-6 md:grid-cols-2 md:gap-8">
-            <BilingualColumn lang="fr" label="Français">
-              <blockquote className="border-l-4 border-[var(--primary)] pl-4">
-                <p className={`${proseBody} italic`}>&laquo; {ssaPage.verse.text.fr} &raquo;</p>
-                <footer className="mt-2 text-sm font-semibold text-muted">
-                  {ssaPage.verse.reference.fr}
-                </footer>
-              </blockquote>
-            </BilingualColumn>
-            <BilingualColumn lang="mg" label="Malagasy">
-              <blockquote className="border-l-4 border-[var(--primary)] pl-4">
-                <p className={`${proseBody} italic`}>&laquo; {ssaPage.verse.text.mg} &raquo;</p>
-                <footer className="mt-2 text-sm font-semibold text-muted">
+            <blockquote>
+              <p className="text-[15px] italic leading-7 text-muted sm:text-base sm:leading-8">
+                &laquo; {ssaPage.verse.text.mg} &raquo;{" "}
+                <cite className="not-italic font-semibold text-foreground">
                   {ssaPage.verse.reference.mg}
-                </footer>
-              </blockquote>
-            </BilingualColumn>
-          </div>
-        </section>
+                </cite>
+              </p>
+            </blockquote>
 
-        <section className="grid gap-6">
-          <h2 className={sectionTitle}>
-            {ssaPage.about.title.fr} / {ssaPage.about.title.mg}
-          </h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            <BilingualColumn lang="fr" label="Français">
-              <p className={proseBody}>{ssaPage.about.fr}</p>
-            </BilingualColumn>
-            <BilingualColumn lang="mg" label="Malagasy">
-              <p className={proseBody}>{ssaPage.about.mg}</p>
-            </BilingualColumn>
-          </div>
-        </section>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="#contact"
+                className="inline-flex h-12 items-center gap-3 bg-[var(--foreground)] px-5 text-xs font-black uppercase tracking-[0.16em] text-[var(--background)] transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_86%,var(--background))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
+              >
+                <Mail className="size-4" aria-hidden="true" />
+                Fifandraisana
+              </Link>
+              <Link
+                href="/calendrier"
+                className="inline-flex h-12 items-center gap-3 bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-5 text-xs font-black uppercase tracking-[0.16em] text-foreground transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_12%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
+              >
+                <CalendarDays className="size-4" aria-hidden="true" />
+                Alimanaka
+              </Link>
+            </div>
+          </header>
 
-        <section className="grid gap-6">
-          <h2 className={sectionTitle}>
-            {ssaPage.teaching.title.fr} / {ssaPage.teaching.title.mg}
+          <div className="home-portrait order-1 relative aspect-square w-full overflow-hidden border border-border bg-[var(--background)] lg:order-2">
+            <Image
+              src="/images/ssa.jpg"
+              alt="Sampana Sekoly Alahady"
+              fill
+              sizes="(min-width: 1024px) 360px, calc(100vw - 48px)"
+              className="object-contain p-7"
+              priority
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section bg-[var(--background)]">
+        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
+          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
+            {ssaPage.about.title.mg}
           </h2>
-          <ul className="grid gap-4">
+          <p className="text-[15px] leading-7 text-foreground sm:text-base sm:leading-8" lang="mg">
+            {ssaPage.about.mg}
+          </p>
+        </div>
+      </section>
+
+      <section className="home-section bg-[var(--background)]">
+        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
+          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
+            {ssaPage.mission.title.mg}
+          </h2>
+          <p className="text-[15px] leading-7 text-foreground sm:text-base sm:leading-8" lang="mg">
+            {ssaPage.mission.mg}
+          </p>
+        </div>
+      </section>
+
+      <section className="home-section bg-[var(--background)]">
+        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
+          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
+            {ssaPage.teaching.title.mg}
+          </h2>
+          <ol className="grid gap-3">
             {ssaPage.teaching.items.map((item, index) => (
               <li
-                key={index}
-                className="grid gap-4 rounded-lg border border-border p-5 md:grid-cols-2"
+                className="grid grid-cols-[28px_minmax(0,1fr)] gap-3 text-[15px] leading-7 text-foreground sm:text-base"
+                key={item.mg}
+                lang="mg"
               >
-                <p className={proseBody} lang="fr">
-                  {item.fr}
-                </p>
-                <p className={proseBody} lang="mg">
-                  {item.mg}
-                </p>
+                <span className="pt-0.5 text-sm font-extrabold text-muted">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{item.mg}</span>
               </li>
             ))}
-          </ul>
-        </section>
+          </ol>
+        </div>
+      </section>
 
-        <section className="grid gap-6">
-          <h2 className={sectionTitle}>
-            {ssaPage.members.title.fr} / {ssaPage.members.title.mg}
+      <section className="home-section bg-[var(--background)]">
+        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
+          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
+            {ssaPage.members.title.mg}
           </h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="grid border-l border-t border-border sm:grid-cols-2">
             {ssaPage.members.stats.map((stat) => (
-              <li
-                key={stat.labelFr}
-                className="rounded-lg border border-border bg-[var(--card)] p-4 text-center shadow-sm"
+              <div
+                className="flex items-baseline justify-between gap-4 border-b border-r border-border p-4"
+                key={stat.labelMg}
               >
-                <p className="text-3xl font-extrabold text-primary">{stat.value}</p>
-                <p className="mt-1 text-sm font-semibold text-foreground" lang="fr">
-                  {stat.labelFr}
-                </p>
-                <p className="text-xs text-muted" lang="mg">
-                  {stat.labelMg}
-                </p>
+                <dt className="text-sm font-semibold text-muted">{stat.labelMg}</dt>
+                <dd className="text-2xl font-extrabold leading-none text-foreground">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="home-section bg-[var(--background)]">
+        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
+          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
+            {ssaPage.members.classesTitle.mg}
+          </h2>
+          <ul className="grid border-l border-t border-border sm:grid-cols-2">
+            {ssaPage.members.classLevels.map((level) => (
+              <li
+                className="grid grid-cols-[44px_minmax(0,1fr)] items-baseline gap-3 border-b border-r border-border p-4"
+                key={level.code}
+              >
+                <span className="text-sm font-extrabold text-muted">{level.code}</span>
+                <span className="text-sm font-semibold text-foreground">{level.ageMg}</span>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
 
-          <div className="grid gap-4">
-            <h3 className="text-lg font-bold text-foreground">
-              {ssaPage.members.classesTitle.fr} / {ssaPage.members.classesTitle.mg}
-            </h3>
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {ssaPage.members.classLevels.map((level) => (
-                <li
-                  key={level.code}
-                  className="flex items-baseline gap-3 rounded-md border border-border px-4 py-3"
-                >
-                  <span className="text-sm font-black text-primary">{level.code}</span>
-                  <span className="text-sm text-foreground" lang="fr">
-                    {level.ageFr}
-                  </span>
-                  <span className="text-sm text-muted" lang="mg">
-                    ({level.ageMg})
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <p className={`${proseBody} text-center text-muted`}>
-            <span lang="fr">{ssaPage.members.parentsNote.fr}</span>
-            {" · "}
-            <span lang="mg">{ssaPage.members.parentsNote.mg}</span>
-          </p>
-        </section>
-
-        <section className="grid gap-6">
-          <h2 className={sectionTitle}>
-            {ssaPage.mission.title.fr} / {ssaPage.mission.title.mg}
+      <section className="home-section bg-[var(--background)]" id="contact">
+        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
+          <h2 className="text-[clamp(24px,5vw,34px)] font-extrabold leading-tight text-foreground">
+            {ssaPage.contact.title.mg}
           </h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            <BilingualColumn lang="fr" label="Français">
-              <p className={proseBody}>{ssaPage.mission.fr}</p>
-            </BilingualColumn>
-            <BilingualColumn lang="mg" label="Malagasy">
-              <p className={proseBody}>{ssaPage.mission.mg}</p>
-            </BilingualColumn>
-          </div>
-        </section>
-
-        <section className="grid gap-4 rounded-lg border border-[var(--primary)] bg-[var(--surface)] p-6">
-          <h2 className={sectionTitle}>
-            {ssaPage.contact.title.fr} / {ssaPage.contact.title.mg}
-          </h2>
-          <p className="text-base">
-            <span aria-hidden="true">📧 </span>
-            <a
-              href={`mailto:${ssaPage.contact.email}`}
-              className="font-semibold text-primary underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
-            >
-              {ssaPage.contact.email}
-            </a>
-          </p>
-          <p className={proseBody} lang="fr">
-            <span aria-hidden="true">💰 </span>
-            {ssaPage.contact.interac.fr}
-          </p>
-          <p className={proseBody} lang="mg">
-            <span aria-hidden="true">💰 </span>
+          <a
+            href={`mailto:${ssaPage.contact.email}`}
+            className="inline-flex w-fit items-center gap-3 text-base font-bold text-foreground underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
+          >
+            <Mail className="size-4" aria-hidden="true" />
+            {ssaPage.contact.email}
+          </a>
+          <p className="text-[15px] leading-7 text-muted sm:text-base" lang="mg">
             {ssaPage.contact.interac.mg}
           </p>
-        </section>
-
-        <p>
-          <Link
-            href="/branches"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
-          >
-            ← Miverina any amin&apos;ny lisitry ny sampana
-          </Link>
-        </p>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }

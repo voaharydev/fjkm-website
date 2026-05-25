@@ -11,12 +11,14 @@ type CurrentWeekPanelProps = {
 
 export function CurrentWeekPanel({ days, events }: CurrentWeekPanelProps) {
   return (
-    <aside className="rounded-xl border border-[var(--calendar-border)] bg-[var(--background)] p-4">
-      <div className="mb-4">
-        <h3 className="text-sm font-bold uppercase tracking-[0.08em] text-muted">
+    <section className="border border-[var(--calendar-border)] bg-[var(--background)]">
+      <div className="border-b border-[var(--calendar-border)] px-4 py-4 sm:px-5">
+        <h2 className="text-xs font-black uppercase tracking-[0.18em] text-muted">
           Amin&apos;ity herinandro ity
-        </h3>
-        <p className="mt-1 text-sm text-muted">{events.length} hetsika</p>
+        </h2>
+        <p className="mt-2 text-[clamp(22px,5vw,30px)] font-black leading-tight text-foreground">
+          {events.length} hetsika
+        </p>
       </div>
 
       <div className="divide-y divide-[var(--calendar-border)]">
@@ -26,24 +28,26 @@ export function CurrentWeekPanel({ days, events }: CurrentWeekPanelProps) {
           );
 
           return (
-            <section className="py-3 first:pt-0 last:pb-0" key={day.toISOString()}>
-              <h4 className="mb-2 text-xs font-semibold uppercase tracking-[0.06em] text-muted">
+            <section className="px-4 py-4 sm:px-5" key={day.toISOString()}>
+              <h3 className="mb-3 text-xs font-black uppercase tracking-[0.14em] text-primary">
                 {format(day, "EEE d MMM", { locale: fr })}
-              </h4>
+              </h3>
               {dayEvents.length > 0 ? (
                 <div className="space-y-2">
                   {dayEvents.map((event) => (
                     <article
-                      className="grid grid-cols-[48px_minmax(0,1fr)] items-center gap-3 rounded-lg bg-[var(--surface)] px-3 py-2"
+                      className="grid grid-cols-[56px_minmax(0,1fr)] items-center gap-3 bg-[var(--surface)] px-3 py-3 sm:grid-cols-[72px_minmax(0,1fr)]"
                       key={event.id}
                     >
-                      <p className="text-xs font-semibold text-primary">{event.time}</p>
+                      <p className="text-xs font-black uppercase tracking-[0.08em] text-primary">
+                        {event.time}
+                      </p>
                       <div className="flex min-w-0 items-center gap-2">
                         <span
                           className={`size-2 shrink-0 rounded-full ${eventDotClasses[event.color]}`}
                           aria-hidden="true"
                         />
-                        <p className="truncate text-sm font-semibold text-foreground">
+                        <p className="truncate text-sm font-bold text-foreground sm:text-base">
                           {event.title}
                         </p>
                       </div>
@@ -51,12 +55,12 @@ export function CurrentWeekPanel({ days, events }: CurrentWeekPanelProps) {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-muted">Tsy misy hetsika</p>
+                <p className="text-sm font-semibold text-muted">Tsy misy hetsika</p>
               )}
             </section>
           );
         })}
       </div>
-    </aside>
+    </section>
   );
 }

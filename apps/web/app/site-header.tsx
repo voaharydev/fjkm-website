@@ -21,13 +21,15 @@ export function SiteHeader() {
   }, [pathname]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-20 border-b border-border bg-[var(--background)]/75 backdrop-blur-2xl supports-[backdrop-filter]:bg-[var(--background)]/65">
-      <div className="mx-auto flex min-h-20 w-[min(1120px,calc(100%_-_32px))] items-center justify-between gap-6">
+    <header className="fixed inset-x-0 top-0 z-20 border-b border-[color-mix(in_srgb,var(--border)_54%,transparent)] bg-[color-mix(in_srgb,var(--background)_88%,var(--surface))]/90 backdrop-blur-2xl supports-[backdrop-filter]:bg-[color-mix(in_srgb,var(--background)_82%,var(--surface))]/82">
+      <div className="mx-auto flex min-h-20 w-[min(1120px,calc(100%_-_48px))] items-center justify-between gap-6 sm:w-[min(1120px,calc(100%_-_32px))]">
         <Link className="flex items-center gap-2.5 whitespace-nowrap" href="/">
-          <span className="grid size-8 place-items-center rounded-sm bg-[var(--foreground)] text-[11px] font-black text-[var(--background)]">
+          <span className="grid size-8 place-items-center bg-primary text-[11px] font-black text-primary-foreground">
             FJ
           </span>
-          <span className="text-xl font-extrabold leading-none">FJKM Quebec</span>
+          <span className="text-xl font-extrabold leading-none tracking-[-0.01em] text-foreground">
+            FJKM Quebec
+          </span>
         </Link>
 
         <div className="hidden flex-1 items-center justify-end gap-8 md:flex">
@@ -39,8 +41,10 @@ export function SiteHeader() {
               return (
                 <Link
                   aria-current={isActive ? "page" : undefined}
-                  className={`text-base font-medium leading-none transition-colors ${
-                    isActive ? "text-primary" : "text-muted hover:text-foreground"
+                  className={`relative py-2 text-sm font-bold leading-none transition-colors after:absolute after:inset-x-0 after:-bottom-2 after:h-1 after:origin-center after:scale-x-0 after:rounded-full after:bg-primary after:shadow-[0_0_0_1px_color-mix(in_srgb,var(--primary)_24%,transparent)] after:transition-transform ${
+                    isActive
+                      ? "text-foreground after:scale-x-100"
+                      : "text-muted hover:text-foreground"
                   }`}
                   key={item.href}
                   href={item.href}
@@ -90,7 +94,7 @@ export function SiteHeader() {
       </div>
 
       <nav
-        className={`mx-auto w-[min(1120px,calc(100%_-_32px))] overflow-hidden transition-[max-height,padding] duration-200 md:hidden ${
+        className={`mx-auto w-[min(1120px,calc(100%_-_48px))] overflow-hidden transition-[max-height,padding] duration-200 sm:w-[min(1120px,calc(100%_-_32px))] md:hidden ${
           isMenuOpen ? "max-h-72 pb-4" : "max-h-0 pb-0"
         }`}
         id="mobile-navigation"
@@ -104,10 +108,10 @@ export function SiteHeader() {
             return (
               <Link
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-xl px-4 py-3 text-base font-semibold leading-none transition-colors ${
+                className={`px-4 py-3 text-base font-semibold leading-none transition-colors ${
                   isActive
-                    ? "text-primary"
-                    : "text-muted hover:bg-[var(--background)] hover:text-foreground"
+                    ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-foreground"
+                    : "text-muted hover:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] hover:text-foreground"
                 }`}
                 key={item.href}
                 href={item.href}
