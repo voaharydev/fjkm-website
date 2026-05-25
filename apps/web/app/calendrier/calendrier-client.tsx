@@ -19,12 +19,7 @@ type CalendrierClientProps = {
   recurringRules: RecurringEventRule[];
 };
 
-export function CalendrierClient({
-  configured,
-  fetchError,
-  initialEvents,
-  recurringRules,
-}: CalendrierClientProps) {
+export function CalendrierClient({ initialEvents, recurringRules }: CalendrierClientProps) {
   const [visibleMonth, setVisibleMonth] = useState(() => new Date());
 
   const events = useMemo(() => {
@@ -80,9 +75,6 @@ export function CalendrierClient({
         return first.time.localeCompare(second.time);
       });
   }, [currentWeekDays, events]);
-
-  const showUnconfiguredState =
-    !configured && events.length === 0 && recurringRules.length === 0 && !fetchError;
 
   return (
     <main className="homepage themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">

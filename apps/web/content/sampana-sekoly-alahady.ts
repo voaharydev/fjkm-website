@@ -61,7 +61,11 @@ export const ssaPage = {
         labelMg: "Mpampianatra sy mpanao 5 minitra",
       },
       { value: "3", labelFr: "Traductrices", labelMg: "Mpandika-teny" },
-      { value: "7", labelFr: "Membres du bureau", labelMg: "Birao fitantanana" },
+      {
+        value: "7",
+        labelFr: "Membres du bureau",
+        labelMg: "Birao fitantanana",
+      },
     ],
     classesTitle: { fr: "Classes", mg: "Kilasy" },
     classLevels: [
