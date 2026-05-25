@@ -62,7 +62,7 @@ export function DateNavigator({ view, events }: IProps) {
 
       <div className="flex items-center gap-2">
         <MotionButton
-          variant="outline"
+          variant="ghost"
           size="icon"
           className="h-6 w-6"
           onClick={handlePrevious}
@@ -83,7 +83,7 @@ export function DateNavigator({ view, events }: IProps) {
         </motion.p>
 
         <MotionButton
-          variant="outline"
+          variant="ghost"
           size="icon"
           className="h-6 w-6"
           onClick={handleNext}

@@ -124,13 +124,11 @@ export default function Branches() {
   return (
     <main className="mx-auto min-h-[calc(100svh-80px)] w-[min(1120px,calc(100%_-_32px))] py-12 max-[700px]:py-8">
       <section className="flex flex-col gap-4 py-12 max-[700px]:py-8">
-        <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
-          Fiangonana
-        </p>
-        <h1 className="max-w-[680px] text-[clamp(36px,5vw,64px)] font-extrabold leading-none text-[var(--foreground)]">
+        <p className="text-sm font-bold uppercase tracking-[0.08em] text-muted">Fiangonana</p>
+        <h1 className="max-w-[680px] text-[clamp(36px,5vw,64px)] font-extrabold leading-none text-foreground">
           Sampana sy vondrona
         </h1>
-        <p className="max-w-2xl text-base leading-7 text-[var(--muted)]">
+        <p className="max-w-2xl text-base leading-7 text-muted">
           Ireo sampana, fikambanana ary voamiera mandrafitra ny asa fanompoana ato amin&apos;ny FJKM
           Quebec.
         </p>
@@ -139,11 +137,9 @@ export default function Branches() {
       <div className="grid gap-10 pb-16">
         {sections.map((section) => (
           <section className="grid gap-4" key={section.title}>
-            <div className="flex items-end justify-between gap-4 border-b border-[var(--border)] pb-3">
-              <h2 className="text-2xl font-extrabold text-[var(--foreground)]">{section.title}</h2>
-              <p className="text-sm font-semibold text-[var(--muted)]">
-                {section.items.length} vondrona
-              </p>
+            <div className="flex items-end justify-between gap-4 border-b border-border pb-3">
+              <h2 className="text-2xl font-extrabold text-foreground">{section.title}</h2>
+              <p className="text-sm font-semibold text-muted">{section.items.length} vondrona</p>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">

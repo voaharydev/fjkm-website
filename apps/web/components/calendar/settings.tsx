@@ -34,7 +34,7 @@ export function Settings() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon">
+        <Button variant="ghost" size="icon">
           <SettingsIcon />
         </Button>
       </DropdownMenuTrigger>

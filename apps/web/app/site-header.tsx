@@ -21,7 +21,7 @@ export function SiteHeader() {
   }, [pathname]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-20 border-b border-[var(--border)] bg-[var(--background)]/75 backdrop-blur-2xl supports-[backdrop-filter]:bg-[var(--background)]/65">
+    <header className="fixed inset-x-0 top-0 z-20 border-b border-border bg-[var(--background)]/75 backdrop-blur-2xl supports-[backdrop-filter]:bg-[var(--background)]/65">
       <div className="mx-auto flex min-h-20 w-[min(1120px,calc(100%_-_32px))] items-center justify-between gap-6">
         <Link className="flex items-center gap-2.5 whitespace-nowrap" href="/">
           <span className="grid size-8 place-items-center rounded-sm bg-[var(--foreground)] text-[11px] font-black text-[var(--background)]">
@@ -40,9 +40,7 @@ export function SiteHeader() {
                 <Link
                   aria-current={isActive ? "page" : undefined}
                   className={`text-base font-medium leading-none transition-colors ${
-                    isActive
-                      ? "text-[var(--primary)]"
-                      : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                    isActive ? "text-primary" : "text-muted hover:text-foreground"
                   }`}
                   key={item.href}
                   href={item.href}
@@ -58,7 +56,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
           <button
-            className="grid size-10 place-items-center rounded-full text-[var(--foreground)] hover:bg-[var(--surface)]"
+            className="animated-border-button animated-icon-button grid size-10 place-items-center text-foreground"
             type="button"
             aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={isMenuOpen}
@@ -108,8 +106,8 @@ export function SiteHeader() {
                 aria-current={isActive ? "page" : undefined}
                 className={`rounded-xl px-4 py-3 text-base font-semibold leading-none transition-colors ${
                   isActive
-                    ? "text-[var(--primary)]"
-                    : "text-[var(--muted)] hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                    ? "text-primary"
+                    : "text-muted hover:bg-[var(--background)] hover:text-foreground"
                 }`}
                 key={item.href}
                 href={item.href}

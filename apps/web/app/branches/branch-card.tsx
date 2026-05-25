@@ -11,7 +11,7 @@ export type BranchItem = {
 };
 
 const cardClassName =
-  "flex min-h-52 flex-col gap-4 rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm transition-colors hover:border-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]";
+  "flex min-h-52 flex-col gap-4 rounded-lg border border-border bg-[var(--card)] p-5 shadow-sm transition-colors hover:border-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]";
 
 export function BranchCard({ code, name, shortName, href, image, imageAlt }: BranchItem) {
   const content = (
@@ -40,9 +40,7 @@ export function BranchCard({ code, name, shortName, href, image, imageAlt }: Bra
 
       <h3 className="text-xl font-bold leading-snug text-[var(--card-foreground)]">{name}</h3>
 
-      {href ? (
-        <p className="mt-auto text-sm font-semibold text-[var(--primary)]">Hamaky ny pejy →</p>
-      ) : null}
+      {href ? <p className="mt-auto text-sm font-semibold text-primary">Hamaky ny pejy →</p> : null}
     </>
   );
 
