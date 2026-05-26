@@ -5,7 +5,7 @@ export type HomepageEvent = {
   day: string;
   month: string;
   date: string;
-  branch: string;
+  branch?: string;
   time?: string;
   location: string;
 };
@@ -21,9 +21,11 @@ export function HomepageEventRow({ event }: { event: HomepageEvent }) {
               <h3 className="item-title mt-2 text-foreground">{event.title}</h3>
             </div>
 
-            <span className="w-fit max-w-full shrink-0 bg-[var(--surface)] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-muted">
-              {event.branch}
-            </span>
+            {event.branch ? (
+              <span className="w-fit max-w-full shrink-0 bg-[var(--surface)] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-muted">
+                {event.branch}
+              </span>
+            ) : null}
           </div>
         </div>
       </div>

@@ -9,7 +9,6 @@ const worshipEvent: HomepageEvent = {
   day: "24",
   month: "May",
   date: "Alahady 24 may 2026",
-  branch: "FJKM Kebeka - Fototra",
   time: "10:00 AM · Ora Kebeka",
   location: "Église De Saint-Etienne, 4105 Route des rivières, Lévis",
 };
@@ -20,7 +19,6 @@ const events: HomepageEvent[] = [
     day: "30",
     month: "Mey",
     date: "Zoma 2026",
-    branch: "FJKM Kebeka - Fototra",
     location: "Fiangonana FJKM Kebeka",
   },
   {
@@ -42,10 +40,10 @@ export default function Home() {
         <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-4 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:gap-5 sm:py-16 md:py-20 lg:py-24">
           <article className="home-card bg-[var(--background)] p-5 sm:p-6 lg:p-8">
             <p className="page-eyebrow text-primary">Lohahevitra ny volana</p>
-            <h2 className="subsection-title mt-3 max-w-[560px] text-foreground">
+            <h2 className="subsection-title mt-3 text-foreground">
               Miasa ao amin&apos;ny mino ny Fanahy Masina.
             </h2>
-            <p className="body-copy mt-4 max-w-[540px] text-muted">
+            <p className="body-copy mt-4 text-muted">
               Hafatra ho an&apos;ny volana Mey 2026: aoka hovelomina amin&apos;ny finoana sy asa
               fanompoana ny fiainana tarihin&apos;ny Fanahy Masina.
             </p>
