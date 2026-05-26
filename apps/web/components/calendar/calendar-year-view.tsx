@@ -121,7 +121,7 @@ export function CalendarYearView({ singleDayEvents, multiDayEvents }: IProps) {
                               ) : (
                                 <div className="flex flex-col justify-center items-center">
                                   <EventBullet color={dayEvents[0].color} className="size-1.5" />
-                                  <span className="text-[0.6rem]">+{dayEvents.length - 1}</span>
+                                  <span className="text-xs">+{dayEvents.length - 1}</span>
                                 </div>
                               )}
                             </div>

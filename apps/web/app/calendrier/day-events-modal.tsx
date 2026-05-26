@@ -24,20 +24,20 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 grid place-items-end bg-slate-950/45 px-3 py-3 backdrop-blur-sm sm:place-items-center sm:p-6"
+      className="fixed inset-0 z-50 grid place-items-end bg-black/50 px-3 py-3 backdrop-blur-sm sm:place-items-center sm:p-6"
       role="presentation"
       onClick={onClose}
     >
       <section
         aria-labelledby="day-events-title"
-        className="w-full max-w-lg overflow-hidden rounded-2xl bg-[var(--background)] text-foreground shadow-2xl ring-1 ring-[var(--border)]"
+        className="w-full max-w-lg overflow-hidden rounded-2xl bg-[var(--surface)] text-foreground shadow-2xl ring-1 ring-[var(--calendar-border)]"
         role="dialog"
         aria-modal="true"
         onClick={(event) => {
           event.stopPropagation();
         }}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--calendar-border)] bg-[var(--background)] px-5 py-4">
           <div>
             <p className="page-eyebrow text-muted">Fandaharam-potoana</p>
             <h2 id="day-events-title" className="mt-1 text-lg font-semibold capitalize">

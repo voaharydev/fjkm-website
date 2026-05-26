@@ -24,7 +24,7 @@ export function DayEventListItem({ event }: DayEventListItemProps) {
 
         {branchName ? (
           <p
-            className={`mt-2 w-fit max-w-full truncate px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${eventColorClasses[event.color]}`}
+            className={`mt-2 w-fit max-w-full truncate px-2 py-1 text-xs font-semibold uppercase tracking-[0.08em] ${eventColorClasses[event.color]}`}
           >
             {branchName}
           </p>
