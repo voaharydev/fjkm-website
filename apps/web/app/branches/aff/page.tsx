@@ -5,9 +5,9 @@ import { CalendarDays, Mail } from "lucide-react";
 import { affPage } from "../../../content/sampana-aff";
 
 export const metadata: Metadata = {
-  title: "AFF | FJKM Quebec",
+  title: "Sampanasa AFF | FJKM Quebec",
   description:
-    "Asa sy Fitoriana ny Filazantsara (AFF) - sampana niorina tamin'ny 2024 ato amin'ny FJKM Quebec.",
+    "Sampanasa AFF (Asa Fitoriana ny Filazantsara) ao amin'ny FJKM Quebec, niorina tamin'ny 2024.",
 };
 
 export default function AffPage() {

@@ -1,8 +1,8 @@
 export const affPage = {
   code: "AFF",
-  title: "Asa sy Fitoriana ny Filazantsara",
+  title: "Sampanasa AFF (Asa Fitoriana ny Filazantsara)",
   subtitle: {
-    mg: "Sampana AFF - FJKM Quebec",
+    mg: "FJKM Quebec",
   },
   verse: {
     text: {
@@ -13,26 +13,29 @@ export const affPage = {
     },
   },
   about: {
-    title: { mg: "Momban'ny sampanasa AFF" },
-    mg: "Sampana nijoro teto amin'ny FJKM Quebec ny taona 2024.",
+    title: { mg: "Momba ny AFF" },
+    mg: "Ny sampanasa AFF (Asa Fitoriana ny Filazantsara) dia nijoro teto anivon'ny FJKM Quebec ny taona 2024. Sampanasa natao hampiely ny Tenin'Andriamanitra sy hitory ny Vaovao Mahafaly izy ity.",
   },
   program: {
-    title: { mg: "Programme" },
-    items: ["Fianarana soratra masina na vavaka isaky ny zoma fahatelo ny volana."],
+    title: { mg: "Ny fandaram-potoana (Programme)" },
+    items: [
+      "Mba hanamafisana ny finoantsika sy ny fahalalantsika ny Tenin'Andriamanitra:",
+      "Zoma fahatelo amin'ny volana: Fianarana Soratra Masina na fiarahana mivavaka.",
+    ],
   },
   members: {
-    title: { mg: "Membre" },
-    mg: "Ny fiangonana iray manontolo.",
+    title: { mg: "Ny mpikambana" },
+    mg: "Ny fiangonana iray manontolo (satria adidintsika rehetra ny mitory ny Filazantsara!).",
   },
   mission: {
-    title: { mg: "Tanjona" },
-    mg: "Ny handrenesan'ny Malagasy sy ny mponina an'i Kristy sy handraisany ary hanekeny Azy ho Tompo sy Mpamonjy.",
+    title: { mg: "Ny tanjona" },
+    mg: "Ny handrenesan'ny Malagasy sy ny mponina rehetra eto Quebec an'i Kristy, mba handraisany sy hanekeny Azy ho Tompo sy Mpamonjy.",
   },
   contact: {
-    title: { mg: "Contact sy rakitra Interac" },
+    title: { mg: "Fifandraisana sy rakitra" },
     email: "aff.fjkm.quebec@gmail.com",
     interac: {
-      mg: "Rakitra Interac: aff.fjkm.quebec@gmail.com",
+      mg: "Raha hametraka fanontaniana na handefa ny rakitra sy fanomezana amin'ny alalan'ny Interac: aff.fjkm.quebec@gmail.com",
     },
   },
 };
