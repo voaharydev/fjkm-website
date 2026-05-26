@@ -7,7 +7,7 @@ export function AccueilPresentation() {
   return (
     <section
       className="relative isolate flex min-h-[calc(100svh-var(--site-header-height))] overflow-hidden bg-cover bg-center text-white"
-      aria-label="Pejy fandraisana"
+      aria-label="Tongasoa"
       style={{
         backgroundImage: `url(${image})`,
         backgroundRepeat: "no-repeat",

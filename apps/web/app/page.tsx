@@ -108,7 +108,7 @@ export default function Home() {
         <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
           <div className="flex flex-col gap-5 sm:gap-6">
             <div className="flex flex-col gap-4">
-              <p className="page-eyebrow text-primary">Hetsika ho avy</p>
+              <p className="page-eyebrow text-primary">Fandaharam-potoana ho avy</p>
               <h2 className="section-title text-foreground">
                 Araho ny fotoana sy ny fihaonana manaraka.
               </h2>

@@ -1,7 +1,6 @@
 import { formatBranchName } from "@/lib/calendar/branch-names";
 import { formatHumanScheduleDisplay } from "@/lib/calendar/format-recurrence-label";
 import type { RecurringEventRule } from "@/lib/calendar/types";
-import { eventDotClasses } from "../event-colors";
 
 type RecurringActivityCardProps = {
   rule: RecurringEventRule;
@@ -28,29 +27,23 @@ export function RecurringActivityCard({ rule }: RecurringActivityCardProps) {
   const showLocation = shouldShowLocation(when, location);
 
   return (
-    <article className="flex flex-col gap-3 rounded-xl border border-border bg-[var(--card)] p-5 shadow-sm">
-      <p className="body-copy-sm font-medium text-foreground">{when}</p>
-
-      <div className="flex items-start gap-3">
-        <span
-          className={`mt-2 size-2.5 shrink-0 rounded-full ${eventDotClasses[rule.color]}`}
-          aria-hidden="true"
-        />
-        <div className="min-w-0 flex-1">
-          <h3 className="text-base font-bold leading-snug text-foreground">{rule.title}</h3>
-          {branchName ? (
-            <p className="mt-2 text-sm font-semibold text-primary">{branchName}</p>
-          ) : null}
-        </div>
+    <article className="group grid gap-3 border-b border-dotted border-[var(--calendar-border)] py-5 last:border-b-0 sm:grid-cols-[minmax(180px,1fr)_minmax(120px,0.72fr)] sm:items-center sm:gap-6">
+      <div className="min-w-0">
+        <p className="text-lg font-light leading-snug text-foreground transition-colors group-hover:text-primary sm:text-xl">
+          {when}
+        </p>
+        <h3 className="truncate text-base font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
+          {rule.title}
+        </h3>
+        {showLocation ? (
+          <p className="mt-1 truncate text-sm font-medium text-muted">{location}</p>
+        ) : null}
+        {note ? <p className="mt-1 truncate text-xs italic text-muted">{note}</p> : null}
       </div>
 
-      {showLocation ? (
-        <p className="body-copy-sm text-muted">
-          <span className="font-semibold text-foreground">Toerana :</span> {location}
-        </p>
-      ) : null}
-
-      {note ? <p className="text-xs italic leading-5 text-muted">{note}</p> : null}
+      <p className="w-fit max-w-full min-w-0 truncate px-0 text-xs font-black uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-primary sm:justify-self-end sm:text-right">
+        {branchName ?? "FJKM Quebec"}
+      </p>
     </article>
   );
 }

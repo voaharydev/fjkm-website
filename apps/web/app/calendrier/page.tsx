@@ -4,7 +4,7 @@ import { fetchCalendarEvents, isCalendarConfigured } from "@/lib/calendar/fetch-
 
 export const metadata: Metadata = {
   title: "Alimanaka | FJKM Quebec",
-  description: "Topimaso amin'ireo hetsika sy fotoana ho avy ato amin'ny FJKM Quebec.",
+  description: "Topimaso amin'ireo fandaharam-potoana sy fotoana ho avy ato amin'ny FJKM Quebec.",
 };
 
 export default async function AlimanakaPage() {

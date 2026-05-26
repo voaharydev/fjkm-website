@@ -77,35 +77,56 @@ export function CalendrierClient({ initialEvents, recurringRules }: CalendrierCl
   }, [currentWeekDays, events]);
 
   return (
-    <main className="themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
-      <section className="flex items-center md:min-h-[calc(54svh-var(--site-header-height))]">
+    <main className="homepage themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
+      <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(54svh-var(--site-header-height))]">
         <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24">
           <div className="flex flex-col gap-4">
-            <p className="page-eyebrow text-muted">Fiangonana</p>
+            <p className="page-eyebrow text-primary">Fiangonana</p>
             <h1 className="page-title max-w-[780px] text-foreground">Alimanaka</h1>
             <p className="body-copy-lg max-w-[640px] text-muted">
-              Topimaso amin&apos;ireo hetsika sy fotoana ho avy.
+              Topimaso amin&apos;ireo fandaharam-potoana sy fotoana ho avy.
             </p>
           </div>
           <Link className="animated-border-button w-fit" href="/calendrier/recurrent">
-            Hetsika miverimberina
+            Fandaharam-potoana miverimberina
             <ChevronRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
       </section>
 
-      <section>
-        <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24">
+      <section className="home-section flex items-center bg-[var(--surface)] lg:min-h-[calc(100svh-var(--site-header-height))]">
+        <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
+          <div className="flex max-w-3xl flex-col gap-4">
+            <p className="page-eyebrow text-primary">Fandaharam-potoana</p>
+            <h2 className="section-title text-foreground">Alimanaka mandritra ny taona</h2>
+            <p className="body-copy text-muted">
+              Safidio ny volana hijerena ireo fotoana efa voasoratra sy ireo fandaharam-potoana
+              miverimberina.
+            </p>
+          </div>
+
           <MonthCalendar
             events={monthEvents}
             onMonthChange={setVisibleMonth}
             visibleMonth={visibleMonth}
           />
-          {currentWeekEvents.length > 0 ? (
-            <CurrentWeekPanel days={currentWeekDays} events={currentWeekEvents} />
-          ) : null}
         </div>
       </section>
+
+      {currentWeekEvents.length > 0 ? (
+        <section className="home-section flex items-center bg-[var(--background)]">
+          <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
+            <div className="flex max-w-3xl flex-col gap-4">
+              <p className="page-eyebrow text-primary">Herinandro</p>
+              <h2 className="section-title text-foreground">
+                Fandaharam-potoana amin&apos;ity herinandro ity.
+              </h2>
+            </div>
+
+            <CurrentWeekPanel days={currentWeekDays} events={currentWeekEvents} />
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
 
 const navigation = [
-  { href: "/", label: "Pejy fandraisana" },
+  { href: "/", label: "Tongasoa" },
   { href: "/historique", label: "Tantara" },
   { href: "/branches", label: "Sampana" },
   { href: "/calendrier", label: "Alimanaka" },
