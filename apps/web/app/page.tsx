@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, FileText } from "lucide-react";
 import { AccueilPresentation } from "@/components/accueil-presentation";
+import { FadeReveal } from "@/components/fade-reveal";
 import { HomepageEventRow, type HomepageEvent } from "./homepage-event-row";
 
 const worshipEvent: HomepageEvent = {
@@ -37,25 +38,38 @@ export default function Home() {
       <AccueilPresentation />
 
       <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(100svh-var(--site-header-height))]">
-        <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-4 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:gap-5 sm:py-16 md:py-20 lg:py-24">
-          <article className="home-card bg-[var(--background)] p-5 sm:p-6 lg:p-8">
-            <p className="page-eyebrow text-primary">Lohahevitra ny volana</p>
-            <h2 className="subsection-title mt-3 text-foreground">
-              Miasa ao amin&apos;ny mino ny Fanahy Masina.
-            </h2>
-            <p className="body-copy mt-4 text-muted">
-              Hafatra ho an&apos;ny volana Mey 2026: aoka hovelomina amin&apos;ny finoana sy asa
-              fanompoana ny fiainana tarihin&apos;ny Fanahy Masina.
-            </p>
-          </article>
+        <FadeReveal
+          className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-4 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:gap-5 sm:py-16 md:py-20 lg:py-24"
+          delay={120}
+        >
+          <FadeReveal className="home-card bg-[var(--background)] p-5 sm:p-6 lg:p-8" delay={180}>
+            <article>
+              <p className="page-eyebrow text-primary">Lohahevitra ny volana</p>
+              <h2 className="subsection-title mt-3 text-foreground">
+                Miasa ao amin&apos;ny mino ny Fanahy Masina.
+              </h2>
+              <p className="body-copy mt-4 text-muted">
+                Hafatra ho an&apos;ny volana Mey 2026: aoka hovelomina amin&apos;ny finoana sy asa
+                fanompoana ny fiainana tarihin&apos;ny Fanahy Masina.
+              </p>
+            </article>
+          </FadeReveal>
 
-          <HomepageEventRow event={worshipEvent} />
-        </div>
+          <FadeReveal delay={260}>
+            <HomepageEventRow event={worshipEvent} />
+          </FadeReveal>
+        </FadeReveal>
       </section>
 
       <section className="home-section flex items-center bg-[var(--background)] lg:min-h-[calc(100svh-var(--site-header-height))]">
-        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:gap-10 sm:py-16 md:grid-cols-[minmax(220px,0.72fr)_minmax(0,1.28fr)] md:items-center md:py-18 lg:grid-cols-[0.78fr_1.22fr] lg:items-start lg:py-24">
-          <div className="w-full md:mx-0 md:max-w-none lg:sticky lg:top-[calc(var(--site-header-height)+32px)]">
+        <FadeReveal
+          className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:gap-10 sm:py-16 md:grid-cols-[minmax(220px,0.72fr)_minmax(0,1.28fr)] md:items-center md:py-18 lg:grid-cols-[0.78fr_1.22fr] lg:items-start lg:py-24"
+          delay={320}
+        >
+          <FadeReveal
+            className="w-full md:mx-0 md:max-w-none lg:sticky lg:top-[calc(var(--site-header-height)+32px)]"
+            delay={380}
+          >
             <div className="home-portrait relative aspect-[4/5] w-full overflow-hidden bg-[var(--background)]">
               <Image
                 src="/images/pasteur.png"
@@ -71,9 +85,9 @@ export default function Home() {
               </p>
               <p className="mt-1 text-sm font-medium text-muted">Ny Mpitandrina</p>
             </div>
-          </div>
+          </FadeReveal>
 
-          <div className="flex max-w-[700px] flex-col gap-6 md:gap-8">
+          <FadeReveal className="flex max-w-[700px] flex-col gap-6 md:gap-8" delay={460}>
             <div className="flex flex-col gap-4">
               <p className="page-eyebrow text-primary">Hafatry ny mpitandrina</p>
               <h2 className="section-title text-foreground">
@@ -98,13 +112,16 @@ export default function Home() {
             <p className="body-copy-lg font-semibold italic text-foreground">
               &ldquo;Miorena tsara, aza miova&rdquo; I Kor 15.58
             </p>
-          </div>
-        </div>
+          </FadeReveal>
+        </FadeReveal>
       </section>
 
       <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(100svh-var(--site-header-height))]">
-        <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
-          <div className="flex flex-col gap-5 sm:gap-6">
+        <FadeReveal
+          className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24"
+          delay={540}
+        >
+          <FadeReveal className="flex flex-col gap-5 sm:gap-6" delay={600}>
             <div className="flex flex-col gap-4">
               <p className="page-eyebrow text-primary">Fandaharam-potoana ho avy</p>
               <h2 className="section-title text-foreground">
@@ -124,14 +141,16 @@ export default function Home() {
                 Tantara
               </Link>
             </div>
-          </div>
+          </FadeReveal>
 
           <div className="flex flex-col gap-0.5">
-            {events.map((event) => (
-              <HomepageEventRow event={event} key={event.title} />
+            {events.map((event, index) => (
+              <FadeReveal delay={680 + index * 80} key={event.title}>
+                <HomepageEventRow event={event} />
+              </FadeReveal>
             ))}
           </div>
-        </div>
+        </FadeReveal>
       </section>
     </main>
   );

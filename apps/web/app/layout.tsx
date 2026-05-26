@@ -26,9 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body
-        className={`${sansFont.variable} bg-[var(--background)] pt-20 text-foreground [background-image:radial-gradient(circle_at_50%_-20%,color-mix(in_srgb,var(--primary)_12%,transparent),transparent_36rem)]`}
-      >
+      <body className={`${sansFont.variable} bg-[var(--background)] pt-20 text-foreground`}>
         <TooltipProvider>
           <SiteHeader />
           {children}

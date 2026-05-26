@@ -4,6 +4,7 @@ import Link from "next/link";
 import { endOfDay, endOfWeek, isWithinInterval, startOfDay, startOfWeek } from "date-fns";
 import { ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
+import { FadeReveal } from "@/components/fade-reveal";
 import { parseLocalDateKey } from "@/lib/calendar/date-utils";
 import { expandRecurringRules } from "@/lib/calendar/expand-recurring";
 import { mergeCalendarEvents } from "@/lib/calendar/merge-events";
@@ -79,7 +80,10 @@ export function CalendrierClient({ initialEvents, recurringRules }: CalendrierCl
   return (
     <main className="homepage themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
       <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(54svh-var(--site-header-height))]">
-        <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24">
+        <FadeReveal
+          className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24"
+          delay={0}
+        >
           <div className="flex flex-col gap-4">
             <p className="page-eyebrow text-primary">Fiangonana</p>
             <h1 className="page-title max-w-[780px] text-foreground">Alimanaka</h1>
@@ -91,40 +95,50 @@ export function CalendrierClient({ initialEvents, recurringRules }: CalendrierCl
             Fandaharam-potoana miverimberina
             <ChevronRight className="size-4" aria-hidden="true" />
           </Link>
-        </div>
+        </FadeReveal>
       </section>
 
       <section className="home-section flex items-center bg-[var(--background)] lg:min-h-[calc(100svh-var(--site-header-height))]">
-        <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
-          <div className="flex max-w-3xl flex-col gap-4">
+        <FadeReveal
+          className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24"
+          delay={120}
+        >
+          <FadeReveal className="flex max-w-3xl flex-col gap-4" delay={180}>
             <p className="page-eyebrow text-primary">Fandaharam-potoana</p>
             <h2 className="section-title text-foreground">Alimanaka mandritra ny taona</h2>
             <p className="body-copy text-muted">
               Safidio ny volana hijerena ireo fotoana efa voasoratra sy ireo fandaharam-potoana
               miverimberina.
             </p>
-          </div>
+          </FadeReveal>
 
-          <MonthCalendar
-            events={monthEvents}
-            onMonthChange={setVisibleMonth}
-            visibleMonth={visibleMonth}
-          />
-        </div>
+          <FadeReveal delay={260}>
+            <MonthCalendar
+              events={monthEvents}
+              onMonthChange={setVisibleMonth}
+              visibleMonth={visibleMonth}
+            />
+          </FadeReveal>
+        </FadeReveal>
       </section>
 
       {currentWeekEvents.length > 0 ? (
         <section className="home-section flex items-center bg-[var(--background)]">
-          <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
-            <div className="flex max-w-3xl flex-col gap-4">
+          <FadeReveal
+            className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24"
+            delay={340}
+          >
+            <FadeReveal className="flex max-w-3xl flex-col gap-4" delay={400}>
               <p className="page-eyebrow text-primary">Herinandro</p>
               <h2 className="section-title text-foreground">
                 Fandaharam-potoana amin&apos;ity herinandro ity.
               </h2>
-            </div>
+            </FadeReveal>
 
-            <CurrentWeekPanel days={currentWeekDays} events={currentWeekEvents} />
-          </div>
+            <FadeReveal delay={480}>
+              <CurrentWeekPanel days={currentWeekDays} events={currentWeekEvents} />
+            </FadeReveal>
+          </FadeReveal>
         </section>
       ) : null}
     </main>

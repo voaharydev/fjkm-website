@@ -30,7 +30,7 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
     >
       <section
         aria-labelledby="day-events-title"
-        className="w-full max-w-lg overflow-hidden rounded-2xl bg-[var(--surface)] text-foreground shadow-2xl ring-1 ring-[var(--calendar-border)]"
+        className="w-full max-w-lg overflow-hidden rounded-2xl bg-[var(--background)] text-foreground shadow-2xl ring-1 ring-[var(--calendar-border)]"
         role="dialog"
         aria-modal="true"
         onClick={(event) => {

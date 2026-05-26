@@ -7,7 +7,7 @@ import { parseLocalDateKey } from "@/lib/calendar/date-utils";
 import type { CalendarEvent } from "@/lib/calendar/types";
 import { getMonthDays } from "./calendar-data";
 import { DayEventsModal } from "./day-events-modal";
-import { eventColorClasses } from "./event-colors";
+import { eventColorClasses, eventDotClasses } from "./event-colors";
 
 const weekDays = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 
@@ -77,7 +77,7 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
           </button>
         </header>
 
-        <table className="min-w-[720px] table-fixed border-collapse sm:min-w-0 sm:w-full">
+        <table className="w-full min-w-0 table-fixed border-collapse">
           <caption className="sr-only">
             Alimanaka ho an&apos;ny {format(visibleMonth, "MMMM yyyy", { locale: fr })}
           </caption>
@@ -90,7 +90,7 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody key={format(visibleMonth, "yyyy-MM")}>
             {weeks.map((week) => (
               <tr key={week.map((day) => day.toISOString()).join("-")}>
                 {week.map((day) => {
@@ -99,6 +99,8 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
                   );
                   const isCurrentMonth = isSameMonth(day, visibleMonth);
                   const formattedDay = format(day, "EEEE d MMMM yyyy", { locale: fr });
+                  const visibleMobileEvents = dayEvents.slice(0, 3);
+                  const hiddenMobileEventsCount = Math.max(dayEvents.length - 3, 0);
 
                   return (
                     <td
@@ -106,7 +108,7 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
                       key={day.toISOString()}
                     >
                       <button
-                        className="flex h-28 w-full flex-col overflow-hidden bg-[var(--background)] p-2 text-left transition-colors hover:bg-[var(--surface)] sm:h-32 sm:p-3"
+                        className="flex h-20 w-full min-w-0 flex-col overflow-hidden bg-[var(--background)] p-1.5 text-left transition-colors hover:bg-[var(--surface)] sm:h-32 sm:p-3"
                         type="button"
                         aria-label={`${formattedDay}, ${dayEvents.length} événement${
                           dayEvents.length > 1 ? "s" : ""
@@ -118,7 +120,7 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
                         <div className="flex h-5 shrink-0 items-start justify-end">
                           <time
                             dateTime={format(day, "yyyy-MM-dd")}
-                            className={`text-sm font-semibold ${
+                            className={`text-xs font-semibold sm:text-sm ${
                               isCurrentMonth ? "text-foreground" : "text-muted/50"
                             }`}
                           >
@@ -126,7 +128,22 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
                           </time>
                         </div>
 
-                        <div className="mt-2 min-h-0 space-y-1 overflow-hidden">
+                        <div className="mt-auto flex min-h-4 items-center gap-0.5 overflow-hidden sm:hidden">
+                          {visibleMobileEvents.map((event) => (
+                            <span
+                              className={`size-1.5 shrink-0 [border-radius:9999px] ${eventDotClasses[event.color]}`}
+                              key={event.id}
+                              aria-hidden="true"
+                            />
+                          ))}
+                          {hiddenMobileEventsCount > 0 ? (
+                            <span className="ml-0.5 text-[10px] font-semibold leading-none text-muted">
+                              +{hiddenMobileEventsCount}
+                            </span>
+                          ) : null}
+                        </div>
+
+                        <div className="mt-2 hidden min-h-0 space-y-1 overflow-hidden sm:block">
                           {dayEvents.map((event) => (
                             <span
                               className={`flex min-w-0 items-center gap-1 px-2 py-1 text-xs leading-none ${eventColorClasses[event.color]}`}

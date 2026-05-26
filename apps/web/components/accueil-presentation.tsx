@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays } from "lucide-react";
+import { FadeReveal } from "@/components/fade-reveal";
 
 const image = "/images/background.jpg";
 
@@ -23,7 +24,7 @@ export function AccueilPresentation() {
       />
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100svh-var(--site-header-height))] w-[min(1120px,calc(100%_-_32px))] flex-col justify-end py-12 max-[700px]:py-8">
-        <div className="flex max-w-[780px] flex-col gap-6">
+        <FadeReveal className="flex max-w-[780px] flex-col gap-6" delay={0}>
           <p className="flex flex-wrap items-center gap-3 text-sm font-bold uppercase tracking-[0.08em] text-white/80">
             <span>FJKM Kebeka</span>
             <span className="h-px w-10 bg-white/40" aria-hidden="true" />
@@ -54,7 +55,7 @@ export function AccueilPresentation() {
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-        </div>
+        </FadeReveal>
       </div>
     </section>
   );

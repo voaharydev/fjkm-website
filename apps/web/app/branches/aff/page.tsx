@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, Mail } from "lucide-react";
+import { FadeReveal } from "@/components/fade-reveal";
 import { affPage } from "../../../content/sampana-aff";
 
 export const metadata: Metadata = {
@@ -12,10 +13,13 @@ export const metadata: Metadata = {
 
 export default function AffPage() {
   return (
-    <main className="homepage themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
+    <main className="homepage branches-detail-page themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
       <section className="home-section border-b border-border bg-[var(--background)]">
-        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-8 py-10 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:py-16">
-          <header className="order-2 grid gap-6 lg:order-1">
+        <FadeReveal
+          className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-8 py-10 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:py-16"
+          delay={0}
+        >
+          <FadeReveal className="order-2 grid gap-6 lg:order-1" delay={80}>
             <div className="grid gap-4">
               <p className="page-eyebrow text-muted">{affPage.code}</p>
               <h1 className="page-title text-foreground">{affPage.title}</h1>
@@ -46,9 +50,12 @@ export default function AffPage() {
                 Alimanaka
               </Link>
             </div>
-          </header>
+          </FadeReveal>
 
-          <div className="home-portrait order-1 relative aspect-square w-full overflow-hidden border border-border bg-[var(--background)] lg:order-2">
+          <FadeReveal
+            className="home-portrait order-1 relative aspect-square w-full overflow-hidden border border-border bg-[var(--background)] lg:order-2"
+            delay={160}
+          >
             <Image
               src="/images/aff.png"
               alt="Asa sy Fitoriana ny Filazantsara (AFF)"
@@ -57,21 +64,27 @@ export default function AffPage() {
               className="object-contain p-7"
               priority
             />
-          </div>
-        </div>
+          </FadeReveal>
+        </FadeReveal>
       </section>
 
       <section className="home-section bg-[var(--background)]">
-        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
+        <FadeReveal
+          className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
+          delay={240}
+        >
           <h2 className="subsection-title text-foreground">{affPage.about.title.mg}</h2>
           <p className="body-copy text-foreground" lang="mg">
             {affPage.about.mg}
           </p>
-        </div>
+        </FadeReveal>
       </section>
 
       <section className="home-section bg-[var(--background)]">
-        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
+        <FadeReveal
+          className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
+          delay={320}
+        >
           <h2 className="subsection-title text-foreground">{affPage.program.title.mg}</h2>
           <ol className="grid gap-3">
             {affPage.program.items.map((item, index) => (
@@ -87,29 +100,38 @@ export default function AffPage() {
               </li>
             ))}
           </ol>
-        </div>
+        </FadeReveal>
       </section>
 
       <section className="home-section bg-[var(--background)]">
-        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
+        <FadeReveal
+          className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
+          delay={400}
+        >
           <h2 className="subsection-title text-foreground">{affPage.members.title.mg}</h2>
           <p className="body-copy text-foreground" lang="mg">
             {affPage.members.mg}
           </p>
-        </div>
+        </FadeReveal>
       </section>
 
       <section className="home-section bg-[var(--background)]">
-        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
+        <FadeReveal
+          className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
+          delay={480}
+        >
           <h2 className="subsection-title text-foreground">{affPage.mission.title.mg}</h2>
           <p className="body-copy text-foreground" lang="mg">
             {affPage.mission.mg}
           </p>
-        </div>
+        </FadeReveal>
       </section>
 
       <section className="home-section bg-[var(--background)]" id="contact">
-        <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14">
+        <FadeReveal
+          className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
+          delay={560}
+        >
           <h2 className="subsection-title text-foreground">{affPage.contact.title.mg}</h2>
           <a
             href={`mailto:${affPage.contact.email}`}
@@ -121,7 +143,7 @@ export default function AffPage() {
           <p className="body-copy text-muted" lang="mg">
             {affPage.contact.interac.mg}
           </p>
-        </div>
+        </FadeReveal>
       </section>
     </main>
   );

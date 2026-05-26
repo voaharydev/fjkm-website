@@ -1,3 +1,4 @@
+import { FadeReveal } from "@/components/fade-reveal";
 import { BranchCard, type BranchItem } from "./branch-card";
 
 type BranchSection = {
@@ -122,23 +123,34 @@ const branches: BranchSection[] = [
 export function BranchSections() {
   return (
     <>
-      {branches.map((branch) => (
+      {branches.map((branch, sectionIndex) => (
         <section
           className="home-section flex items-center bg-[var(--background)]"
           id={branch.title === "Sampana" ? "sampana" : undefined}
           key={branch.title}
         >
-          <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-8 md:py-20 lg:py-24">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <h2 className="section-title text-foreground">{branch.title}</h2>
-            </div>
+          <FadeReveal
+            className="mx-auto grid w-full max-w-[1120px] gap-6 px-4 py-12 sm:px-6 sm:py-16 md:gap-8 md:py-20 lg:py-24"
+            delay={120 + sectionIndex * 120}
+          >
+            <FadeReveal
+              className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+              delay={180 + sectionIndex * 120}
+            >
+              <h2 className="section-title break-words text-foreground">{branch.title}</h2>
+            </FadeReveal>
 
             <div className="grid border-l border-t border-border sm:grid-cols-2">
-              {branch.items.map((item) => (
-                <BranchCard key={`${branch.title}-${item.code}`} {...item} />
+              {branch.items.map((item, itemIndex) => (
+                <FadeReveal
+                  delay={240 + sectionIndex * 120 + itemIndex * 45}
+                  key={`${branch.title}-${item.code}`}
+                >
+                  <BranchCard {...item} />
+                </FadeReveal>
               ))}
             </div>
-          </div>
+          </FadeReveal>
         </section>
       ))}
     </>
