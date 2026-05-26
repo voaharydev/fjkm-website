@@ -140,9 +140,7 @@ export function DayCell({ cell, events, eventPositions }: IProps) {
 
           {showMobileMore && (
             <div className="flex justify-end items-end mx-2">
-              <span className="text-[0.6rem] font-semibold text-accent-foreground">
-                +{showMoreCount}
-              </span>
+              <span className="text-xs font-semibold text-accent-foreground">+{showMoreCount}</span>
             </div>
           )}
 

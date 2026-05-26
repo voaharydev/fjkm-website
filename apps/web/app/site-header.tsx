@@ -24,10 +24,10 @@ export function SiteHeader() {
     <header className="fixed inset-x-0 top-0 z-20 border-b border-[color-mix(in_srgb,var(--border)_54%,transparent)] bg-[color-mix(in_srgb,var(--background)_88%,var(--surface))]/90 backdrop-blur-2xl supports-[backdrop-filter]:bg-[color-mix(in_srgb,var(--background)_82%,var(--surface))]/82">
       <div className="mx-auto flex min-h-20 w-[min(1120px,calc(100%_-_48px))] items-center justify-between gap-6 sm:w-[min(1120px,calc(100%_-_32px))]">
         <Link className="flex items-center gap-2.5 whitespace-nowrap" href="/">
-          <span className="grid size-8 place-items-center bg-primary text-[11px] font-black text-primary-foreground">
+          <span className="grid size-8 place-items-center bg-primary text-xs font-bold text-primary-foreground">
             FJ
           </span>
-          <span className="text-xl font-extrabold leading-none tracking-[-0.01em] text-foreground">
+          <span className="text-xl font-bold leading-none tracking-[-0.01em] text-foreground">
             FJKM Quebec
           </span>
         </Link>

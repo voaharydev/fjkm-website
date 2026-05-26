@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 const sansFont = localFont({
   src: "./fonts/GeistVF.woff",
-  variable: "--font-google-sans",
+  variable: "--font-app-sans",
   display: "swap",
 });
 
