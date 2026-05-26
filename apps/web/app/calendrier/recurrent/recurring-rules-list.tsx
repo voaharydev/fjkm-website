@@ -14,31 +14,42 @@ export function RecurringRulesList({ rules }: RecurringRulesListProps) {
 
   if (sections.length === 0) {
     return (
-      <div className="rounded-xl border border-border bg-[var(--surface)] px-4 py-10 text-center">
-        <p className="text-sm font-semibold text-foreground">{recurringPageStates.emptyTitle}</p>
-        <p className="mt-2 text-sm leading-6 text-muted">{recurringPageStates.emptyBody}</p>
-      </div>
+      <section className="home-section flex items-center bg-[var(--surface)] md:min-h-[calc(52svh-var(--site-header-height))]">
+        <div className="mx-auto w-[min(1120px,calc(100%_-_48px))] py-14 text-center sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24">
+          <p className="text-sm font-semibold text-foreground">{recurringPageStates.emptyTitle}</p>
+          <p className="mx-auto mt-2 max-w-[560px] text-sm leading-6 text-muted">
+            {recurringPageStates.emptyBody}
+          </p>
+        </div>
+      </section>
     );
   }
 
   return (
-    <div className="grid gap-12 pb-16">
-      {sections.map((section) => (
-        <section className="grid gap-5" key={section.category}>
-          <div className="max-w-2xl border-b border-border pb-4">
-            <h2 className="text-2xl font-extrabold text-foreground">{section.title}</h2>
-            <p className="mt-2 text-base leading-7 text-muted">{section.description}</p>
-          </div>
-
-          {section.category === "fitandremana" ? (
-            <FitandremanaSchedule rules={section.rules} />
-          ) : (
-            <div className="grid gap-4 sm:grid-cols-2">
-              {section.rules.map((rule) => (
-                <RecurringActivityCard key={rule.id} rule={rule} />
-              ))}
+    <div aria-label="Liste des activités récurrentes">
+      {sections.map((section, index) => (
+        <section
+          className={`home-section flex items-center ${
+            index % 2 === 0 ? "bg-[var(--surface)]" : "bg-[var(--background)]"
+          } md:min-h-[calc(100svh-var(--site-header-height))]`}
+          key={section.category}
+        >
+          <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
+            <div className="flex max-w-3xl flex-col gap-4">
+              <h2 className="section-title text-foreground">{section.title}</h2>
+              <p className="body-copy text-muted">{section.description}</p>
             </div>
-          )}
+
+            {section.category === "fitandremana" ? (
+              <FitandremanaSchedule rules={section.rules} />
+            ) : (
+              <div className="border-y border-dotted border-[var(--calendar-border)]">
+                {section.rules.map((rule) => (
+                  <RecurringActivityCard key={rule.id} rule={rule} />
+                ))}
+              </div>
+            )}
+          </div>
         </section>
       ))}
     </div>
@@ -59,7 +70,7 @@ export function RecurringPageBreadcrumb() {
         </li>
         <li aria-hidden="true">/</li>
         <li className="text-foreground" aria-current="page">
-          Hetsika miverimberina
+          Fandaharam-potoana miverimberina
         </li>
       </ol>
     </nav>

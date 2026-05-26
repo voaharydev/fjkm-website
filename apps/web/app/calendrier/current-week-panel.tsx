@@ -1,8 +1,8 @@
 import { format, isSameDay } from "date-fns";
 import { fr } from "date-fns/locale";
+import { formatBranchName } from "@/lib/calendar/branch-names";
 import { parseLocalDateKey } from "@/lib/calendar/date-utils";
 import type { CalendarEvent } from "@/lib/calendar/types";
-import { eventDotClasses } from "./event-colors";
 
 type CurrentWeekPanelProps = {
   days: Date[];
@@ -10,53 +10,55 @@ type CurrentWeekPanelProps = {
 };
 
 export function CurrentWeekPanel({ days, events }: CurrentWeekPanelProps) {
+  const daysWithEvents = days
+    .map((day) => ({
+      day,
+      events: events.filter((event) => isSameDay(parseLocalDateKey(event.dateKey), day)),
+    }))
+    .filter(({ events: dayEvents }) => dayEvents.length > 0);
+
   return (
-    <aside className="rounded-xl border border-[var(--calendar-border)] bg-[var(--background)] p-4">
-      <div className="mb-4">
-        <h3 className="text-sm font-bold uppercase tracking-[0.08em] text-muted">
-          Amin&apos;ity herinandro ity
-        </h3>
-        <p className="mt-1 text-sm text-muted">{events.length} hetsika</p>
+    <section>
+      <div className="grid gap-10">
+        {daysWithEvents.map(({ day, events: dayEvents }) => (
+          <section key={day.toISOString()}>
+            <h3 className="page-eyebrow mb-4 text-primary">
+              {format(day, "EEEE d MMMM", { locale: fr })}
+            </h3>
+
+            <div className="border-y border-dotted border-[var(--calendar-border)]">
+              {dayEvents.map((event) => (
+                <CurrentWeekRow event={event} key={event.id} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CurrentWeekRow({ event }: { event: CalendarEvent }) {
+  const branchName = formatBranchName(event.branch);
+
+  return (
+    <article className="group grid gap-3 border-b border-dotted border-[var(--calendar-border)] py-5 last:border-b-0 sm:grid-cols-[132px_minmax(180px,1fr)_minmax(120px,0.72fr)] sm:items-center sm:gap-6">
+      <p className="text-3xl font-light uppercase tracking-[0.02em] text-foreground transition-colors group-hover:text-primary">
+        {event.time}
+      </p>
+
+      <div className="min-w-0">
+        <h4 className="truncate text-base font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
+          {event.title}
+        </h4>
+        {event.description ? (
+          <p className="mt-1 truncate text-sm font-medium text-muted">{event.description}</p>
+        ) : null}
       </div>
 
-      <div className="divide-y divide-[var(--calendar-border)]">
-        {days.map((day) => {
-          const dayEvents = events.filter((event) =>
-            isSameDay(parseLocalDateKey(event.dateKey), day)
-          );
-
-          return (
-            <section className="py-3 first:pt-0 last:pb-0" key={day.toISOString()}>
-              <h4 className="mb-2 text-xs font-semibold uppercase tracking-[0.06em] text-muted">
-                {format(day, "EEE d MMM", { locale: fr })}
-              </h4>
-              {dayEvents.length > 0 ? (
-                <div className="space-y-2">
-                  {dayEvents.map((event) => (
-                    <article
-                      className="grid grid-cols-[48px_minmax(0,1fr)] items-center gap-3 rounded-lg bg-[var(--surface)] px-3 py-2"
-                      key={event.id}
-                    >
-                      <p className="text-xs font-semibold text-primary">{event.time}</p>
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span
-                          className={`size-2 shrink-0 rounded-full ${eventDotClasses[event.color]}`}
-                          aria-hidden="true"
-                        />
-                        <p className="truncate text-sm font-semibold text-foreground">
-                          {event.title}
-                        </p>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-sm text-muted">Tsy misy hetsika</p>
-              )}
-            </section>
-          );
-        })}
-      </div>
-    </aside>
+      <p className="w-fit max-w-full min-w-0 truncate px-0 text-xs font-black uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-primary sm:justify-self-end sm:text-right">
+        {branchName ?? "FJKM Quebec"}
+      </p>
+    </article>
   );
 }

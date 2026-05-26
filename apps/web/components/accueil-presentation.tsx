@@ -7,28 +7,32 @@ export function AccueilPresentation() {
   return (
     <section
       className="relative isolate flex min-h-[calc(100svh-var(--site-header-height))] overflow-hidden bg-cover bg-center text-white"
-      aria-label="Pejy fandraisana"
+      aria-label="Tongasoa"
       style={{
         backgroundImage: `url(${image})`,
         backgroundRepeat: "no-repeat",
       }}
     >
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.34)_0%,rgba(0,0,0,0.16)_48%,rgba(0,0,0,0.02)_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/35 to-transparent" />
+      <span
+        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.34)_0%,rgba(0,0,0,0.16)_48%,rgba(0,0,0,0.02)_100%)]"
+        aria-hidden="true"
+      />
+      <span
+        className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/35 to-transparent"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100svh-var(--site-header-height))] w-[min(1120px,calc(100%_-_32px))] flex-col justify-end py-12 max-[700px]:py-8">
         <div className="flex max-w-[780px] flex-col gap-6">
-          <div className="flex flex-wrap items-center gap-3 text-sm font-bold uppercase tracking-[0.08em] text-white/80">
+          <p className="flex flex-wrap items-center gap-3 text-sm font-bold uppercase tracking-[0.08em] text-white/80">
             <span>FJKM Kebeka</span>
             <span className="h-px w-10 bg-white/40" aria-hidden="true" />
             <span>Kanada</span>
-          </div>
+          </p>
 
           <div className="flex flex-col gap-4">
-            <h1 className="text-[clamp(44px,7vw,88px)] font-black leading-[0.95] text-white">
-              Fiangonana FJKM Kebeka
-            </h1>
-            <p className="max-w-[640px] text-lg leading-8 text-white/88 md:text-xl">
+            <h1 className="hero-title text-white">Fiangonana FJKM Kebeka</h1>
+            <p className="body-copy-lg max-w-[640px] text-white/88">
               Tongasoa eto amin&apos;ny tranokalan&apos;ny Fiangonana FJKM Kebeka - Kanada. Toerana
               iombonana amin&apos;ny vavaka, fampianarana ary asa fanompoana.
             </p>

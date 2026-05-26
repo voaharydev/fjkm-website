@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { endOfDay, endOfWeek, isWithinInterval, startOfDay, startOfWeek } from "date-fns";
+import { ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { parseLocalDateKey } from "@/lib/calendar/date-utils";
 import { expandRecurringRules } from "@/lib/calendar/expand-recurring";
@@ -18,12 +19,7 @@ type CalendrierClientProps = {
   recurringRules: RecurringEventRule[];
 };
 
-export function CalendrierClient({
-  configured,
-  fetchError,
-  initialEvents,
-  recurringRules,
-}: CalendrierClientProps) {
+export function CalendrierClient({ initialEvents, recurringRules }: CalendrierClientProps) {
   const [visibleMonth, setVisibleMonth] = useState(() => new Date());
 
   const events = useMemo(() => {
@@ -80,59 +76,57 @@ export function CalendrierClient({
       });
   }, [currentWeekDays, events]);
 
-  const showUnconfiguredState =
-    !configured && events.length === 0 && recurringRules.length === 0 && !fetchError;
-
   return (
-    <main className="mx-auto min-h-[calc(100svh-80px)] w-[min(1120px,calc(100%_-_32px))] py-12 max-[700px]:py-8">
-      <section className="mb-8 flex flex-col gap-4">
-        <h1 className="max-w-[680px] text-[clamp(36px,5vw,64px)] font-extrabold leading-none text-foreground">
-          Alimanaka
-        </h1>
-        <p className="max-w-xl text-base leading-7 text-muted">
-          Topimaso amin&apos;ireo hetsika sy fotoana ho avy.
-        </p>
-        <Link
-          className="inline-flex w-fit items-center gap-2 rounded-lg border border-border bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-[var(--primary)] hover:text-primary"
-          href="/calendrier/recurrent"
-        >
-          Hetsika miverimberina
-          <svg
-            className="size-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-          >
-            <path d="m9 18 6-6-6-6" />
-          </svg>
-        </Link>
+    <main className="homepage themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
+      <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(54svh-var(--site-header-height))]">
+        <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24">
+          <div className="flex flex-col gap-4">
+            <p className="page-eyebrow text-primary">Fiangonana</p>
+            <h1 className="page-title max-w-[780px] text-foreground">Alimanaka</h1>
+            <p className="body-copy-lg max-w-[640px] text-muted">
+              Topimaso amin&apos;ireo fandaharam-potoana sy fotoana ho avy.
+            </p>
+          </div>
+          <Link className="animated-border-button w-fit" href="/calendrier/recurrent">
+            Fandaharam-potoana miverimberina
+            <ChevronRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
       </section>
 
-      {fetchError ? (
-        <div
-          className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-6 text-foreground"
-          role="alert"
-        >
-          Tsy afaka mampiditra ny alimanaka / Impossible de charger le calendrier. Andramo indray
-          afaka kelikely.
-        </div>
-      ) : null}
+      <section className="home-section flex items-center bg-[var(--surface)] lg:min-h-[calc(100svh-var(--site-header-height))]">
+        <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
+          <div className="flex max-w-3xl flex-col gap-4">
+            <p className="page-eyebrow text-primary">Fandaharam-potoana</p>
+            <h2 className="section-title text-foreground">Alimanaka mandritra ny taona</h2>
+            <p className="body-copy text-muted">
+              Safidio ny volana hijerena ireo fotoana efa voasoratra sy ireo fandaharam-potoana
+              miverimberina.
+            </p>
+          </div>
 
-      {showUnconfiguredState ? (
-        <div className="mb-6 rounded-xl border border-border bg-[var(--surface)] px-4 py-3 text-sm leading-6 text-muted">
-          Calendrier non configuré / Tsy voarindra ny alimanaka.
+          <MonthCalendar
+            events={monthEvents}
+            onMonthChange={setVisibleMonth}
+            visibleMonth={visibleMonth}
+          />
         </div>
-      ) : null}
+      </section>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <MonthCalendar
-          events={monthEvents}
-          onMonthChange={setVisibleMonth}
-          visibleMonth={visibleMonth}
-        />
-        <div className="lg:sticky lg:top-24 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto">
-          <CurrentWeekPanel days={currentWeekDays} events={currentWeekEvents} />
-        </div>
-      </div>
+      {currentWeekEvents.length > 0 ? (
+        <section className="home-section flex items-center bg-[var(--background)]">
+          <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
+            <div className="flex max-w-3xl flex-col gap-4">
+              <p className="page-eyebrow text-primary">Herinandro</p>
+              <h2 className="section-title text-foreground">
+                Fandaharam-potoana amin&apos;ity herinandro ity.
+              </h2>
+            </div>
+
+            <CurrentWeekPanel days={currentWeekDays} events={currentWeekEvents} />
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

@@ -21,66 +21,33 @@ export function FitandremanaSchedule({ rules }: FitandremanaScheduleProps) {
   return (
     <div className="grid gap-4">
       {timeLabel ? (
-        <p className="text-sm leading-6 text-muted">
+        <p className="body-copy-sm text-muted">
           Fotoam-pivavahana isam-bolana — manomboka amin&apos;ny{" "}
           <span className="font-semibold text-foreground">{timeLabel}</span>.
         </p>
       ) : null}
 
-      <div className="overflow-hidden rounded-xl border border-border bg-[var(--card)]">
-        <div className="hidden min-w-0 sm:block">
-          <table className="w-full border-collapse text-left">
-            <thead>
-              <tr className="border-b border-border bg-[var(--surface)]">
-                <th className="w-[34%] px-4 py-3 text-xs font-bold uppercase tracking-[0.06em] text-muted">
-                  Alahady
-                </th>
-                <th className="px-4 py-3 text-xs font-bold uppercase tracking-[0.06em] text-muted">
-                  Hetsika
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {sortedRules.map((rule, index) => {
-                const sundayLabel = formatSundayOrdinalLabel(rule) ?? "—";
+      <div className="border-y border-dotted border-[var(--calendar-border)]">
+        {sortedRules.map((rule) => {
+          const sundayLabel = formatSundayOrdinalLabel(rule) ?? "—";
 
-                return (
-                  <tr
-                    className={`border-b border-border last:border-b-0 ${
-                      index % 2 === 1 ? "bg-[var(--surface)]/50" : ""
-                    }`}
-                    key={rule.id}
-                  >
-                    <td className="px-4 py-4 align-top text-sm font-semibold capitalize text-foreground">
-                      {sundayLabel}
-                    </td>
-                    <td className="px-4 py-4 align-top text-sm leading-6 text-foreground">
-                      {rule.title}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="divide-y divide-[var(--border)] sm:hidden">
-          {sortedRules.map((rule) => {
-            const sundayLabel = formatSundayOrdinalLabel(rule) ?? "—";
-
-            return (
-              <article className="grid gap-2 px-4 py-4" key={rule.id}>
-                <p className="text-xs font-bold uppercase tracking-[0.06em] text-muted">
-                  {sundayLabel}
-                </p>
-                <p className="text-sm leading-6 text-foreground">{rule.title}</p>
-              </article>
-            );
-          })}
-        </div>
+          return (
+            <article
+              className="group grid gap-3 border-b border-dotted border-[var(--calendar-border)] py-5 last:border-b-0 sm:grid-cols-[minmax(160px,0.8fr)_minmax(180px,1fr)] sm:items-center sm:gap-6"
+              key={rule.id}
+            >
+              <p className="text-lg font-light capitalize leading-snug text-foreground transition-colors group-hover:text-primary sm:text-xl">
+                {sundayLabel}
+              </p>
+              <h3 className="text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                {rule.title}
+              </h3>
+            </article>
+          );
+        })}
       </div>
 
-      <p className="text-sm leading-6 text-muted">{fitandremanaTableNote}</p>
+      <p className="body-copy-sm text-muted">{fitandremanaTableNote}</p>
     </div>
   );
 }

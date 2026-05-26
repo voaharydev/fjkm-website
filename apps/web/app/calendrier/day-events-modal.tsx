@@ -1,7 +1,9 @@
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { formatBranchName } from "@/lib/calendar/branch-names";
 import type { CalendarEvent } from "@/lib/calendar/types";
-import { eventDotClasses } from "./event-colors";
 
 type DayEventsModalProps = {
   date: Date | null;
@@ -10,11 +12,17 @@ type DayEventsModalProps = {
 };
 
 export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
-  if (!date) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!date || !mounted) {
     return null;
   }
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 grid place-items-end bg-slate-950/45 px-3 py-3 backdrop-blur-sm sm:place-items-center sm:p-6"
       role="presentation"
@@ -31,7 +39,7 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
       >
         <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.08em] text-muted">Hetsika</p>
+            <p className="page-eyebrow text-muted">Fandaharam-potoana</p>
             <h2 id="day-events-title" className="mt-1 text-lg font-semibold capitalize">
               {format(date, "EEEE d MMMM yyyy", { locale: fr })}
             </h2>
@@ -55,43 +63,48 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
 
         <div className="max-h-[70svh] overflow-y-auto px-5 py-4">
           {events.length > 0 ? (
-            <div className="space-y-2">
+            <div className="border-y border-dotted border-[var(--calendar-border)]">
               {events.map((event) => (
-                <article
-                  className="grid grid-cols-[56px_minmax(0,1fr)] items-center gap-3 rounded-xl bg-[var(--surface)] p-3"
-                  key={event.id}
-                >
-                  <div className="grid min-h-12 place-items-center rounded-lg bg-[var(--background)] px-2 text-center">
-                    <p className="text-sm font-bold text-primary">{event.time}</p>
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span
-                        className={`size-2.5 shrink-0 rounded-full ${eventDotClasses[event.color]}`}
-                        aria-hidden="true"
-                      />
-                      <h3 className="truncate text-sm font-semibold">{event.title}</h3>
-                    </div>
-                    {event.recurring ? (
-                      <p className="mt-1 text-xs text-muted">Miverimberina / Récurrent</p>
-                    ) : null}
-                    {event.description ? (
-                      <p className="mt-1 text-sm text-muted">{event.description}</p>
-                    ) : null}
-                  </div>
-                </article>
+                <DayEventRow event={event} key={event.id} />
               ))}
             </div>
           ) : (
             <div className="rounded-xl bg-[var(--surface)] px-4 py-8 text-center">
-              <p className="text-sm font-semibold text-foreground">Tsy misy hetsika</p>
-              <p className="mt-1 text-sm leading-6 text-muted">
+              <p className="text-sm font-semibold text-foreground">Tsy misy fandaharam-potoana</p>
+              <p className="body-copy-sm mt-1 text-muted">
                 Tsy misy voalahatra amin&apos;ity andro ity.
               </p>
             </div>
           )}
         </div>
       </section>
-    </div>
+    </div>,
+    document.body
+  );
+}
+
+function DayEventRow({ event }: { event: CalendarEvent }) {
+  const branchName = formatBranchName(event.branch);
+
+  return (
+    <article className="group grid gap-2 border-b border-dotted border-[var(--calendar-border)] py-4 last:border-b-0 sm:grid-cols-[84px_minmax(0,1fr)] sm:items-start sm:gap-4">
+      <p className="text-2xl font-light uppercase tracking-[0.02em] text-foreground transition-colors group-hover:text-primary">
+        {event.time}
+      </p>
+
+      <div className="min-w-0">
+        <h3 className="truncate text-sm font-bold text-foreground transition-colors group-hover:text-primary sm:text-base">
+          {event.title}
+        </h3>
+        {event.description ? (
+          <p className="mt-1 truncate text-sm font-medium text-muted">{event.description}</p>
+        ) : null}
+        {branchName ? (
+          <p className="mt-2 w-fit max-w-full truncate text-[10px] font-black uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-primary">
+            {branchName}
+          </p>
+        ) : null}
+      </div>
+    </article>
   );
 }

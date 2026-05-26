@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export type BranchItem = {
   code: string;
@@ -11,36 +12,38 @@ export type BranchItem = {
 };
 
 const cardClassName =
-  "flex min-h-52 flex-col gap-4 rounded-lg border border-border bg-[var(--card)] p-5 shadow-sm transition-colors hover:border-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]";
+  "home-card group grid grid-cols-[84px_minmax(0,1fr)_auto] items-center gap-5 border-b border-r border-border bg-[var(--background)] px-5 py-6 transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] sm:grid-cols-[104px_minmax(0,1fr)_auto] sm:px-7 sm:py-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]";
 
 export function BranchCard({ code, name, shortName, href, image, imageAlt }: BranchItem) {
   const content = (
     <>
-      <div className="flex h-32 shrink-0 items-center justify-center">
+      <div className="grid size-20 shrink-0 place-items-center overflow-hidden sm:size-24">
         {image ? (
-          <div className="relative h-full w-full max-w-[200px]">
+          <div className="relative size-[72px] sm:size-20">
             <Image
               src={image}
               alt={imageAlt ?? name}
               fill
               className="object-contain"
-              sizes="200px"
+              sizes="(min-width: 640px) 80px, 72px"
             />
           </div>
         ) : (
-          <span className="grid size-12 place-items-center rounded-md bg-[var(--primary)] text-sm font-black text-[var(--primary-foreground)]">
-            {code}
-          </span>
+          <span className="text-2xl font-black text-foreground sm:text-3xl">{code}</span>
         )}
       </div>
 
-      <span className="w-fit rounded-md bg-[var(--secondary)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[var(--secondary-foreground)]">
-        {shortName}
-      </span>
+      <div className="min-w-0">
+        <p className="text-xs font-black uppercase tracking-[0.12em] text-muted">{shortName}</p>
+        <h3 className="item-title mt-1.5 text-foreground">{name}</h3>
+      </div>
 
-      <h3 className="text-xl font-bold leading-snug text-[var(--card-foreground)]">{name}</h3>
-
-      {href ? <p className="mt-auto text-sm font-semibold text-primary">Hamaky ny pejy →</p> : null}
+      {href ? (
+        <span className="grid size-10 place-items-center text-muted transition-colors group-hover:text-foreground">
+          <span className="sr-only">Hamaky ny pejy {shortName}</span>
+          <ArrowRight className="size-5" aria-hidden="true" />
+        </span>
+      ) : null}
     </>
   );
 

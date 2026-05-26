@@ -2,6 +2,19 @@ import type { HistoriqueEvent } from "../../content/historique";
 
 /** Bold optional date prefix, or text before first colon. */
 export function HistoriqueEventItem({ event }: { event: HistoriqueEvent }) {
+  if (event.title) {
+    return (
+      <span className="flex flex-col gap-1">
+        <span>
+          {event.date ? <span className="font-semibold text-foreground">{event.date}</span> : null}
+          {event.date ? " - " : null}
+          <span className="font-semibold text-foreground">{event.title}</span>
+        </span>
+        <span>{event.text}</span>
+      </span>
+    );
+  }
+
   if (event.date) {
     return (
       <>

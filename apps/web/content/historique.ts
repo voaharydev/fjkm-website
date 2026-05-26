@@ -1,5 +1,6 @@
 export type HistoriqueEvent = {
   date?: string;
+  title?: string;
   text: string;
 };
 
@@ -17,26 +18,16 @@ export const historiqueSectionId = (year: string) => `taona-${year}`;
 
 export const historiqueHero = {
   eyebrow: "Tantaran'ny FJKM Québec",
-  subtitle: "Vanin'andro manomboka tamin'ny 2007 ka hatramin'ny ankehitriny.",
+  subtitle: "Vanin'andro manomboka tamin'ny 2007 ka hatramin'ny 2013.",
 };
 
 export const historiqueToc: HistoriqueTocEntry[] = [
   { id: historiqueSectionId("2007"), label: "2007" },
-  { id: historiqueSectionId("2010"), label: "2010–2015" },
+  { id: historiqueSectionId("2010"), label: "2010" },
+  { id: historiqueSectionId("2011"), label: "2011" },
+  { id: historiqueSectionId("2012"), label: "2012" },
+  { id: historiqueSectionId("2013"), label: "2013" },
 ];
-
-export const historiquePdf = {
-  href: "/documents/historique-fjkm-quebec-v13.pdf",
-  fileName: "historique-fjkm-quebec-v13.pdf",
-  fileSize: "11 Mo",
-  eyebrow: "Taratasy ofisialy",
-  title: "Tantara feno",
-  documentTitle: "Fanolorana FJKM Québec — Tantaran'ny Fiangonana",
-  description:
-    "Ny tantara eto ambany dia famintinana fotsiny. Ny rakitra PDF manontolo misy ny fanolorana feno momba ny FJKM Québec dia azo jerena na alaina eto.",
-  openLabel: "Sokafana ny PDF",
-  downloadLabel: "Halaina",
-};
 
 export const historiqueIntro =
   "Mikasika ny tantaran'ny Fiangonana dia ireto misy vanin'andro vitsivitsy :";
@@ -46,7 +37,9 @@ export const historiqueYears: HistoriqueYear[] = [
     year: "2007",
     events: [
       {
-        text: "Fianakaviana FJKM vitsivitsy teto Québec nanana hetaheta hivavaka sy hidera an'Andriamanitra @ teny Malagasy..., vondrombavaka no natao aloha (fa efa nisy email nalefan'i Nirina t@ izany fotoana izany ka nanana eritreritra sy hanao ny fihaonana anaty trano fiangonana). Tsy hilaza anaran'olona akory eto vanimpotoana ity.",
+        date: "2007",
+        title: "Vondrombavaka voalohany",
+        text: "Ny taona 2007 dia nisy fianakaviana FJKM vitsivitsy teto Québec nanana hetaheta mba hivavaka sy hidera an'Andriamanitra @ teny Malagasy. Vondrombavaka na karazana cellule de prière no natao nanombohana izany.",
       },
     ],
   },
@@ -54,16 +47,24 @@ export const historiqueYears: HistoriqueYear[] = [
     year: "2010",
     events: [
       {
-        date: "Ny 27 Jona 2010",
-        text: "fotoana voalohany nanaovana fotoampivavahana protestanta teto Québec. Hatramin'ny voalohany dia efa nanaraka ny perikopa FJKM.",
+        date: "27 Jona 2010",
+        title: "Fotoam-pivavahana protestanta voalohany",
+        text: "Ny Alahady 27 Jona 2010 no fotoana voalohany nanaovana fotoam-pivavahana protestanta teto Québec. Mbola tsy nanaraka ny litorjia FJKM tamin'izany fa nampiasa fotsiny ny fihirana FFPM sy ny baiboly protestanta.",
       },
       {
-        date: "Aogositra 2010",
-        text: "nitsangana teto Québec ny FPMK, io no anarana nentin'ny fiangonana mandram-panokana azy ho FJKM",
+        date: "29 Aogositra 2010",
+        title: "Nanombohana nitondràna ny anarana FPMK",
+        text: "Ny Alahady 29 Aogositra 2010 no nanombohana nitondràna ny anarana fiaraha-mivavaka FPMK.",
       },
       {
-        date: "Ny 10 Oktobra 2010",
-        text: "nitsangana ny chorale, ary nanomboka teo ny isankeritaonan'ny Tafika masina: FPMC-FPMK (Québec 2010), nampian'ny FPMO ny 2011 (Ottawa), izay mbola mitohy mandraka ankehitriny.",
+        date: "9 - 10 Oktobra 2010",
+        title: "Tafika Masina voalohany",
+        text: "Tonga nanosika sy nampahery ny fijoroan'ny FPMK ny fiangonana FPMC ao Montréal ny 9 sy 10 Oktobra 2010. Teo no nanombohan'ny isan-kerintaona na koa Tafika Masina fifampaherezana teo @ mpiara-mivavaka aty Amerika Avaratra izay naseho hatrany amin'ny alalan'ny Gala évangélique na Rindran-kira ara-pilazantsara isaky ny action de grâce volana Oktobra.",
+      },
+      {
+        date: "11 Septambra 2010",
+        title: "Nitsangana ny Chorale FPMK",
+        text: "Ho fanomanana io fahatongavan'i Montréal teto Québec io dia nitsangana ny Chorale FPMK nanomboka ny 11 Septambra 2010.",
       },
     ],
   },
@@ -71,23 +72,14 @@ export const historiqueYears: HistoriqueYear[] = [
     year: "2011",
     events: [
       {
-        text: "Isaky ny roavolana no nanaovana ny fanompoampivavahana",
+        date: "8 - 9 Oktobra 2011",
+        title: "Isankerin-taona andiany faharoa",
+        text: "Ny 8 sy 9 Oktobra 2011 ny isankerin-taona andiany faharoa teto Québec ihany ary tonga nandray anjara sy nanotrona ny fiaraha-mivavaka protestanta avy any Ottawa izay nanomboka nivondrona niara-nivavaka ihany koa ary nitondra ny anarana FPMO na Fiangonana Protestanta Malagasy eto Ottawa.",
       },
       {
-        date: "Taona 2011",
-        text: "Ny fihaonana nandritry ny taona 2011 dia nifototra tamin'ny fanarahana fampianarana: ny vonjeo ny fianakaviana tamin'ny alalan'ny DVD (Zoky Eddy). Tamin'izany no nitsiry tao am-pon'ny mpikambana ny hetaheta hanangana FJKM eto Québec.",
-      },
-      {
-        date: "Volana …….2011",
-        text: "natao ny sondage antsoratra momba ireo izay vonona hanangana ny Fiangonana FJKM, ka mpandray fanasan'ny Tompo 25 no namaly avy hatrany ary nahatratra olona 55 miaraka amin'ny ankizy.",
-      },
-      {
-        date: "Volana desambra 2011",
-        text: "taratasy voalohany fangatahana ny fananganan FJKM eto Québec, nalefan'ny komity ho any amin'ny Pastera Charles Prezidà Synoda Paritany 37.",
-      },
-      {
-        date: "Ny 26 dec 2011",
-        text: "Nanomboka nanafatra Pasitera FJKM ny fikambanana, hitarika sy hitory ny tenin'Andriamanitra ary hampandray ny fanasan'ny Tompo isaky ny fotoam-pivavahana indray mandeha isaky ny 2 volana.",
+        date: "Desambra 2011",
+        title: "Fidirana ho fiangonana FJKM",
+        text: "Ny volana Desambra 2011 dia nanontaniana ny mpiara-mivavaka ny amin'ny hirosoana amin'ny fidirana ho fiangonana FJKM. Mpandray ny fanasan'ny Tompo 25 no namaly sy nanaiky avy hatrany ary nahatratra teo amin'ny olona 55 miaraka amin'ny fianakaviany avy.",
       },
     ],
   },
@@ -95,23 +87,29 @@ export const historiqueYears: HistoriqueYear[] = [
     year: "2012",
     events: [
       {
-        text: "Nanomboka teo dia natao indray mandeha isam-bolana ny fanompoampivavahana ary isaky ny roa volana no nanafatra an'i pasitera Perline. Nokendrena ho alahady voalohany io fotoana io mba tsy hifanindriany ihany koa amin'ny FPMC Montréal sy ny FPMO izay tarihin'i Pasitera Perline ihany koa.",
+        date: "2012",
+        title: "Fiaraha-mivavaka isam-bolana",
+        text: "Ny taona 2012 dia natao indray mandeha isam-bolana ny fiaraha-mivavaka raha isaky ny 2 volana izany teo aloha. Notapahina fa isaky ny alahady voalohany no natao, izany mba tsy hifanitsahan'ny fiaraha-mivavaka FPMC Montréal sy ny FPMK Québec ary ny FPMO Ottawa.",
       },
       {
-        date: "Volana sy taona ???",
-        text: "Natsangana ny Komity ho an'ny fananganana sy Fitokanana ny FJKM Québec.",
+        date: "6 - 7 Oktobra 2012",
+        title: "Isankerin-taona andiany fahatelo",
+        text: "Ho fanohanana sy ho fampaherezana ny FPMO dia natao tany Ottawa ny isankerin-taona andiany fahatelo ny 6 sy 7 Oktobra 2012 ka tonga tany an-toerana ny FPMK Québec sy ny FPMC Montréal.",
       },
       {
-        date: "Volana inona ???",
-        text: "Nanomboka ny fampianarana sekoly alahady ho an'ny ankizy isaky ny misy fiaraha-mivavaka.",
+        date: "Oktobra 2012",
+        title: "Komitin'ny fitokanana",
+        text: "Ny volana Oktobra 2012 no natsangana ny Komitin'ny fitokanana ny fiagonana. Izy ireo no namaritra sy namolavola ary nandamina ny fandaharam-potoana rehetra. Tapaka fa ny 12 sy 13 Oktobra 2013 no hatao ny fitokanana sy fametrahana amin'ny fomba ofisialy ny Fiangonana FJKM Québec.",
       },
       {
-        date: "Ny volana novambra 2012",
-        text: "Nanaovana ny asa sy fampaherezana voalohany tao anatin'ny fiaraha-mivavaka izay notapahina fa atao isaky ny 3 volana.",
+        date: "Oktobra 2012",
+        title: "Sekoly Alahady",
+        text: "Ny volana Oktobra 2012 ihany koa no nanombohana nanaovana Sekoly Alahady teo anivon'nyfiangonana.",
       },
       {
-        date: "Ny 25 déc 2012",
-        text: "Fankalazana Krisimasy FPMK , nanaovana ny batisan-jaza voalohany.",
+        date: "Novambra 2012",
+        title: "Asa sy fampaherezana Mpiandry",
+        text: "Ny volana novambra 2012 ny asa sy fampaherezana voalohany tanterahin'ireo Mpiandry ary atao isaky ny 3 volana eo.",
       },
     ],
   },
@@ -119,68 +117,34 @@ export const historiqueYears: HistoriqueYear[] = [
     year: "2013",
     events: [
       {
-        text: "Fitohizan'ny fiaraha-mivavaka hatrany .",
+        date: "Mars 2013",
+        title: "Teny faneva",
+        text: 'Volana Mars 2013, nivoaka ny teny faneva "Koa mandehana hianareo, dia ataovy mpianatra ny firenena rehetra" (Matio 28:19a).',
       },
       {
-        date: "Alahady 13 Oktobra 2013",
-        text: "FITOKANANA Ofisialy ny FJKM Québec, fiangonana izay iandraiketan'ny Mpitandrina: Perline Cooper sy ny komity fitokanana: Njaka, Haja, Mamitiana, Nirina, José.",
+        date: "May 2013",
+        title: "Hira faneva",
+        text: "Volana May 2013, vita ny hira faneva.",
       },
       {
-        date: "Nov 2013",
-        text: "fifidianana ny diakona 10 mianadahy (5 lahy + 5 vavy) hiandraikitra ny fiangonana niampy 4 mianadahy fiandry (2 lahy + 2 lahy)",
+        date: "Aogositra 2013",
+        title: "Logo",
+        text: "Volana Aogositra 2013, tafavoaka soa aman-tsara ny logo.",
       },
       {
-        date: "Déc 2013",
-        text: "Fanombohan'ny Fiofanana diakona",
+        date: "Septembre 2013",
+        title: "Lettres Patentes",
+        text: "Septembre 2013 : Nahazo ny Lettres Patentes avy amin'ny Registraire des Entreprises du Québec ary misoratra ao @ Registre ny anaran'ny fiangonana hoe Église reformée de Madagascar à Québec na ny Fiangona'i Jesoa Kristy eto Madagasikara à Québec.",
       },
       {
-        date: "Mars 2014",
-        text: "fifidianana Biraom-piangonana",
+        date: "12 Oktobra 2013",
+        title: "Isankerin-taona fahaefatra sy Album",
+        text: 'Sabotsy 12 Oktobra 2013 : isankerin-taona andiany fahaefatra izay hanaovana ny Gala évangélique sady hamoahana ny Album CD Audio "Mandehana mitoria" an\'ny Chorale ny fiangonana.',
       },
       {
-        date: "6 Avril 2014",
-        text: "Fanokanana ireo Diakona voalohany eto amin'ny FJKM Québec.",
-      },
-    ],
-  },
-  {
-    year: "2014",
-    events: [
-      {
-        text: "Nanomboka teo ny nitombo ho indroa isam-bolana ny fotoam-pivavahana ka ny alahady voalohany voalohany izay hanaovana ny fandraisana ny fanasan'ny Tompo miaraka amin'I Past. Perline sy ny alahady fahatelo izay tanterahin'ny diakona. Ny alahady iray ankoatr'ireo no anatanterahana ny Vondrom-bavaky ny fiangonana.",
-      },
-      {
-        date: "Paska 2014",
-        text: "Nanomboka teo ny fanafarana Pasitera hiandraikitra ny Paska (Akamamisy masina sy Zoma masina ary ny alahadin'ny paska) sy ny krismasy.",
-      },
-      {
-        date: "Ny 6 avril 2014",
-        text: "Nahazo ny fiangonana Anglikana St Michael Sillery , 1800 chemin de Saint Loius (code postale) ho fiangonana raikitra hanatanterahana ny fotoam-pivavahana isam-bolana ny FJKM Québec.",
-      },
-      {
-        date: "Ny 11 mai 2014",
-        text: "Nanomboka ny fanaovana vondrom-bavaka (cellule de prière).",
-      },
-      {
-        date: "Ny 1 juin 2014",
-        text: 'Nanomboka ny Sekoly Alahady ho an\'ny olondehibe izay hianarana ny boky "Tokatrano sambatra"',
-      },
-      {
-        date: "……………………….",
-        text: "Dinika voalohany nifanaovan'ny Fiangonana telo tafo (FJKM Montreal, FJKM Québec, FPMO Ottawa) nandinihana ny hanaovana fitandremana iray ny telo tafo, sy nisafidianana ny synodam-paritany izay hametrahana izany fitandremana izany.",
-      },
-      {
-        date: "Ny 24 Desambra 2014",
-        text: "Fihaonana faharoa ho an'ny telo tafo nifidianana ny birao ho an'ny Telo tafo sy namolavolana ny hevitra rehetra ho entina eo amin'Atoa Lala Rasendrahasina mikasika ny ho avin'ny fiangonana tsirairay sy ny fitandremana.",
-      },
-    ],
-  },
-  {
-    year: "2015",
-    events: [
-      {
-        date: "Janoary 2015",
-        text: "nampiana iray (alahady fahaefatra) ny fotoampivavahana ka ny diakona no manatanteraka izany. Marihina fa ny alahady faharoa izay alahady tsy misy fotoam-pivavahana no hanaovana ny cellule de prière.",
+        date: "13 Oktobra 2013",
+        title: "Fitokanana ny fiangonana",
+        text: "Ary ny 13 Oktobra 2013 ny fitokanana ny fiangonana.",
       },
     ],
   },

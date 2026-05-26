@@ -1,0 +1,145 @@
+import { BranchCard, type BranchItem } from "./branch-card";
+
+type BranchSection = {
+  title: string;
+  items: BranchItem[];
+};
+
+const branches: BranchSection[] = [
+  {
+    title: "Sampana",
+    items: [
+      {
+        code: "SSA",
+        name: "Sampana Sekoly Alahady",
+        shortName: "SSA",
+        href: "/branches/ssa",
+        image: "/images/ssa.jpg",
+        imageAlt: "Sampana Sekoly Alahady (SSA)",
+      },
+      {
+        code: "SAF",
+        name: "Sampana Fifohazana",
+        shortName: "SAFIF",
+        image: "/images/safif.png",
+        imageAlt: "Sampana Fifohazana (SAFIF)",
+      },
+      {
+        code: "SAM",
+        name: "Sampana Mpanazava sy Tily",
+        shortName: "SAMPATI",
+        image: "/images/sampati.png",
+        imageAlt: "Sampana Mpanazava sy Tily (SAMPATI)",
+      },
+      {
+        code: "DOR",
+        name: "Sampana Dorkasy",
+        shortName: "DORKASY",
+        image: "/images/dorkasy.jpg",
+        imageAlt: "Sampana Dorkasy (DORKASY)",
+      },
+      {
+        code: "SLK",
+        name: "Sampana Lehilahy Kristiana",
+        shortName: "SLK",
+        image: "/images/slk.jpg",
+        imageAlt: "Sampana Lehilahy Kristiana (SLK)",
+      },
+      {
+        code: "STK",
+        name: "Sampana Tanora Kristiana",
+        shortName: "STK",
+        image: "/images/stk.jpg",
+        imageAlt: "Sampana Tanora Kristiana (STK)",
+      },
+    ],
+  },
+  {
+    title: "Fikambanana",
+    items: [
+      {
+        code: "FLD",
+        name: "Fikambanan'ny Loholona sy Diakona",
+        shortName: "FLD",
+      },
+      {
+        code: "AFF",
+        name: "Asa sy Fitoriana ny Filazantsara",
+        shortName: "AFF",
+        image: "/images/aff.png",
+        imageAlt: "Asa sy Fitoriana ny Filazantsara (AFF)",
+      },
+      {
+        code: "FIM",
+        name: "Fikambanan'ny Mpitendry Zavamaneno",
+        shortName: "FIMPIZ",
+      },
+      {
+        code: "MIA",
+        name: "Antoko Mpihira Miako Fiderana",
+        shortName: "Miako Fiderana",
+      },
+    ],
+  },
+  {
+    title: "Voamiera",
+    items: [
+      {
+        code: "HAZ",
+        name: "Voamieran'ny Hazakazaka Masina",
+        shortName: "Hazakazaka Masina",
+      },
+      {
+        code: "FAN",
+        name: "Voamieran'ny Fananana",
+        shortName: "Fananana",
+      },
+      {
+        code: "VOL",
+        name: "Voamieran'ny Vola",
+        shortName: "Vola",
+      },
+      {
+        code: "SOS",
+        name: "Voamieran'ny Sosialy",
+        shortName: "Sosialy",
+      },
+      {
+        code: "TET",
+        name: "Voamieran'ny Tetikasa",
+        shortName: "Tetikasa",
+      },
+      {
+        code: "SER",
+        name: "Voamieran'ny Serasera sy Teknika",
+        shortName: "Serasera",
+      },
+    ],
+  },
+];
+
+export function BranchSections() {
+  return (
+    <>
+      {branches.map((branch) => (
+        <section
+          className="home-section flex items-center bg-[var(--background)]"
+          id={branch.title === "Sampana" ? "sampana" : undefined}
+          key={branch.title}
+        >
+          <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-8 md:py-20 lg:py-24">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <h2 className="section-title text-foreground">{branch.title}</h2>
+            </div>
+
+            <div className="grid border-l border-t border-border sm:grid-cols-2">
+              {branch.items.map((item) => (
+                <BranchCard key={`${branch.title}-${item.code}`} {...item} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+    </>
+  );
+}
