@@ -66,6 +66,7 @@ const branches: BranchSection[] = [
         code: "AFF",
         name: "Asa sy Fitoriana ny Filazantsara",
         shortName: "AFF",
+        href: "/branches/aff",
         image: "/images/aff.png",
         imageAlt: "Asa sy Fitoriana ny Filazantsara (AFF)",
       },
