@@ -29,12 +29,12 @@ export function BranchCard({ code, name, shortName, href, image, imageAlt }: Bra
             />
           </div>
         ) : (
-          <span className="text-2xl font-black text-foreground sm:text-3xl">{code}</span>
+          <span className="text-2xl font-bold text-foreground sm:text-3xl">{code}</span>
         )}
       </div>
 
       <div className="min-w-0">
-        <p className="text-xs font-black uppercase tracking-[0.12em] text-muted">{shortName}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">{shortName}</p>
         <h3 className="item-title mt-1.5 text-foreground">{name}</h3>
       </div>
 

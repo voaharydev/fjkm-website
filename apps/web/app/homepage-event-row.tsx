@@ -22,7 +22,7 @@ export function HomepageEventRow({ event }: { event: HomepageEvent }) {
             </div>
 
             {event.branch ? (
-              <span className="w-fit max-w-full shrink-0 bg-[var(--surface)] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-muted">
+              <span className="w-fit max-w-full shrink-0 bg-[var(--background)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
                 {event.branch}
               </span>
             ) : null}

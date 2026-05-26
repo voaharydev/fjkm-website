@@ -3,6 +3,12 @@
 @custom-variant dark (&:is([data-theme="dark"] *));
 
 :root {
+  --font-body-family:
+    "Google Sans Text", "Google Sans", Inter, "Helvetica Neue", Arial, ui-sans-serif, system-ui,
+    sans-serif;
+  --font-display-family:
+    "Google Sans Display", "Google Sans", "Avenir Next", Inter, "Helvetica Neue", Arial,
+    ui-sans-serif, system-ui, sans-serif;
   --background: #ffffff;
   --foreground: #111827;
   --muted: #64748b;
@@ -33,7 +39,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #090d14;
+    --background: #27272e;
     --foreground: #f8fafc;
     --muted: #94a3b8;
     --muted-foreground: #94a3b8;
@@ -41,7 +47,7 @@
     --calendar-border: #293548;
     --input: #1e293b;
     --ring: #2563eb;
-    --surface: #111827;
+    --surface: color-mix(in srgb, var(--background) 92%, white);
     --card: #0f172a;
     --card-foreground: #f8fafc;
     --popover: #0f172a;
@@ -80,7 +86,7 @@
 }
 
 :root[data-theme="dark"] {
-  --background: #111318;
+  --background: #27272e;
   --foreground: #f8fafc;
   --muted: #9ca3af;
   --muted-foreground: #9ca3af;
@@ -88,7 +94,7 @@
   --calendar-border: #1f222b;
   --input: #191d26;
   --ring: #717a8b;
-  --surface: #16181f;
+  --surface: color-mix(in srgb, var(--background) 92%, white);
   --card: #13151d;
   --card-foreground: #f8fafc;
   --popover: #13151d;
@@ -121,6 +127,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --font-sans: var(--font-body-family);
+  --font-display: var(--font-display-family);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -138,12 +146,27 @@ body {
 }
 
 body {
-  font-family: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-body-family);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.page-eyebrow,
+.page-title,
+.hero-title,
+.section-title,
+.subsection-title,
+.item-title {
+  font-family: var(--font-display-family);
 }
 
 .page-eyebrow {
   font-size: 0.75rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.18em;
   line-height: 1rem;
   text-transform: uppercase;
@@ -151,35 +174,35 @@ body {
 
 .page-title {
   font-size: clamp(2.625rem, 8vw, 4.75rem);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 0.96;
 }
 
 .hero-title {
   font-size: clamp(2.75rem, 7vw, 5.5rem);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 0.95;
 }
 
 .section-title {
   font-size: clamp(2rem, 6vw, 3rem);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 1.08;
 }
 
 .subsection-title {
   font-size: clamp(1.5rem, 4vw, 2.125rem);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 1.15;
 }
 
 .item-title {
   font-size: clamp(1.25rem, 3vw, 1.5rem);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 1.2;
 }
@@ -254,12 +277,12 @@ body {
 
 @media (prefers-color-scheme: dark) {
   .themed-page {
-    --background: #121317;
+    --background: #27272e;
     --foreground: #f8fafc;
     --muted: #94a3b8;
     --muted-foreground: #94a3b8;
     --border: #25262a;
-    --surface: #0c0d10;
+    --surface: color-mix(in srgb, var(--background) 92%, white);
     --card: #0f172a;
     --primary: #7aa2ff;
   }
@@ -277,12 +300,12 @@ body {
 }
 
 :root[data-theme="dark"] .themed-page {
-  --background: #121317;
+  --background: #27272e;
   --foreground: #f8fafc;
   --muted: #94a3b8;
   --muted-foreground: #94a3b8;
   --border: #25262a;
-  --surface: #0c0d10;
+  --surface: color-mix(in srgb, var(--background) 92%, white);
   --card: #0f172a;
   --primary: #7aa2ff;
 }
@@ -345,12 +368,11 @@ body {
   border: 0;
   border-radius: 0;
   box-sizing: border-box;
-  background-color: rgb(14, 14, 14);
+  background-color: var(--foreground);
   background-image: none;
-  color: rgb(245, 240, 232);
+  color: var(--background);
   cursor: pointer;
-  font-family:
-    "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-family: var(--font-display-family);
   font-size: 11px;
   letter-spacing: 2.42px;
   overflow: hidden;

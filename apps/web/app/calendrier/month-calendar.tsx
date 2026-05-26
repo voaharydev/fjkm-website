@@ -84,7 +84,7 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
 
             return (
               <button
-                className="flex h-28 flex-col overflow-hidden border-b border-r border-[var(--calendar-border)] p-2 text-left last:border-r-0 hover:bg-[var(--surface)] sm:h-32 sm:p-3 [&:nth-child(7n)]:border-r-0 [&:nth-last-child(-n+7)]:border-b-0"
+                className="flex h-28 flex-col overflow-hidden border-b border-r border-[var(--calendar-border)] p-2 text-left last:border-r-0 hover:bg-[var(--background)] sm:h-32 sm:p-3 [&:nth-child(7n)]:border-r-0 [&:nth-last-child(-n+7)]:border-b-0"
                 key={day.toISOString()}
                 type="button"
                 onClick={() => {
@@ -104,7 +104,7 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
                 <div className="mt-2 min-h-0 space-y-1 overflow-hidden">
                   {dayEvents.map((event) => (
                     <span
-                      className={`flex min-w-0 items-center gap-1 rounded-md px-2 py-1 text-[11px] leading-none sm:text-xs ${eventColorClasses[event.color]}`}
+                      className={`flex min-w-0 items-center gap-1 px-2 py-1 text-[11px] leading-none sm:text-xs ${eventColorClasses[event.color]}`}
                       key={event.id}
                     >
                       <span className="shrink-0 font-semibold opacity-80">{event.time}</span>

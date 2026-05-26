@@ -41,7 +41,7 @@ export function RecurringActivityCard({ rule }: RecurringActivityCardProps) {
         {note ? <p className="mt-1 truncate text-xs italic text-muted">{note}</p> : null}
       </div>
 
-      <p className="w-fit max-w-full min-w-0 truncate px-0 text-xs font-black uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-primary sm:justify-self-end sm:text-right">
+      <p className="w-fit max-w-full min-w-0 truncate px-0 text-xs font-bold uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-primary sm:justify-self-end sm:text-right">
         {branchName ?? "FJKM Quebec"}
       </p>
     </article>

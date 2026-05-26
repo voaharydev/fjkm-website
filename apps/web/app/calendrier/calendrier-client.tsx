@@ -94,7 +94,7 @@ export function CalendrierClient({ initialEvents, recurringRules }: CalendrierCl
         </div>
       </section>
 
-      <section className="home-section flex items-center bg-[var(--surface)] lg:min-h-[calc(100svh-var(--site-header-height))]">
+      <section className="home-section flex items-center bg-[var(--background)] lg:min-h-[calc(100svh-var(--site-header-height))]">
         <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
           <div className="flex max-w-3xl flex-col gap-4">
             <p className="page-eyebrow text-primary">Fandaharam-potoana</p>

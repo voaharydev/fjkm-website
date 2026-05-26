@@ -36,7 +36,7 @@ export default function Home() {
     <main className="homepage themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
       <AccueilPresentation />
 
-      <section className="home-section flex items-center bg-[var(--surface)] md:min-h-[calc(100svh-var(--site-header-height))]">
+      <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(100svh-var(--site-header-height))]">
         <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-4 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:gap-5 sm:py-16 md:py-20 lg:py-24">
           <article className="home-card bg-[var(--background)] p-5 sm:p-6 lg:p-8">
             <p className="page-eyebrow text-primary">Lohahevitra ny volana</p>
@@ -56,7 +56,7 @@ export default function Home() {
       <section className="home-section flex items-center bg-[var(--background)] lg:min-h-[calc(100svh-var(--site-header-height))]">
         <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:gap-10 sm:py-16 md:grid-cols-[minmax(220px,0.72fr)_minmax(0,1.28fr)] md:items-center md:py-18 lg:grid-cols-[0.78fr_1.22fr] lg:items-start lg:py-24">
           <div className="w-full md:mx-0 md:max-w-none lg:sticky lg:top-[calc(var(--site-header-height)+32px)]">
-            <div className="home-portrait relative aspect-[4/5] w-full overflow-hidden bg-[var(--surface)]">
+            <div className="home-portrait relative aspect-[4/5] w-full overflow-hidden bg-[var(--background)]">
               <Image
                 src="/images/pasteur.png"
                 alt="Pasteur Rakotondrabe Andrianaharijaona Ndrianja"
@@ -66,7 +66,7 @@ export default function Home() {
               />
             </div>
             <div className="mt-4 pl-3 sm:mt-5 sm:pl-4">
-              <p className="text-sm font-black leading-5 text-foreground sm:text-base">
+              <p className="text-sm font-bold leading-5 text-foreground sm:text-base">
                 RAKOTONDRABE ANDRIANAHARIJAONA Ndrianja
               </p>
               <p className="mt-1 text-sm font-medium text-muted">Ny Mpitandrina</p>
@@ -102,7 +102,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-section flex items-center bg-[var(--surface)] md:min-h-[calc(100svh-var(--site-header-height))]">
+      <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(100svh-var(--site-header-height))]">
         <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
           <div className="flex flex-col gap-5 sm:gap-6">
             <div className="flex flex-col gap-4">

@@ -38,7 +38,7 @@ export default async function RecurringEventsPage() {
           ) : null}
 
           {!configured || !isRecurringConfigured() ? (
-            <div className="max-w-3xl border border-border bg-[var(--surface)] px-4 py-3 text-sm leading-6 text-muted">
+            <div className="max-w-3xl border border-border bg-[var(--background)] px-4 py-3 text-sm leading-6 text-muted">
               {recurringPageStates.unconfigured}
             </div>
           ) : null}

@@ -43,20 +43,22 @@ function CurrentWeekRow({ event }: { event: CalendarEvent }) {
 
   return (
     <article className="group grid gap-3 border-b border-dotted border-[var(--calendar-border)] py-5 last:border-b-0 sm:grid-cols-[132px_minmax(180px,1fr)_minmax(120px,0.72fr)] sm:items-center sm:gap-6">
-      <p className="text-3xl font-light uppercase tracking-[0.02em] text-foreground transition-colors group-hover:text-primary">
+      <p className="text-2xl font-normal leading-none tabular-nums uppercase tracking-[0.01em] text-foreground sm:text-3xl">
         {event.time}
       </p>
 
       <div className="min-w-0">
-        <h4 className="truncate text-base font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
+        <h4 className="truncate text-base font-semibold leading-6 text-foreground sm:text-lg">
           {event.title}
         </h4>
         {event.description ? (
-          <p className="mt-1 truncate text-sm font-medium text-muted">{event.description}</p>
+          <p className="mt-1 truncate text-sm font-normal leading-5 text-muted transition-colors group-hover:text-foreground">
+            {event.description}
+          </p>
         ) : null}
       </div>
 
-      <p className="w-fit max-w-full min-w-0 truncate px-0 text-xs font-black uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-primary sm:justify-self-end sm:text-right">
+      <p className="w-fit max-w-full min-w-0 truncate px-0 text-xs font-bold uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-foreground sm:justify-self-end sm:text-right">
         {branchName ?? "FJKM Quebec"}
       </p>
     </article>

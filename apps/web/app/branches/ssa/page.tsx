@@ -33,14 +33,14 @@ export default function SekolyAlahadyPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="#contact"
-                className="inline-flex h-12 items-center gap-3 bg-[var(--foreground)] px-5 text-xs font-black uppercase tracking-[0.16em] text-[var(--background)] transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_86%,var(--background))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
+                className="inline-flex h-12 items-center gap-3 bg-[var(--foreground)] px-5 text-xs font-bold uppercase tracking-[0.16em] text-[var(--background)] transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_86%,var(--background))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
               >
                 <Mail className="size-4" aria-hidden="true" />
                 Fifandraisana
               </Link>
               <Link
                 href="/calendrier"
-                className="inline-flex h-12 items-center gap-3 bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-5 text-xs font-black uppercase tracking-[0.16em] text-foreground transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_12%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
+                className="inline-flex h-12 items-center gap-3 bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-5 text-xs font-bold uppercase tracking-[0.16em] text-foreground transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_12%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
               >
                 <CalendarDays className="size-4" aria-hidden="true" />
                 Alimanaka
@@ -89,7 +89,7 @@ export default function SekolyAlahadyPage() {
                 key={item.mg}
                 lang="mg"
               >
-                <span className="pt-0.5 text-sm font-extrabold text-muted">
+                <span className="pt-0.5 text-sm font-bold text-muted">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span>{item.mg}</span>
@@ -109,9 +109,7 @@ export default function SekolyAlahadyPage() {
                 key={stat.labelMg}
               >
                 <dt className="text-sm font-semibold text-muted">{stat.labelMg}</dt>
-                <dd className="text-2xl font-extrabold leading-none text-foreground">
-                  {stat.value}
-                </dd>
+                <dd className="text-2xl font-bold leading-none text-foreground">{stat.value}</dd>
               </div>
             ))}
           </dl>
@@ -127,7 +125,7 @@ export default function SekolyAlahadyPage() {
                 className="grid grid-cols-[44px_minmax(0,1fr)] items-baseline gap-3 border-b border-r border-border p-4"
                 key={level.code}
               >
-                <span className="text-sm font-extrabold text-muted">{level.code}</span>
+                <span className="text-sm font-bold text-muted">{level.code}</span>
                 <span className="text-sm font-semibold text-foreground">{level.ageMg}</span>
               </li>
             ))}

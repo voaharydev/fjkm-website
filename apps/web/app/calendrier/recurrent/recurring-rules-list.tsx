@@ -14,7 +14,7 @@ export function RecurringRulesList({ rules }: RecurringRulesListProps) {
 
   if (sections.length === 0) {
     return (
-      <section className="home-section flex items-center bg-[var(--surface)] md:min-h-[calc(52svh-var(--site-header-height))]">
+      <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(52svh-var(--site-header-height))]">
         <div className="mx-auto w-[min(1120px,calc(100%_-_48px))] py-14 text-center sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24">
           <p className="text-sm font-semibold text-foreground">{recurringPageStates.emptyTitle}</p>
           <p className="mx-auto mt-2 max-w-[560px] text-sm leading-6 text-muted">
@@ -27,11 +27,9 @@ export function RecurringRulesList({ rules }: RecurringRulesListProps) {
 
   return (
     <div aria-label="Liste des activités récurrentes">
-      {sections.map((section, index) => (
+      {sections.map((section) => (
         <section
-          className={`home-section flex items-center ${
-            index % 2 === 0 ? "bg-[var(--surface)]" : "bg-[var(--background)]"
-          } md:min-h-[calc(100svh-var(--site-header-height))]`}
+          className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(100svh-var(--site-header-height))]"
           key={section.category}
         >
           <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">

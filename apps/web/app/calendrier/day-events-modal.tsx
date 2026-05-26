@@ -2,8 +2,8 @@ import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { formatBranchName } from "@/lib/calendar/branch-names";
 import type { CalendarEvent } from "@/lib/calendar/types";
+import { DayEventListItem } from "./day-event-list-item";
 
 type DayEventsModalProps = {
   date: Date | null;
@@ -63,13 +63,13 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
 
         <div className="max-h-[70svh] overflow-y-auto px-5 py-4">
           {events.length > 0 ? (
-            <div className="border-y border-dotted border-[var(--calendar-border)]">
+            <div className="grid gap-3">
               {events.map((event) => (
-                <DayEventRow event={event} key={event.id} />
+                <DayEventListItem event={event} key={event.id} />
               ))}
             </div>
           ) : (
-            <div className="rounded-xl bg-[var(--surface)] px-4 py-8 text-center">
+            <div className="rounded-xl bg-[var(--background)] px-4 py-8 text-center">
               <p className="text-sm font-semibold text-foreground">Tsy misy fandaharam-potoana</p>
               <p className="body-copy-sm mt-1 text-muted">
                 Tsy misy voalahatra amin&apos;ity andro ity.
@@ -80,31 +80,5 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
       </section>
     </div>,
     document.body
-  );
-}
-
-function DayEventRow({ event }: { event: CalendarEvent }) {
-  const branchName = formatBranchName(event.branch);
-
-  return (
-    <article className="group grid gap-2 border-b border-dotted border-[var(--calendar-border)] py-4 last:border-b-0 sm:grid-cols-[84px_minmax(0,1fr)] sm:items-start sm:gap-4">
-      <p className="text-2xl font-light uppercase tracking-[0.02em] text-foreground transition-colors group-hover:text-primary">
-        {event.time}
-      </p>
-
-      <div className="min-w-0">
-        <h3 className="truncate text-sm font-bold text-foreground transition-colors group-hover:text-primary sm:text-base">
-          {event.title}
-        </h3>
-        {event.description ? (
-          <p className="mt-1 truncate text-sm font-medium text-muted">{event.description}</p>
-        ) : null}
-        {branchName ? (
-          <p className="mt-2 w-fit max-w-full truncate text-[10px] font-black uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-primary">
-            {branchName}
-          </p>
-        ) : null}
-      </div>
-    </article>
   );
 }
