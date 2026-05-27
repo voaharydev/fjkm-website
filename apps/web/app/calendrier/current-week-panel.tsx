@@ -1,5 +1,6 @@
 import { format, isSameDay } from "date-fns";
 import { fr } from "date-fns/locale";
+import { Eyebrow } from "@/components/page-primitives";
 import { formatBranchName } from "@/lib/calendar/branch-names";
 import { parseLocalDateKey } from "@/lib/calendar/date-utils";
 import type { CalendarEvent } from "@/lib/calendar/types";
@@ -22,9 +23,9 @@ export function CurrentWeekPanel({ days, events }: CurrentWeekPanelProps) {
       <div className="grid gap-10">
         {daysWithEvents.map(({ day, events: dayEvents }) => (
           <section key={day.toISOString()}>
-            <h3 className="page-eyebrow mb-4 text-primary">
+            <Eyebrow as="h3" className="mb-4 text-primary">
               {format(day, "EEEE d MMMM", { locale: fr })}
-            </h3>
+            </Eyebrow>
 
             <div className="border-y border-dotted border-[var(--calendar-border)]">
               {dayEvents.map((event) => (

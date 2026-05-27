@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Download, ExternalLink } from "lucide-react";
+import { BodyCopy, PageTitle } from "@/components/page-primitives";
 
 const focusClass =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]";
@@ -17,13 +18,13 @@ export function HistoriquePdfCallout() {
       aria-labelledby="historique-pdf-title"
     >
       <div className="flex flex-col gap-4">
-        <h1 id="historique-pdf-title" className="page-title text-foreground">
+        <PageTitle id="historique-pdf-title" className="text-foreground">
           Tantaran&apos;ny fiangonana
-        </h1>
-        <p className="body-copy hyphens-auto break-words text-justify text-foreground [overflow-wrap:anywhere]">
+        </PageTitle>
+        <BodyCopy className="hyphens-auto break-words text-justify text-foreground [overflow-wrap:anywhere]">
           Ny tantara eto ambany dia famintinana fotsiny. Ny rakitra PDF manontolo misy ny fanolorana
           feno momba ny FJKM Québec dia azo jerena na alaina eto.
-        </p>
+        </BodyCopy>
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">

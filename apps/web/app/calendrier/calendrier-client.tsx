@@ -4,6 +4,17 @@ import Link from "next/link";
 import { endOfDay, endOfWeek, isWithinInterval, startOfDay, startOfWeek } from "date-fns";
 import { ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
+import { FadeReveal } from "@/components/fade-reveal";
+import {
+  BodyCopy,
+  Eyebrow,
+  HomeSection,
+  PageShell,
+  PageTitle,
+  SectionHeading,
+  SectionKicker,
+  SectionTitle,
+} from "@/components/page-primitives";
 import { parseLocalDateKey } from "@/lib/calendar/date-utils";
 import { expandRecurringRules } from "@/lib/calendar/expand-recurring";
 import { mergeCalendarEvents } from "@/lib/calendar/merge-events";
@@ -77,56 +88,79 @@ export function CalendrierClient({ initialEvents, recurringRules }: CalendrierCl
   }, [currentWeekDays, events]);
 
   return (
-    <main className="homepage themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
-      <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(54svh-var(--site-header-height))]">
-        <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24">
+    <PageShell>
+      <HomeSection
+        tone="soft"
+        className="flex items-center md:min-h-[calc(54svh-var(--site-header-height))]"
+      >
+        <FadeReveal
+          className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24"
+          delay={0}
+        >
           <div className="flex flex-col gap-4">
-            <p className="page-eyebrow text-primary">Fiangonana</p>
-            <h1 className="page-title max-w-[780px] text-foreground">Alimanaka</h1>
-            <p className="body-copy-lg max-w-[640px] text-muted">
+            <Eyebrow className="text-primary">Fiangonana</Eyebrow>
+            <PageTitle className="max-w-[780px] text-foreground">Alimanaka</PageTitle>
+            <BodyCopy size="lg" className="max-w-[640px] text-muted">
               Topimaso amin&apos;ireo fandaharam-potoana sy fotoana ho avy.
-            </p>
+            </BodyCopy>
           </div>
           <Link className="animated-border-button w-fit" href="/calendrier/recurrent">
             Fandaharam-potoana miverimberina
             <ChevronRight className="size-4" aria-hidden="true" />
           </Link>
-        </div>
-      </section>
+        </FadeReveal>
+      </HomeSection>
 
-      <section className="home-section flex items-center bg-[var(--background)] lg:min-h-[calc(100svh-var(--site-header-height))]">
-        <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
-          <div className="flex max-w-3xl flex-col gap-4">
-            <p className="page-eyebrow text-primary">Fandaharam-potoana</p>
-            <h2 className="section-title text-foreground">Alimanaka mandritra ny taona</h2>
-            <p className="body-copy text-muted">
+      <HomeSection
+        tone="tint"
+        className="flex items-center lg:min-h-[calc(100svh-var(--site-header-height))]"
+      >
+        <FadeReveal
+          className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24"
+          delay={120}
+        >
+          <FadeReveal className="flex max-w-3xl flex-col gap-4" delay={180}>
+            <SectionHeading>
+              <SectionKicker>Fandaharam-potoana</SectionKicker>
+              <SectionTitle className="text-foreground">Alimanaka mandritra ny taona</SectionTitle>
+            </SectionHeading>
+            <BodyCopy className="text-muted">
               Safidio ny volana hijerena ireo fotoana efa voasoratra sy ireo fandaharam-potoana
               miverimberina.
-            </p>
-          </div>
+            </BodyCopy>
+          </FadeReveal>
 
-          <MonthCalendar
-            events={monthEvents}
-            onMonthChange={setVisibleMonth}
-            visibleMonth={visibleMonth}
-          />
-        </div>
-      </section>
+          <FadeReveal delay={260}>
+            <MonthCalendar
+              events={monthEvents}
+              onMonthChange={setVisibleMonth}
+              visibleMonth={visibleMonth}
+            />
+          </FadeReveal>
+        </FadeReveal>
+      </HomeSection>
 
       {currentWeekEvents.length > 0 ? (
-        <section className="home-section flex items-center bg-[var(--background)]">
-          <div className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24">
-            <div className="flex max-w-3xl flex-col gap-4">
-              <p className="page-eyebrow text-primary">Herinandro</p>
-              <h2 className="section-title text-foreground">
-                Fandaharam-potoana amin&apos;ity herinandro ity.
-              </h2>
-            </div>
+        <HomeSection tone="soft" className="flex items-center">
+          <FadeReveal
+            className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24"
+            delay={340}
+          >
+            <FadeReveal className="max-w-3xl" delay={400}>
+              <SectionHeading>
+                <SectionKicker>Herinandro</SectionKicker>
+                <SectionTitle className="text-foreground">
+                  Fandaharam-potoana amin&apos;ity herinandro ity.
+                </SectionTitle>
+              </SectionHeading>
+            </FadeReveal>
 
-            <CurrentWeekPanel days={currentWeekDays} events={currentWeekEvents} />
-          </div>
-        </section>
+            <FadeReveal delay={480}>
+              <CurrentWeekPanel days={currentWeekDays} events={currentWeekEvents} />
+            </FadeReveal>
+          </FadeReveal>
+        </HomeSection>
       ) : null}
-    </main>
+    </PageShell>
   );
 }

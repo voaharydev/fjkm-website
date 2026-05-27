@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
+import { ThemeProvider } from "./theme-provider";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -25,16 +26,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <body
-        className={`${sansFont.variable} bg-[var(--background)] pt-20 text-foreground [background-image:radial-gradient(circle_at_50%_-20%,color-mix(in_srgb,var(--primary)_12%,transparent),transparent_36rem)]`}
+        className={`${sansFont.variable} bg-[var(--background)] pt-[var(--site-header-height)] text-foreground`}
       >
-        <TooltipProvider>
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-          <Toaster />
-        </TooltipProvider>
+        <ThemeProvider>
+          <TooltipProvider>
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+            <Toaster />
+          </TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -30,7 +30,7 @@ export function CalendarMonthView({ singleDayEvents, multiDayEvents }: IProps) {
 
   return (
     <motion.div initial="initial" animate="animate" variants={staggerContainer}>
-      <div className="grid grid-cols-7">
+      <div className="grid grid-cols-[repeat(7,minmax(0,1fr))]">
         {WEEK_DAYS.map((day, index) => (
           <motion.div
             key={day}
@@ -39,12 +39,12 @@ export function CalendarMonthView({ singleDayEvents, multiDayEvents }: IProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.05, ...transition }}
           >
-            <span className="text-xs font-medium text-t-quaternary">{day}</span>
+            <span className="text-xs font-medium text-muted">{day}</span>
           </motion.div>
         ))}
       </div>
 
-      <div className="grid grid-cols-7 overflow-hidden">
+      <div className="grid grid-cols-[repeat(7,minmax(0,1fr))] overflow-hidden">
         {cells.map((cell) => (
           <DayCell
             key={cell.date.toISOString()}

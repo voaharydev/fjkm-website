@@ -26,9 +26,9 @@ export function Settings() {
     agendaModeGroupBy,
     setAgendaModeGroupBy,
   } = useCalendar();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
-  const isDarkMode = theme === "dark";
+  const isDarkMode = resolvedTheme === "dark";
   const isDotVariant = badgeVariant === "dot";
 
   return (

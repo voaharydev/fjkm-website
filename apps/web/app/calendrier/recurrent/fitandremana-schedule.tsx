@@ -1,3 +1,4 @@
+import { BodyCopy } from "@/components/page-primitives";
 import { fitandremanaWorshipTime, fitandremanaTableNote } from "@/content/recurring-page";
 import { formatHumanTime, formatSundayOrdinalLabel } from "@/lib/calendar/format-recurrence-label";
 import type { RecurringEventRule } from "@/lib/calendar/types";
@@ -21,10 +22,10 @@ export function FitandremanaSchedule({ rules }: FitandremanaScheduleProps) {
   return (
     <div className="grid gap-4">
       {timeLabel ? (
-        <p className="body-copy-sm text-muted">
+        <BodyCopy size="sm" className="text-muted">
           Fotoam-pivavahana isam-bolana — manomboka amin&apos;ny{" "}
           <span className="font-semibold text-foreground">{timeLabel}</span>.
-        </p>
+        </BodyCopy>
       ) : null}
 
       <div className="border-y border-dotted border-[var(--calendar-border)]">
@@ -47,7 +48,9 @@ export function FitandremanaSchedule({ rules }: FitandremanaScheduleProps) {
         })}
       </div>
 
-      <p className="body-copy-sm text-muted">{fitandremanaTableNote}</p>
+      <BodyCopy size="sm" className="text-muted">
+        {fitandremanaTableNote}
+      </BodyCopy>
     </div>
   );
 }

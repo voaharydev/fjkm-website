@@ -22,9 +22,9 @@ export function UserSelect() {
         <SelectItem value="all">
           <AvatarGroup className="mx-2 flex items-center" max={3}>
             {users.map((user) => (
-              <Avatar key={user.id} className="size-6 text-xxs">
+              <Avatar key={user.id} className="size-6 text-[0.625rem]">
                 <AvatarImage src={user.picturePath ?? undefined} alt={user.name} />
-                <AvatarFallback className="text-xxs">{user.name[0]}</AvatarFallback>
+                <AvatarFallback className="text-[0.625rem]">{user.name[0]}</AvatarFallback>
               </Avatar>
             ))}
           </AvatarGroup>
@@ -36,7 +36,7 @@ export function UserSelect() {
             <div className="flex items-center gap-2">
               <Avatar key={user.id} className="size-6">
                 <AvatarImage src={user.picturePath ?? undefined} alt={user.name} />
-                <AvatarFallback className="text-xxs">{user.name[0]}</AvatarFallback>
+                <AvatarFallback className="text-[0.625rem]">{user.name[0]}</AvatarFallback>
               </Avatar>
 
               <p className="truncate">{user.name}</p>

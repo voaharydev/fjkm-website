@@ -1,3 +1,5 @@
+import { FadeReveal } from "@/components/fade-reveal";
+import { HomeSection, SectionKicker, SectionTitle } from "@/components/page-primitives";
 import { BranchCard, type BranchItem } from "./branch-card";
 
 type BranchSection = {
@@ -122,24 +124,37 @@ const branches: BranchSection[] = [
 export function BranchSections() {
   return (
     <>
-      {branches.map((branch) => (
-        <section
-          className="home-section flex items-center bg-[var(--background)]"
+      {branches.map((branch, sectionIndex) => (
+        <HomeSection
+          tone={sectionIndex % 2 === 0 ? "tint" : "soft"}
+          className="flex items-center"
           id={branch.title === "Sampana" ? "sampana" : undefined}
           key={branch.title}
         >
-          <div className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-8 md:py-20 lg:py-24">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <h2 className="section-title text-foreground">{branch.title}</h2>
-            </div>
+          <FadeReveal
+            className="mx-auto grid w-full max-w-[1120px] gap-6 px-4 py-12 sm:px-6 sm:py-16 md:gap-8 md:py-20 lg:py-24"
+            delay={120 + sectionIndex * 120}
+          >
+            <FadeReveal
+              className="flex flex-col gap-[clamp(0.625rem,1.5vw,1rem)] max-[700px]:gap-2.5"
+              delay={180 + sectionIndex * 120}
+            >
+              <SectionKicker>Sampana, fikambanana, komity</SectionKicker>
+              <SectionTitle className="break-words text-foreground">{branch.title}</SectionTitle>
+            </FadeReveal>
 
             <div className="grid border-l border-t border-border sm:grid-cols-2">
-              {branch.items.map((item) => (
-                <BranchCard key={`${branch.title}-${item.code}`} {...item} />
+              {branch.items.map((item, itemIndex) => (
+                <FadeReveal
+                  delay={240 + sectionIndex * 120 + itemIndex * 45}
+                  key={`${branch.title}-${item.code}`}
+                >
+                  <BranchCard {...item} />
+                </FadeReveal>
               ))}
             </div>
-          </div>
-        </section>
+          </FadeReveal>
+        </HomeSection>
       ))}
     </>
   );
