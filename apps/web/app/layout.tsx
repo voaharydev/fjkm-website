@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@fjkm-quebec/ui/sonner";
+import { TooltipProvider } from "@fjkm-quebec/ui/tooltip";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { ThemeProvider } from "./theme-provider";

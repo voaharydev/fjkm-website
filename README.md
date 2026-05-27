@@ -18,7 +18,7 @@ This Turborepo includes the following packages/apps:
 
 - `docs`: a [Next.js](https://nextjs.org/) app
 - `web`: another [Next.js](https://nextjs.org/) app
-- `@fjkm-quebec/ui`: a stub React component library shared by both `web` and `docs` applications
+- `@fjkm-quebec/ui`: shared React UI primitives used by the applications
 - `@fjkm-quebec/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
 - `@fjkm-quebec/typescript-config`: `tsconfig.json`s used throughout the monorepo
 

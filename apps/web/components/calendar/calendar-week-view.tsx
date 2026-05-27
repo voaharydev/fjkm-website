@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { addDays, format, isSameDay, parseISO, startOfWeek } from "date-fns";
 import { motion } from "framer-motion";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea } from "@fjkm-quebec/ui/scroll-area";
 import { fadeIn, staggerContainer, transition } from "@/components/calendar/animations";
 import { useCalendar } from "@/components/calendar/calendar-context";
 import { AddEditEventDialog } from "@/components/calendar/add-edit-event-dialog";

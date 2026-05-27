@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, Mail } from "lucide-react";
-import { FadeReveal } from "@/components/fade-reveal";
+import { FadeReveal } from "@fjkm-quebec/ui/fade-reveal";
 import {
   BodyCopy,
   Eyebrow,
@@ -12,7 +12,7 @@ import {
   SectionHeading,
   SectionKicker,
   SubsectionTitle,
-} from "@/components/page-primitives";
+} from "@fjkm-quebec/ui/page-primitives";
 import { ssaPage } from "../../../content/sampana-sekoly-alahady";
 
 export const metadata: Metadata = {

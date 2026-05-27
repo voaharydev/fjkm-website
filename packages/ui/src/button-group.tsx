@@ -1,9 +1,8 @@
-// @ts-nocheck
 import type { VariantProps } from "class-variance-authority";
 import type * as React from "react";
 import { Children, cloneElement, type ReactElement } from "react";
-import type { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import type { buttonVariants } from "./button";
+import { cn } from "./utils";
 
 interface ButtonGroupProps {
   className?: string;

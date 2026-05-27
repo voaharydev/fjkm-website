@@ -7,8 +7,8 @@ import {
   ModalHeader,
   ModalTitle,
   ModalTrigger,
-} from "@/components/ui/responsive-modal";
-import { cn } from "@/lib/utils";
+} from "@fjkm-quebec/ui/responsive-modal";
+import { cn } from "@fjkm-quebec/ui/utils";
 import { useCalendar } from "@/components/calendar/calendar-context";
 import { formatTime } from "@/components/calendar/helpers";
 import type { IEvent } from "@/components/calendar/interfaces";

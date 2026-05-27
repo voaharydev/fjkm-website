@@ -1,4 +1,4 @@
-import { BodyCopy } from "@/components/page-primitives";
+import { BodyCopy } from "@fjkm-quebec/ui/page-primitives";
 import { fitandremanaWorshipTime, fitandremanaTableNote } from "@/content/recurring-page";
 import { formatHumanTime, formatSundayOrdinalLabel } from "@/lib/calendar/format-recurrence-label";
 import type { RecurringEventRule } from "@/lib/calendar/types";

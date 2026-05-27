@@ -1,5 +1,5 @@
-import { FadeReveal } from "@/components/fade-reveal";
-import { HomeSection, SectionKicker, SectionTitle } from "@/components/page-primitives";
+import { FadeReveal } from "@fjkm-quebec/ui/fade-reveal";
+import { HomeSection, SectionKicker, SectionTitle } from "@fjkm-quebec/ui/page-primitives";
 import { BranchCard, type BranchItem } from "./branch-card";
 
 type BranchSection = {

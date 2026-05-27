@@ -4,7 +4,7 @@ import { addMinutes, format, set } from "date-fns";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { Button } from "@fjkm-quebec/ui/button";
 import { DateTimePicker } from "@/components/ui/date-time-picker";
 import {
   Form,
@@ -13,8 +13,8 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+} from "@fjkm-quebec/ui/form";
+import { Input } from "@fjkm-quebec/ui/input";
 import {
   Modal,
   ModalClose,
@@ -24,15 +24,15 @@ import {
   ModalHeader,
   ModalTitle,
   ModalTrigger,
-} from "@/components/ui/responsive-modal";
+} from "@fjkm-quebec/ui/responsive-modal";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
+} from "@fjkm-quebec/ui/select";
+import { Textarea } from "@fjkm-quebec/ui/textarea";
 import { COLORS } from "@/components/calendar/constants";
 import { useCalendar } from "@/components/calendar/calendar-context";
 import { useDisclosure } from "@/components/calendar/hooks";

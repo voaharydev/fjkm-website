@@ -2,7 +2,7 @@ import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { BodyCopy, Eyebrow } from "@/components/page-primitives";
+import { BodyCopy, Eyebrow } from "@fjkm-quebec/ui/page-primitives";
 import type { CalendarEvent } from "@/lib/calendar/types";
 import { DayEventListItem } from "./day-event-list-item";
 

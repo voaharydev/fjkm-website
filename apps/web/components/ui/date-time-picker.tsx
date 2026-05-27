@@ -2,12 +2,12 @@
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import type { ControllerRenderProps, UseFormReturn } from "react-hook-form";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { FormControl, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { cn } from "@/lib/utils";
+import { Button } from "@fjkm-quebec/ui/button";
+import { Calendar } from "@fjkm-quebec/ui/calendar";
+import { FormControl, FormItem, FormLabel, FormMessage } from "@fjkm-quebec/ui/form";
+import { Popover, PopoverContent, PopoverTrigger } from "@fjkm-quebec/ui/popover";
+import { ScrollArea, ScrollBar } from "@fjkm-quebec/ui/scroll-area";
+import { cn } from "@fjkm-quebec/ui/utils";
 import { useCalendar } from "@/components/calendar/calendar-context";
 import type { TEventFormData } from "@/components/calendar/schemas";
 

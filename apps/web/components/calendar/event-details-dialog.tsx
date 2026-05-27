@@ -5,7 +5,7 @@ import { format, parseISO } from "date-fns";
 import { Calendar, Clock, Text, User } from "lucide-react";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { Button } from "@fjkm-quebec/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -13,8 +13,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { ScrollArea } from "@/components/ui/scroll-area";
+} from "@fjkm-quebec/ui/dialog";
+import { ScrollArea } from "@fjkm-quebec/ui/scroll-area";
 import { useCalendar } from "@/components/calendar/calendar-context";
 import { AddEditEventDialog } from "@/components/calendar/add-edit-event-dialog";
 import { formatTime } from "@/components/calendar/helpers";

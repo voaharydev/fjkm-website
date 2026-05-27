@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Resizable, type ResizeCallback } from "re-resizable";
 import type React from "react";
 import { useCallback, useMemo, useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@fjkm-quebec/ui/utils";
 import { useCalendar } from "@/components/calendar/calendar-context";
 
 import type { IEvent } from "@/components/calendar/interfaces";

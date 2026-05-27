@@ -1,5 +1,5 @@
 import { Clock, MapPin } from "lucide-react";
-import { Eyebrow, ItemTitle } from "@/components/page-primitives";
+import { Eyebrow, ItemTitle } from "@fjkm-quebec/ui/page-primitives";
 
 export type HomepageEvent = {
   title: string;

@@ -1,6 +1,6 @@
 import { format, isSameDay } from "date-fns";
 import { fr } from "date-fns/locale";
-import { Eyebrow } from "@/components/page-primitives";
+import { Eyebrow } from "@fjkm-quebec/ui/page-primitives";
 import { formatBranchName } from "@/lib/calendar/branch-names";
 import { parseLocalDateKey } from "@/lib/calendar/date-utils";
 import type { CalendarEvent } from "@/lib/calendar/types";

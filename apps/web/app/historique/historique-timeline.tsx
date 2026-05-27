@@ -1,4 +1,4 @@
-import { Eyebrow, SubsectionTitle } from "@/components/page-primitives";
+import { Eyebrow, SubsectionTitle } from "@fjkm-quebec/ui/page-primitives";
 import type { HistoriqueYear } from "../../content/historique";
 import { historiqueSectionId } from "../../content/historique";
 import { HistoriqueEventItem } from "./format-event";

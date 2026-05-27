@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { getYear, isSameDay, isSameMonth } from "date-fns";
 import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { cn } from "@fjkm-quebec/ui/utils";
 import { staggerContainer, transition } from "@/components/calendar/animations";
 import { useCalendar } from "@/components/calendar/calendar-context";
 import { EventListDialog } from "@/components/calendar/events-list-dialog";

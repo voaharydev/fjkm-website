@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Download, ExternalLink } from "lucide-react";
-import { BodyCopy, PageTitle } from "@/components/page-primitives";
+import { BodyCopy, PageTitle } from "@fjkm-quebec/ui/page-primitives";
 
 const focusClass =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]";

@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { formatDate } from "date-fns";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { Button } from "@fjkm-quebec/ui/button";
 import { buttonHover, transition } from "@/components/calendar/animations";
 import { useCalendar } from "@/components/calendar/calendar-context";
 

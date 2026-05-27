@@ -12,8 +12,8 @@
   },
   "aliases": {
     "components": "@/components",
-    "utils": "@/lib/utils",
-    "ui": "@/components/ui",
+    "utils": "@fjkm-quebec/ui/utils",
+    "ui": "@fjkm-quebec/ui",
     "lib": "@/lib",
     "hooks": "@/hooks"
   },

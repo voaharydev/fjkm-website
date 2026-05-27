@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FadeReveal } from "@/components/fade-reveal";
+import { FadeReveal } from "@fjkm-quebec/ui/fade-reveal";
 import {
   BodyCopy,
   HomeSection,
@@ -7,7 +7,7 @@ import {
   SectionHeading,
   SectionKicker,
   SectionTitle,
-} from "@/components/page-primitives";
+} from "@fjkm-quebec/ui/page-primitives";
 import { historiqueIntro, historiqueYears } from "../../content/historique";
 import { HistoriquePdfCallout } from "./historique-pdf-callout";
 import { HistoriqueTimeline } from "./historique-timeline";

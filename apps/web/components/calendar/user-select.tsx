@@ -1,13 +1,13 @@
 // @ts-nocheck
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { AvatarGroup } from "@/components/ui/avatar-group";
+import { Avatar, AvatarFallback, AvatarImage } from "@fjkm-quebec/ui/avatar";
+import { AvatarGroup } from "@fjkm-quebec/ui/avatar-group";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@fjkm-quebec/ui/select";
 import { useCalendar } from "@/components/calendar/calendar-context";
 
 export function UserSelect() {

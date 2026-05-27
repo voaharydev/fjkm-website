@@ -3,8 +3,8 @@ import { formatDate } from "date-fns";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useMemo } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@fjkm-quebec/ui/badge";
+import { Button } from "@fjkm-quebec/ui/button";
 import { buttonHover, transition } from "@/components/calendar/animations";
 import { useCalendar } from "@/components/calendar/calendar-context";
 

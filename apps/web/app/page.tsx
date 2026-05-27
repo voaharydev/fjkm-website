@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, FileText } from "lucide-react";
 import { AccueilPresentation } from "@/components/accueil-presentation";
-import { FadeReveal } from "@/components/fade-reveal";
+import { FadeReveal } from "@fjkm-quebec/ui/fade-reveal";
 import {
   BodyCopy,
   HomeSection,
@@ -11,7 +11,7 @@ import {
   SectionKicker,
   SectionTitle,
   SubsectionTitle,
-} from "@/components/page-primitives";
+} from "@fjkm-quebec/ui/page-primitives";
 import { HomepageEventRow, type HomepageEvent } from "./homepage-event-row";
 
 const worshipEvent: HomepageEvent = {

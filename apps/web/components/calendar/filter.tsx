@@ -5,9 +5,9 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Separator } from "@/components/ui/separator";
-import { Toggle } from "@/components/ui/toggle";
+} from "@fjkm-quebec/ui/dropdown-menu";
+import { Separator } from "@fjkm-quebec/ui/separator";
+import { Toggle } from "@fjkm-quebec/ui/toggle";
 import { useCalendar } from "@/components/calendar/calendar-context";
 import type { TEventColor } from "@/components/calendar/types";
 

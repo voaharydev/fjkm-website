@@ -6,7 +6,7 @@ import { isToday, startOfDay, isSunday, isSameMonth } from "date-fns";
 import { motion } from "framer-motion";
 import { useMemo, useCallback } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@fjkm-quebec/ui/utils";
 import { transition } from "@/components/calendar/animations";
 import { EventListDialog } from "@/components/calendar/events-list-dialog";
 import { DroppableArea } from "@/components/calendar/droppable-area";
@@ -15,7 +15,7 @@ import { useMediaQuery } from "@/components/calendar/hooks";
 import type { ICalendarCell, IEvent } from "@/components/calendar/interfaces";
 import { EventBullet } from "@/components/calendar/event-bullet";
 import { MonthEventBadge } from "@/components/calendar/month-event-badge";
-import { Button } from "@/components/ui/button";
+import { Button } from "@fjkm-quebec/ui/button";
 import { Plus } from "lucide-react";
 import { AddEditEventDialog } from "@/components/calendar/add-edit-event-dialog";
 

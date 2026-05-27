@@ -1,7 +1,7 @@
 // @ts-nocheck
 import React, { type ReactNode } from "react";
 import { useDragDrop } from "@/components/calendar/dnd-context";
-import { cn } from "@/lib/utils";
+import { cn } from "@fjkm-quebec/ui/utils";
 
 interface DroppableAreaProps {
   date: Date;

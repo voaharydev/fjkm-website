@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { FadeReveal } from "@/components/fade-reveal";
+import { FadeReveal } from "@fjkm-quebec/ui/fade-reveal";
 import {
   BodyCopy,
   HomeSection,
   SectionHeading,
   SectionKicker,
   SectionTitle,
-} from "@/components/page-primitives";
+} from "@fjkm-quebec/ui/page-primitives";
 import { recurringPageStates } from "@/content/recurring-page";
 import { groupRecurringRulesByCategory } from "@/lib/calendar/group-recurring-by-category";
 import type { RecurringEventRule } from "@/lib/calendar/types";

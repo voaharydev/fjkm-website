@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { FadeReveal } from "@/components/fade-reveal";
-import { BodyCopy, Eyebrow, HomeSection, PageShell, PageTitle } from "@/components/page-primitives";
+import { FadeReveal } from "@fjkm-quebec/ui/fade-reveal";
+import {
+  BodyCopy,
+  Eyebrow,
+  HomeSection,
+  PageShell,
+  PageTitle,
+} from "@fjkm-quebec/ui/page-primitives";
 import { recurringPageHero, recurringPageStates } from "@/content/recurring-page";
 import {
   fetchRecurringRules,

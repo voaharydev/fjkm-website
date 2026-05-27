@@ -4,7 +4,7 @@ import Link from "next/link";
 import { endOfDay, endOfWeek, isWithinInterval, startOfDay, startOfWeek } from "date-fns";
 import { ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
-import { FadeReveal } from "@/components/fade-reveal";
+import { FadeReveal } from "@fjkm-quebec/ui/fade-reveal";
 import {
   BodyCopy,
   Eyebrow,
@@ -14,7 +14,7 @@ import {
   SectionHeading,
   SectionKicker,
   SectionTitle,
-} from "@/components/page-primitives";
+} from "@fjkm-quebec/ui/page-primitives";
 import { parseLocalDateKey } from "@/lib/calendar/date-utils";
 import { expandRecurringRules } from "@/lib/calendar/expand-recurring";
 import { mergeCalendarEvents } from "@/lib/calendar/merge-events";

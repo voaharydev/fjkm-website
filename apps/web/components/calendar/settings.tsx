@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { DotIcon, MoonIcon, PaletteIcon, SettingsIcon, SunMediumIcon } from "lucide-react";
 import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
+import { Button } from "@fjkm-quebec/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,8 +13,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Switch } from "@/components/ui/switch";
+} from "@fjkm-quebec/ui/dropdown-menu";
+import { Switch } from "@fjkm-quebec/ui/switch";
 import { useCalendar } from "@/components/calendar/calendar-context";
 
 export function Settings() {

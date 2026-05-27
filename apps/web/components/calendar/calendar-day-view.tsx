@@ -2,8 +2,8 @@
 import { format, isWithinInterval, parseISO } from "date-fns";
 import { Calendar, Clock, User } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { DayPicker } from "@/components/ui/day-picker";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { DayPicker } from "@fjkm-quebec/ui/day-picker";
+import { ScrollArea } from "@fjkm-quebec/ui/scroll-area";
 import { useCalendar } from "@/components/calendar/calendar-context";
 
 import { AddEditEventDialog } from "@/components/calendar/add-edit-event-dialog";

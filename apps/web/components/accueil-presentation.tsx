@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, type LucideIcon } from "lucide-react";
-import { FadeReveal } from "@/components/fade-reveal";
-import { cn } from "@/lib/utils";
+import { FadeReveal } from "@fjkm-quebec/ui/fade-reveal";
+import { cn } from "@fjkm-quebec/ui/utils";
 
 const image = "/images/background.jpg";
 

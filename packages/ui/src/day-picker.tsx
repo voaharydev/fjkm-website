@@ -1,10 +1,10 @@
-// @ts-nocheck
+/* eslint-disable react/prop-types */
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DayPicker as ReactDayPicker, getDefaultClassNames } from "react-day-picker";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { buttonVariants } from "./button";
+import { cn } from "./utils";
 
 export type DayPickerProps = React.ComponentProps<typeof ReactDayPicker>;
 

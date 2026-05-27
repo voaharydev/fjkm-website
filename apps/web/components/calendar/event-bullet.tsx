@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { cva } from "class-variance-authority";
 import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { cn } from "@fjkm-quebec/ui/utils";
 import { transition } from "@/components/calendar/animations";
 import type { TEventColor } from "@/components/calendar/types";
 

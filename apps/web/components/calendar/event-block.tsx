@@ -3,7 +3,7 @@ import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import { differenceInMinutes, parseISO } from "date-fns";
 import type { HTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@fjkm-quebec/ui/utils";
 import { useCalendar } from "@/components/calendar/calendar-context";
 import { EventDetailsDialog } from "@/components/calendar/event-details-dialog";
 import { DraggableEvent } from "@/components/calendar/draggable-event";

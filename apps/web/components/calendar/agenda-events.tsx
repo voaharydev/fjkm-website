@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { format, parseISO } from "date-fns";
 import type { FC } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@fjkm-quebec/ui/avatar";
 import {
   Command,
   CommandEmpty,
@@ -9,8 +9,8 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command";
-import { cn } from "@/lib/utils";
+} from "@fjkm-quebec/ui/command";
+import { cn } from "@fjkm-quebec/ui/utils";
 import { useCalendar } from "@/components/calendar/calendar-context";
 import { EventDetailsDialog } from "@/components/calendar/event-details-dialog";
 import {

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@fjkm-quebec/ui/skeleton";
 
 export function MonthViewSkeleton() {
   return (

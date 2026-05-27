@@ -2,7 +2,7 @@
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import { endOfDay, isSameDay, parseISO, startOfDay } from "date-fns";
-import { cn } from "@/lib/utils";
+import { cn } from "@fjkm-quebec/ui/utils";
 import { useCalendar } from "@/components/calendar/calendar-context";
 import { EventDetailsDialog } from "@/components/calendar/event-details-dialog";
 import { DraggableEvent } from "@/components/calendar/draggable-event";
