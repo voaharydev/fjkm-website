@@ -2,6 +2,7 @@ import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { BodyCopy, Eyebrow } from "@/components/page-primitives";
 import type { CalendarEvent } from "@/lib/calendar/types";
 import { DayEventListItem } from "./day-event-list-item";
 
@@ -39,7 +40,7 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
       >
         <div className="flex items-start justify-between gap-4 border-b border-[var(--calendar-border)] bg-[var(--background)] px-5 py-4">
           <div>
-            <p className="page-eyebrow text-muted">Fandaharam-potoana</p>
+            <Eyebrow className="text-muted">Fandaharam-potoana</Eyebrow>
             <h2 id="day-events-title" className="mt-1 text-lg font-semibold capitalize">
               {format(date, "EEEE d MMMM yyyy", { locale: fr })}
             </h2>
@@ -71,9 +72,9 @@ export function DayEventsModal({ date, events, onClose }: DayEventsModalProps) {
           ) : (
             <div className="rounded-xl bg-[var(--background)] px-4 py-8 text-center">
               <p className="text-sm font-semibold text-foreground">Tsy misy fandaharam-potoana</p>
-              <p className="body-copy-sm mt-1 text-muted">
+              <BodyCopy size="sm" className="mt-1 text-muted">
                 Tsy misy voalahatra amin&apos;ity andro ity.
-              </p>
+              </BodyCopy>
             </div>
           )}
         </div>

@@ -1,6 +1,7 @@
 // @ts-nocheck
 import React, { type ReactNode } from "react";
 import { useDragDrop } from "@/components/calendar/dnd-context";
+import { cn } from "@/lib/utils";
 
 interface DroppableAreaProps {
   date: Date;
@@ -19,7 +20,10 @@ export function DroppableArea({ date, hour, minute, children, className }: Dropp
       role="gridcell"
       aria-label="Droppable area"
       tabIndex={-1}
-      className={`${className || ""} ${isDragging ? "drop-target" : ""}`}
+      className={cn(
+        className,
+        isDragging && "outline outline-1 -outline-offset-1 outline-primary/30"
+      )}
       onDragOver={(e) => {
         // Prevent default to allow drop
         e.preventDefault();

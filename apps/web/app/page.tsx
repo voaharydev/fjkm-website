@@ -3,6 +3,15 @@ import Link from "next/link";
 import { CalendarDays, FileText } from "lucide-react";
 import { AccueilPresentation } from "@/components/accueil-presentation";
 import { FadeReveal } from "@/components/fade-reveal";
+import {
+  BodyCopy,
+  HomeSection,
+  PageShell,
+  SectionHeading,
+  SectionKicker,
+  SectionTitle,
+  SubsectionTitle,
+} from "@/components/page-primitives";
 import { HomepageEventRow, type HomepageEvent } from "./homepage-event-row";
 
 const worshipEvent: HomepageEvent = {
@@ -34,24 +43,27 @@ const events: HomepageEvent[] = [
 
 export default function Home() {
   return (
-    <main className="homepage themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
+    <PageShell>
       <AccueilPresentation />
 
-      <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(100svh-var(--site-header-height))]">
+      <HomeSection
+        tone="tint"
+        className="flex items-center md:min-h-[calc(100svh-var(--site-header-height))]"
+      >
         <FadeReveal
           className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-4 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:gap-5 sm:py-16 md:py-20 lg:py-24"
           delay={120}
         >
-          <FadeReveal className="home-card bg-[var(--background)] p-5 sm:p-6 lg:p-8" delay={180}>
+          <FadeReveal className="bg-[var(--background)] p-5 sm:p-6 lg:p-8" delay={180}>
             <article>
-              <p className="page-eyebrow text-primary">Lohahevitra ny volana</p>
-              <h2 className="subsection-title mt-3 text-foreground">
+              <SectionKicker>Lohahevitra ny volana</SectionKicker>
+              <SubsectionTitle className="mt-2 text-foreground">
                 Miasa ao amin&apos;ny mino ny Fanahy Masina.
-              </h2>
-              <p className="body-copy mt-4 text-muted">
+              </SubsectionTitle>
+              <BodyCopy className="mt-4 text-muted">
                 Hafatra ho an&apos;ny volana Mey 2026: aoka hovelomina amin&apos;ny finoana sy asa
                 fanompoana ny fiainana tarihin&apos;ny Fanahy Masina.
-              </p>
+              </BodyCopy>
             </article>
           </FadeReveal>
 
@@ -59,9 +71,12 @@ export default function Home() {
             <HomepageEventRow event={worshipEvent} />
           </FadeReveal>
         </FadeReveal>
-      </section>
+      </HomeSection>
 
-      <section className="home-section flex items-center bg-[var(--background)] lg:min-h-[calc(100svh-var(--site-header-height))]">
+      <HomeSection
+        tone="soft"
+        className="flex items-center lg:min-h-[calc(100svh-var(--site-header-height))]"
+      >
         <FadeReveal
           className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:gap-10 sm:py-16 md:grid-cols-[minmax(220px,0.72fr)_minmax(0,1.28fr)] md:items-center md:py-18 lg:grid-cols-[0.78fr_1.22fr] lg:items-start lg:py-24"
           delay={320}
@@ -70,7 +85,7 @@ export default function Home() {
             className="w-full md:mx-0 md:max-w-none lg:sticky lg:top-[calc(var(--site-header-height)+32px)]"
             delay={380}
           >
-            <div className="home-portrait relative aspect-[4/5] w-full overflow-hidden bg-[var(--background)]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--background)]">
               <Image
                 src="/images/pasteur.png"
                 alt="Pasteur Rakotondrabe Andrianaharijaona Ndrianja"
@@ -88,14 +103,14 @@ export default function Home() {
           </FadeReveal>
 
           <FadeReveal className="flex max-w-[700px] flex-col gap-6 md:gap-8" delay={460}>
-            <div className="flex flex-col gap-4">
-              <p className="page-eyebrow text-primary">Hafatry ny mpitandrina</p>
-              <h2 className="section-title text-foreground">
+            <SectionHeading>
+              <SectionKicker>Hafatry ny mpitandrina</SectionKicker>
+              <SectionTitle className="text-foreground">
                 Fiangonana miorina amin&apos;ny Filazantsara, manompo eto Kebeka.
-              </h2>
-            </div>
+              </SectionTitle>
+            </SectionHeading>
 
-            <div className="body-copy space-y-4 text-foreground lg:space-y-5">
+            <div className="space-y-4 text-base leading-[1.75] text-foreground max-[700px]:text-[0.9375rem] max-[700px]:leading-[1.65] lg:space-y-5">
               <p>
                 &ldquo;Fiadanana anie ho anao, ary fiadanana ho amin&apos;ny ankohonanao, ary
                 fiadanana ho amin&apos;izay anananao rehetra&rdquo;. (I Sam 25.6 b)
@@ -109,25 +124,28 @@ export default function Home() {
                 diso. Mazotoa manaraka ny tranokalantsika Tompoko.
               </p>
             </div>
-            <p className="body-copy-lg font-semibold italic text-foreground">
+            <BodyCopy size="lg" className="font-semibold italic text-foreground">
               &ldquo;Miorena tsara, aza miova&rdquo; I Kor 15.58
-            </p>
+            </BodyCopy>
           </FadeReveal>
         </FadeReveal>
-      </section>
+      </HomeSection>
 
-      <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(100svh-var(--site-header-height))]">
+      <HomeSection
+        tone="tint"
+        className="flex items-center md:min-h-[calc(100svh-var(--site-header-height))]"
+      >
         <FadeReveal
           className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-8 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:gap-10 md:py-20 lg:py-24"
           delay={540}
         >
           <FadeReveal className="flex flex-col gap-5 sm:gap-6" delay={600}>
-            <div className="flex flex-col gap-4">
-              <p className="page-eyebrow text-primary">Fandaharam-potoana ho avy</p>
-              <h2 className="section-title text-foreground">
+            <SectionHeading>
+              <SectionKicker>Fandaharam-potoana ho avy</SectionKicker>
+              <SectionTitle className="text-foreground">
                 Araho ny fotoana sy ny fihaonana manaraka.
-              </h2>
-            </div>
+              </SectionTitle>
+            </SectionHeading>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/calendrier"
@@ -151,7 +169,7 @@ export default function Home() {
             ))}
           </div>
         </FadeReveal>
-      </section>
-    </main>
+      </HomeSection>
+    </PageShell>
   );
 }

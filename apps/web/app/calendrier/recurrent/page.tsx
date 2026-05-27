@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FadeReveal } from "@/components/fade-reveal";
+import { BodyCopy, Eyebrow, HomeSection, PageShell, PageTitle } from "@/components/page-primitives";
 import { recurringPageHero, recurringPageStates } from "@/content/recurring-page";
 import {
   fetchRecurringRules,
@@ -19,17 +20,22 @@ export default async function RecurringEventsPage() {
   const configured = isCalendarConfigured();
 
   return (
-    <main className="homepage themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
-      <section className="home-section flex items-center bg-[var(--background)] md:min-h-[calc(48svh-var(--site-header-height))]">
+    <PageShell>
+      <HomeSection
+        tone="soft"
+        className="flex items-center md:min-h-[calc(48svh-var(--site-header-height))]"
+      >
         <FadeReveal
           className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-6 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-16 md:py-20 lg:py-24"
           delay={0}
         >
           <header className="flex max-w-3xl flex-col gap-4">
             <RecurringPageBreadcrumb />
-            <p className="page-eyebrow text-primary">{recurringPageHero.eyebrow}</p>
-            <h1 className="page-title text-foreground">{recurringPageHero.title}</h1>
-            <p className="body-copy-lg text-muted">{recurringPageHero.intro}</p>
+            <Eyebrow className="text-primary">{recurringPageHero.eyebrow}</Eyebrow>
+            <PageTitle className="text-foreground">{recurringPageHero.title}</PageTitle>
+            <BodyCopy size="lg" className="text-muted">
+              {recurringPageHero.intro}
+            </BodyCopy>
           </header>
 
           {error ? (
@@ -47,9 +53,9 @@ export default async function RecurringEventsPage() {
             </div>
           ) : null}
         </FadeReveal>
-      </section>
+      </HomeSection>
 
       <RecurringRulesList rules={rules} />
-    </main>
+    </PageShell>
   );
 }

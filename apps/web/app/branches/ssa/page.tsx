@@ -3,6 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, Mail } from "lucide-react";
 import { FadeReveal } from "@/components/fade-reveal";
+import {
+  BodyCopy,
+  Eyebrow,
+  HomeSection,
+  PageShell,
+  PageTitle,
+  SectionHeading,
+  SectionKicker,
+  SubsectionTitle,
+} from "@/components/page-primitives";
 import { ssaPage } from "../../../content/sampana-sekoly-alahady";
 
 export const metadata: Metadata = {
@@ -13,25 +23,25 @@ export const metadata: Metadata = {
 
 export default function SekolyAlahadyPage() {
   return (
-    <main className="homepage branches-detail-page themed-page min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)]">
-      <section className="home-section border-b border-border bg-[var(--background)]">
+    <PageShell>
+      <HomeSection tone="soft" withDarkTexture={false} className="border-b border-border">
         <FadeReveal
           className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-8 py-10 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:py-16"
           delay={0}
         >
           <FadeReveal className="order-2 grid gap-6 lg:order-1" delay={80}>
             <div className="grid gap-4">
-              <p className="page-eyebrow text-muted">{ssaPage.code}</p>
-              <h1 className="page-title text-foreground">{ssaPage.title}</h1>
+              <Eyebrow className="text-muted">{ssaPage.code}</Eyebrow>
+              <PageTitle className="text-foreground">{ssaPage.title}</PageTitle>
             </div>
 
             <blockquote>
-              <p className="body-copy italic text-muted">
+              <BodyCopy className="italic text-muted">
                 &laquo; {ssaPage.verse.text.mg} &raquo;{" "}
                 <cite className="not-italic font-semibold text-foreground">
                   {ssaPage.verse.reference.mg}
                 </cite>
-              </p>
+              </BodyCopy>
             </blockquote>
 
             <div className="flex flex-wrap gap-3">
@@ -53,7 +63,7 @@ export default function SekolyAlahadyPage() {
           </FadeReveal>
 
           <FadeReveal
-            className="home-portrait order-1 relative aspect-square w-full overflow-hidden border border-border bg-[var(--background)] lg:order-2"
+            className="order-1 relative aspect-square w-full overflow-hidden border border-border bg-[var(--background)] [border-radius:24px] lg:order-2"
             delay={160}
           >
             <Image
@@ -66,42 +76,55 @@ export default function SekolyAlahadyPage() {
             />
           </FadeReveal>
         </FadeReveal>
-      </section>
+      </HomeSection>
 
-      <section className="home-section bg-[var(--background)]">
+      <HomeSection tone="soft" withDarkTexture={false}>
         <FadeReveal
-          className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
+          className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-6 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
           delay={240}
         >
-          <h2 className="subsection-title text-foreground">{ssaPage.about.title.mg}</h2>
-          <p className="body-copy text-foreground" lang="mg">
+          <SectionHeading>
+            <SectionKicker>{ssaPage.code}</SectionKicker>
+            <SubsectionTitle className="text-foreground">{ssaPage.about.title.mg}</SubsectionTitle>
+          </SectionHeading>
+          <BodyCopy className="text-foreground" lang="mg">
             {ssaPage.about.mg}
-          </p>
+          </BodyCopy>
         </FadeReveal>
-      </section>
+      </HomeSection>
 
-      <section className="home-section bg-[var(--background)]">
+      <HomeSection tone="soft" withDarkTexture={false}>
         <FadeReveal
-          className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-3 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
+          className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-6 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
           delay={320}
         >
-          <h2 className="subsection-title text-foreground">{ssaPage.mission.title.mg}</h2>
-          <p className="body-copy text-foreground" lang="mg">
+          <SectionHeading>
+            <SectionKicker>{ssaPage.code}</SectionKicker>
+            <SubsectionTitle className="text-foreground">
+              {ssaPage.mission.title.mg}
+            </SubsectionTitle>
+          </SectionHeading>
+          <BodyCopy className="text-foreground" lang="mg">
             {ssaPage.mission.mg}
-          </p>
+          </BodyCopy>
         </FadeReveal>
-      </section>
+      </HomeSection>
 
-      <section className="home-section bg-[var(--background)]">
+      <HomeSection tone="soft" withDarkTexture={false}>
         <FadeReveal
           className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
           delay={400}
         >
-          <h2 className="subsection-title text-foreground">{ssaPage.teaching.title.mg}</h2>
+          <SectionHeading>
+            <SectionKicker>{ssaPage.code}</SectionKicker>
+            <SubsectionTitle className="text-foreground">
+              {ssaPage.teaching.title.mg}
+            </SubsectionTitle>
+          </SectionHeading>
           <ol className="grid gap-3">
             {ssaPage.teaching.items.map((item, index) => (
               <li
-                className="body-copy grid grid-cols-[28px_minmax(0,1fr)] gap-3 text-foreground"
+                className="grid grid-cols-[28px_minmax(0,1fr)] gap-3 text-base leading-[1.75] text-foreground max-[700px]:text-[0.9375rem] max-[700px]:leading-[1.65]"
                 key={item.mg}
                 lang="mg"
               >
@@ -113,14 +136,19 @@ export default function SekolyAlahadyPage() {
             ))}
           </ol>
         </FadeReveal>
-      </section>
+      </HomeSection>
 
-      <section className="home-section bg-[var(--background)]">
+      <HomeSection tone="soft" withDarkTexture={false}>
         <FadeReveal
           className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
           delay={480}
         >
-          <h2 className="subsection-title text-foreground">{ssaPage.members.title.mg}</h2>
+          <SectionHeading>
+            <SectionKicker>{ssaPage.code}</SectionKicker>
+            <SubsectionTitle className="text-foreground">
+              {ssaPage.members.title.mg}
+            </SubsectionTitle>
+          </SectionHeading>
           <dl className="grid border-l border-t border-border sm:grid-cols-2">
             {ssaPage.members.stats.map((stat) => (
               <div
@@ -133,14 +161,19 @@ export default function SekolyAlahadyPage() {
             ))}
           </dl>
         </FadeReveal>
-      </section>
+      </HomeSection>
 
-      <section className="home-section bg-[var(--background)]">
+      <HomeSection tone="soft" withDarkTexture={false}>
         <FadeReveal
           className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
           delay={560}
         >
-          <h2 className="subsection-title text-foreground">{ssaPage.members.classesTitle.mg}</h2>
+          <SectionHeading>
+            <SectionKicker>{ssaPage.code}</SectionKicker>
+            <SubsectionTitle className="text-foreground">
+              {ssaPage.members.classesTitle.mg}
+            </SubsectionTitle>
+          </SectionHeading>
           <ul className="grid border-l border-t border-border sm:grid-cols-2">
             {ssaPage.members.classLevels.map((level) => (
               <li
@@ -153,14 +186,19 @@ export default function SekolyAlahadyPage() {
             ))}
           </ul>
         </FadeReveal>
-      </section>
+      </HomeSection>
 
-      <section className="home-section bg-[var(--background)]" id="contact">
+      <HomeSection tone="soft" withDarkTexture={false} id="contact">
         <FadeReveal
           className="mx-auto grid w-[min(1120px,calc(100%_-_48px))] gap-4 py-9 sm:w-[min(1120px,calc(100%_-_32px))] sm:py-11 lg:py-14"
           delay={640}
         >
-          <h2 className="subsection-title text-foreground">{ssaPage.contact.title.mg}</h2>
+          <SectionHeading>
+            <SectionKicker>{ssaPage.code}</SectionKicker>
+            <SubsectionTitle className="text-foreground">
+              {ssaPage.contact.title.mg}
+            </SubsectionTitle>
+          </SectionHeading>
           <a
             href={`mailto:${ssaPage.contact.email}`}
             className="inline-flex w-fit items-center gap-3 text-base font-bold text-foreground underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
@@ -168,11 +206,11 @@ export default function SekolyAlahadyPage() {
             <Mail className="size-4" aria-hidden="true" />
             {ssaPage.contact.email}
           </a>
-          <p className="body-copy text-muted" lang="mg">
+          <BodyCopy className="text-muted" lang="mg">
             {ssaPage.contact.interac.mg}
-          </p>
+          </BodyCopy>
         </FadeReveal>
-      </section>
-    </main>
+      </HomeSection>
+    </PageShell>
   );
 }

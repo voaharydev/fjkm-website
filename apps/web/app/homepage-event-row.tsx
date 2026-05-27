@@ -1,4 +1,5 @@
 import { Clock, MapPin } from "lucide-react";
+import { Eyebrow, ItemTitle } from "@/components/page-primitives";
 
 export type HomepageEvent = {
   title: string;
@@ -12,13 +13,13 @@ export type HomepageEvent = {
 
 export function HomepageEventRow({ event }: { event: HomepageEvent }) {
   return (
-    <article className="home-event-row grid gap-px bg-[color-mix(in_srgb,var(--border)_62%,transparent)]">
+    <article className="grid gap-px bg-[color-mix(in_srgb,var(--border)_62%,transparent)]">
       <div className="bg-[var(--background)] p-5 sm:p-6 lg:p-8">
         <div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
-              <p className="page-eyebrow text-primary">{event.date}</p>
-              <h3 className="item-title mt-2 text-foreground">{event.title}</h3>
+              <Eyebrow className="text-primary">{event.date}</Eyebrow>
+              <ItemTitle className="mt-2 text-foreground">{event.title}</ItemTitle>
             </div>
 
             {event.branch ? (

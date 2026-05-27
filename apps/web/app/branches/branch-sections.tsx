@@ -1,4 +1,5 @@
 import { FadeReveal } from "@/components/fade-reveal";
+import { HomeSection, SectionKicker, SectionTitle } from "@/components/page-primitives";
 import { BranchCard, type BranchItem } from "./branch-card";
 
 type BranchSection = {
@@ -124,8 +125,9 @@ export function BranchSections() {
   return (
     <>
       {branches.map((branch, sectionIndex) => (
-        <section
-          className="home-section flex items-center bg-[var(--background)]"
+        <HomeSection
+          tone={sectionIndex % 2 === 0 ? "tint" : "soft"}
+          className="flex items-center"
           id={branch.title === "Sampana" ? "sampana" : undefined}
           key={branch.title}
         >
@@ -134,10 +136,11 @@ export function BranchSections() {
             delay={120 + sectionIndex * 120}
           >
             <FadeReveal
-              className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+              className="flex flex-col gap-[clamp(0.625rem,1.5vw,1rem)] max-[700px]:gap-2.5"
               delay={180 + sectionIndex * 120}
             >
-              <h2 className="section-title break-words text-foreground">{branch.title}</h2>
+              <SectionKicker>Sampana, fikambanana, komity</SectionKicker>
+              <SectionTitle className="break-words text-foreground">{branch.title}</SectionTitle>
             </FadeReveal>
 
             <div className="grid border-l border-t border-border sm:grid-cols-2">
@@ -151,7 +154,7 @@ export function BranchSections() {
               ))}
             </div>
           </FadeReveal>
-        </section>
+        </HomeSection>
       ))}
     </>
   );
