@@ -1,5 +1,6 @@
 import { FadeReveal } from "@/components/fade-reveal";
-import { HomeSection, SectionKicker, SectionTitle } from "@/components/page-primitives";
+import { HomeSection, SectionTitle } from "@/components/page-primitives";
+import { cn } from "@/lib/utils";
 import { BranchCard, type BranchItem } from "./branch-card";
 
 type BranchSection = {
@@ -16,7 +17,7 @@ const branches: BranchSection[] = [
         name: "Sampana Sekoly Alahady",
         shortName: "SSA",
         href: "/branches/ssa",
-        image: "/images/ssa.jpg",
+        image: "/images/ssa.png",
         imageAlt: "Sampana Sekoly Alahady (SSA)",
       },
       {
@@ -144,13 +145,18 @@ export function BranchSections() {
               className="flex flex-col gap-[clamp(0.625rem,1.5vw,1rem)] max-[700px]:gap-2.5"
               delay={180 + sectionIndex * 120}
             >
-              <SectionKicker>Sampana, fikambanana, komity</SectionKicker>
               <SectionTitle className="break-words text-foreground">{branch.title}</SectionTitle>
             </FadeReveal>
 
-            <div className="grid border-l border-t border-border sm:grid-cols-2">
+            <div
+              className={cn(
+                "grid border-l border-border sm:grid-cols-2",
+                branch.items.length > 1 && "border-t"
+              )}
+            >
               {branch.items.map((item, itemIndex) => (
                 <FadeReveal
+                  className={branch.items.length === 1 ? "border-t border-border" : undefined}
                   delay={240 + sectionIndex * 120 + itemIndex * 45}
                   key={`${branch.title}-${item.code}`}
                 >

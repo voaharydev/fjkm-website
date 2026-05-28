@@ -253,6 +253,23 @@ h6 {
   transform: translateY(-1px);
 }
 
+.homepage-hero-primary-button {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.homepage-hero-secondary-button {
+  background-color: color-mix(in srgb, white 10%, transparent);
+  color: #ffffff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.homepage-hero-secondary-button:hover,
+.homepage-hero-secondary-button:focus-visible {
+  background-color: color-mix(in srgb, white 18%, transparent);
+}
+
 .animated-border-button[data-size^="icon"],
 .animated-icon-button {
   width: 50.5px;
@@ -290,6 +307,18 @@ h6 {
 .animated-icon-button:focus-visible::after {
   opacity: 0;
   background-size: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .homepage-hero-primary-button {
+    background-color: #111827;
+    color: #ffffff;
+  }
+}
+
+:root[data-theme="dark"] .homepage-hero-primary-button {
+  background-color: #111827;
+  color: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {

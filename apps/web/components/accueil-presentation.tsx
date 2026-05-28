@@ -19,9 +19,8 @@ function HeroCta({ href, label, icon: Icon, iconPosition = "start", variant }: H
       href={href}
       className={cn(
         "animated-border-button inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold max-[700px]:w-full",
-        variant === "primary" && "bg-white text-[#111827]",
-        variant === "secondary" &&
-          "bg-[color-mix(in_srgb,white_10%,transparent)] text-white backdrop-blur transition-colors hover:bg-[color-mix(in_srgb,white_18%,transparent)] focus-visible:bg-[color-mix(in_srgb,white_18%,transparent)]"
+        variant === "primary" && "homepage-hero-primary-button",
+        variant === "secondary" && "homepage-hero-secondary-button"
       )}
     >
       {iconPosition === "start" && <Icon className="size-4" aria-hidden="true" />}
@@ -50,7 +49,7 @@ export function AccueilPresentation() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-var(--site-header-height))] w-[calc(100%_-_32px)] min-w-0 flex-col justify-end py-12 sm:w-[min(1120px,calc(100%_-_32px))] max-[700px]:justify-center max-[700px]:py-6">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-var(--site-header-height))] w-[calc(100%_-_32px)] min-w-0 flex-col justify-center py-12 sm:w-[min(1120px,calc(100%_-_32px))] max-[700px]:py-6">
         <FadeReveal
           className="flex w-full max-w-[780px] min-w-0 flex-col gap-6 max-[700px]:gap-4"
           delay={0}
