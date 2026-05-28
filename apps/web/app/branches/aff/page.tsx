@@ -16,9 +16,9 @@ import {
 import { affPage } from "../../../content/sampana-aff";
 
 export const metadata: Metadata = {
-  title: "Sampanasa AFF | FJKM Quebec",
+  title: "Asa Fitoriana ny Filazantsara (AFF) | FJKM Quebec",
   description:
-    "Sampanasa AFF (Asa Fitoriana ny Filazantsara) ao amin'ny FJKM Quebec, niorina tamin'ny 2024.",
+    "Sampan'asa AFF — Asa Fitoriana ny Filazantsara ao amin'ny FJKM Quebec, niorina tamin'ny 2024.",
 };
 
 export default function AffPage() {
@@ -31,8 +31,11 @@ export default function AffPage() {
         >
           <FadeReveal className="order-2 grid gap-6 lg:order-1" delay={80}>
             <div className="grid gap-4">
-              <Eyebrow className="text-muted">{affPage.code}</Eyebrow>
+              <Eyebrow className="text-muted">{affPage.eyebrow}</Eyebrow>
               <PageTitle className="text-foreground">{affPage.title}</PageTitle>
+              <p className="text-sm font-extrabold uppercase tracking-[0.12em] text-muted">
+                {affPage.code}
+              </p>
             </div>
 
             <blockquote>
@@ -68,7 +71,7 @@ export default function AffPage() {
           >
             <Image
               src="/images/aff.png"
-              alt="Asa sy Fitoriana ny Filazantsara (AFF)"
+              alt="Sampan'asa AFF — Asa Fitoriana ny Filazantsara"
               fill
               sizes="(min-width: 1024px) 360px, calc(100vw - 48px)"
               className="object-contain p-7"

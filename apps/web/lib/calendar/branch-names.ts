@@ -4,7 +4,7 @@ const BRANCH_NAMES: Record<string, string> = {
   SAF: "Sampana Fifohazana",
   DORKASY: "Sampana Dorkasy",
   DOR: "Sampana Dorkasy",
-  AFF: "Asa sy Fitoriana ny Filazantsara",
+  AFF: "Sampan'asa AFF — Asa Fitoriana ny Filazantsara",
   HAZ: "Voamieran'ny Hazakazaka Masina",
   STK: "Sampana Tanora Kristiana",
   SLK: "Sampana Lehilahy Kristiana",
