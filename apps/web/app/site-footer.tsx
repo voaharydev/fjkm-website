@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -24,10 +25,14 @@ export function SiteFooter() {
       <div className="mx-auto w-[calc(100%_-_32px)] py-10 text-sm md:w-[min(1120px,calc(100%_-_48px))] lg:w-[min(1120px,calc(100%_-_32px))]">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1.35fr)_minmax(140px,auto)_minmax(180px,auto)] md:items-start">
           <div className="max-w-md">
-            <Link className="inline-flex items-center gap-2.5" href="/">
-              <span className="grid size-8 place-items-center bg-primary text-xs font-bold text-primary-foreground">
-                FJ
-              </span>
+            <Link className="inline-flex items-center gap-3" href="/">
+              <Image
+                src="/images/fjkm-icon.png"
+                alt="FJKM Quebec"
+                width={48}
+                height={48}
+                className="size-10 shrink-0 object-contain sm:size-12"
+              />
               <span className="text-lg font-bold leading-none text-foreground">FJKM Quebec</span>
             </Link>
             <p className="mt-4 leading-7 text-muted">

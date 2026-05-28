@@ -67,7 +67,7 @@ export default function SekolyAlahadyPage() {
             delay={160}
           >
             <Image
-              src="/images/ssa.jpg"
+              src="/images/ssa.png"
               alt="Sampana Sekoly Alahady"
               fill
               sizes="(min-width: 1024px) 360px, calc(100vw - 48px)"

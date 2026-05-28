@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -19,10 +20,15 @@ function isActivePath(pathname: string, href: string) {
 
 function BrandLink() {
   return (
-    <Link className="flex items-center gap-2.5 whitespace-nowrap" href="/">
-      <span className="grid size-8 place-items-center bg-primary text-xs font-bold text-primary-foreground">
-        FJ
-      </span>
+    <Link className="flex items-center gap-3 whitespace-nowrap" href="/">
+      <Image
+        src="/images/fjkm-icon.png"
+        alt="FJKM Quebec"
+        width={48}
+        height={48}
+        className="size-10 shrink-0 object-contain sm:size-12"
+        priority
+      />
       <span className="text-lg font-bold leading-none text-foreground sm:text-xl">FJKM Quebec</span>
     </Link>
   );
