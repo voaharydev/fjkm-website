@@ -18,6 +18,10 @@ const sansFont = localFont({
 export const metadata: Metadata = {
   title: "FJKM Quebec",
   description: "Site web de la FJKM Quebec",
+  icons: {
+    icon: [{ url: "/images/fjkm-icon.png", type: "image/png" }],
+    apple: [{ url: "/images/fjkm-icon.png", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({
