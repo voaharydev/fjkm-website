@@ -1,6 +1,8 @@
 export const affPage = {
+  eyebrow: "Sampan'asa",
   code: "AFF",
-  title: "Sampanasa AFF (Asa Fitoriana ny Filazantsara)",
+  title: "Asa Fitoriana ny Filazantsara",
+  fullName: "Sampan'asa AFF — Asa Fitoriana ny Filazantsara",
   subtitle: {
     mg: "FJKM Quebec",
   },
@@ -14,7 +16,7 @@ export const affPage = {
   },
   about: {
     title: { mg: "Momba ny AFF" },
-    mg: "Ny sampanasa AFF (Asa Fitoriana ny Filazantsara) dia nijoro teto anivon'ny FJKM Quebec ny taona 2024. Sampanasa natao hampiely ny Tenin'Andriamanitra sy hitory ny Vaovao Mahafaly izy ity.",
+    mg: "Ny sampan'asa AFF (Asa Fitoriana ny Filazantsara) dia nijoro teto anivon'ny FJKM Quebec ny taona 2024. Sampan'asa natao hampiely ny Tenin'Andriamanitra sy hitory ny Vaovao Mahafaly izy ity.",
   },
   program: {
     title: { mg: "Ny fandaram-potoana (Programme)" },

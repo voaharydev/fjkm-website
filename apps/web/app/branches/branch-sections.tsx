@@ -57,20 +57,25 @@ const branches: BranchSection[] = [
     ],
   },
   {
+    title: "Sampan'asa",
+    items: [
+      {
+        code: "AFF",
+        name: "Asa Fitoriana ny Filazantsara",
+        shortName: "AFF",
+        href: "/branches/aff",
+        image: "/images/aff.png",
+        imageAlt: "Sampan'asa AFF — Asa Fitoriana ny Filazantsara",
+      },
+    ],
+  },
+  {
     title: "Fikambanana",
     items: [
       {
         code: "FLD",
         name: "Fikambanan'ny Loholona sy Diakona",
         shortName: "FLD",
-      },
-      {
-        code: "AFF",
-        name: "Asa sy Fitoriana ny Filazantsara",
-        shortName: "AFF",
-        href: "/branches/aff",
-        image: "/images/aff.png",
-        imageAlt: "Asa sy Fitoriana ny Filazantsara (AFF)",
       },
       {
         code: "FIM",
