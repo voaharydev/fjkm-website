@@ -16,7 +16,7 @@ const branches: BranchSection[] = [
         name: "Sampana Sekoly Alahady",
         shortName: "SSA",
         href: "/branches/ssa",
-        image: "/images/ssa.jpg",
+        image: "/images/ssa.png",
         imageAlt: "Sampana Sekoly Alahady (SSA)",
       },
       {
