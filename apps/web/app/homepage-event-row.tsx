@@ -17,7 +17,7 @@ export function HomepageEventRow({ event }: { event: HomepageEvent }) {
   )}`;
 
   return (
-    <article className="overflow-hidden border border-[color-mix(in_srgb,var(--border)_84%,transparent)] bg-[var(--background)] shadow-sm">
+    <article className="subtle-shadow overflow-hidden border border-[color-mix(in_srgb,var(--border)_84%,transparent)] bg-[var(--background)]">
       <header className="flex flex-col gap-4 border-b border-dotted border-[color-mix(in_srgb,var(--border)_84%,transparent)] px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:px-7 sm:py-6 lg:px-8">
         <div className="min-w-0">
           <ItemTitle className="text-foreground">{event.title}</ItemTitle>

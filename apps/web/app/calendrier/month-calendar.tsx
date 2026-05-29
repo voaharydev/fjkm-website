@@ -32,7 +32,7 @@ export function MonthCalendar({ events, onMonthChange, visibleMonth }: MonthCale
     : [];
 
   return (
-    <section className="overflow-hidden rounded-xl border border-[var(--calendar-border)] bg-[var(--surface)]">
+    <section className="subtle-shadow overflow-hidden rounded-xl border border-[var(--calendar-border)] bg-[var(--surface)]">
       <div className="min-w-0 overflow-x-auto">
         <header className="flex items-center justify-between gap-4 border-b border-[var(--calendar-border)] bg-[var(--background)] px-4 py-3">
           <button

@@ -21,6 +21,42 @@
   --card-foreground: #111827;
   --section-tint: #f3f4f6;
   --section-soft: #ffffff;
+  --app-gradient:
+    radial-gradient(
+      circle at 12% 8%,
+      color-mix(in srgb, var(--primary) 8%, transparent),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 86% 18%,
+      color-mix(in srgb, #f59e0b 8%, transparent),
+      transparent 28rem
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--background) 96%, var(--primary)),
+      var(--background) 38rem
+    );
+  --section-soft-gradient:
+    radial-gradient(
+      circle at 92% 12%,
+      color-mix(in srgb, var(--primary) 5%, transparent),
+      transparent 24rem
+    ),
+    var(--section-soft);
+  --section-tint-gradient:
+    radial-gradient(
+      circle at 8% 18%,
+      color-mix(in srgb, var(--primary) 6%, transparent),
+      transparent 26rem
+    ),
+    linear-gradient(180deg, color-mix(in srgb, var(--section-tint) 96%, white), var(--section-tint));
+  --elevation-subtle:
+    0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent),
+    0 8px 20px -18px color-mix(in srgb, var(--foreground) 18%, transparent);
+  --elevation-soft:
+    0 1px 3px color-mix(in srgb, var(--foreground) 5%, transparent),
+    0 14px 32px -26px color-mix(in srgb, var(--foreground) 22%, transparent);
   --popover: #ffffff;
   --popover-foreground: #111827;
   --primary: #2563eb;
@@ -53,6 +89,42 @@
     --card-foreground: #f8fafc;
     --section-tint: color-mix(in srgb, white 4%, var(--background));
     --section-soft: color-mix(in srgb, white 2%, var(--background));
+    --app-gradient:
+      radial-gradient(
+        circle at 14% 8%,
+        color-mix(in srgb, var(--primary) 8%, transparent),
+        transparent 28rem
+      ),
+      radial-gradient(
+        circle at 86% 18%,
+        color-mix(in srgb, var(--foreground) 4%, transparent),
+        transparent 24rem
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--background) 94%, black),
+        var(--background) 34rem
+      );
+    --section-soft-gradient:
+      radial-gradient(
+        circle at 88% 16%,
+        color-mix(in srgb, var(--foreground) 3%, transparent),
+        transparent 22rem
+      ),
+      var(--section-soft);
+    --section-tint-gradient:
+      radial-gradient(
+        circle at 12% 14%,
+        color-mix(in srgb, var(--primary) 5%, transparent),
+        transparent 24rem
+      ),
+      var(--section-tint);
+    --elevation-subtle:
+      0 1px 2px color-mix(in srgb, black 14%, transparent),
+      0 10px 24px -22px color-mix(in srgb, black 58%, transparent);
+    --elevation-soft:
+      0 1px 3px color-mix(in srgb, black 18%, transparent),
+      0 16px 36px -30px color-mix(in srgb, black 64%, transparent);
     --popover: #2f2f37;
     --popover-foreground: #f8fafc;
     --primary: #6ea8ff;
@@ -79,6 +151,42 @@
   --card-foreground: #111827;
   --section-tint: #f3f4f6;
   --section-soft: #ffffff;
+  --app-gradient:
+    radial-gradient(
+      circle at 12% 8%,
+      color-mix(in srgb, var(--primary) 8%, transparent),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 86% 18%,
+      color-mix(in srgb, #f59e0b 8%, transparent),
+      transparent 28rem
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--background) 96%, var(--primary)),
+      var(--background) 38rem
+    );
+  --section-soft-gradient:
+    radial-gradient(
+      circle at 92% 12%,
+      color-mix(in srgb, var(--primary) 5%, transparent),
+      transparent 24rem
+    ),
+    var(--section-soft);
+  --section-tint-gradient:
+    radial-gradient(
+      circle at 8% 18%,
+      color-mix(in srgb, var(--primary) 6%, transparent),
+      transparent 26rem
+    ),
+    linear-gradient(180deg, color-mix(in srgb, var(--section-tint) 96%, white), var(--section-tint));
+  --elevation-subtle:
+    0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent),
+    0 8px 20px -18px color-mix(in srgb, var(--foreground) 18%, transparent);
+  --elevation-soft:
+    0 1px 3px color-mix(in srgb, var(--foreground) 5%, transparent),
+    0 14px 32px -26px color-mix(in srgb, var(--foreground) 22%, transparent);
   --popover: #ffffff;
   --popover-foreground: #111827;
   --primary: #2563eb;
@@ -104,6 +212,42 @@
   --card-foreground: #f8fafc;
   --section-tint: color-mix(in srgb, white 4%, var(--background));
   --section-soft: color-mix(in srgb, white 2%, var(--background));
+  --app-gradient:
+    radial-gradient(
+      circle at 14% 8%,
+      color-mix(in srgb, var(--primary) 8%, transparent),
+      transparent 28rem
+    ),
+    radial-gradient(
+      circle at 86% 18%,
+      color-mix(in srgb, var(--foreground) 4%, transparent),
+      transparent 24rem
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--background) 94%, black),
+      var(--background) 34rem
+    );
+  --section-soft-gradient:
+    radial-gradient(
+      circle at 88% 16%,
+      color-mix(in srgb, var(--foreground) 3%, transparent),
+      transparent 22rem
+    ),
+    var(--section-soft);
+  --section-tint-gradient:
+    radial-gradient(
+      circle at 12% 14%,
+      color-mix(in srgb, var(--primary) 5%, transparent),
+      transparent 24rem
+    ),
+    var(--section-tint);
+  --elevation-subtle:
+    0 1px 2px color-mix(in srgb, black 14%, transparent),
+    0 10px 24px -22px color-mix(in srgb, black 58%, transparent);
+  --elevation-soft:
+    0 1px 3px color-mix(in srgb, black 18%, transparent),
+    0 16px 36px -30px color-mix(in srgb, black 64%, transparent);
   --popover: #2f2f37;
   --popover-foreground: #f8fafc;
   --primary: #6ea8ff;
@@ -153,7 +297,33 @@ body {
 }
 
 body {
+  min-height: 100svh;
+  background: var(--app-gradient);
   font-family: var(--font-body-family);
+}
+
+.app-gradient-bg {
+  background: var(--app-gradient);
+}
+
+.section-background-bg {
+  background: var(--app-gradient);
+}
+
+.section-soft-bg {
+  background: var(--section-soft-gradient);
+}
+
+.section-tint-bg {
+  background: var(--section-tint-gradient);
+}
+
+.subtle-shadow {
+  box-shadow: var(--elevation-subtle);
+}
+
+.soft-shadow {
+  box-shadow: var(--elevation-soft);
 }
 
 h1,
@@ -251,6 +421,15 @@ h6 {
 .animated-border-button:hover,
 .animated-border-button:focus-visible {
   transform: translateY(-1px);
+}
+
+.animated-border-button:not(.animated-icon-button):not([data-size^="icon"]) {
+  box-shadow: var(--elevation-subtle);
+}
+
+.animated-border-button:not(.animated-icon-button):not([data-size^="icon"]):hover,
+.animated-border-button:not(.animated-icon-button):not([data-size^="icon"]):focus-visible {
+  box-shadow: var(--elevation-soft);
 }
 
 .homepage-hero-primary-button {

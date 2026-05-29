@@ -105,7 +105,7 @@ export function SiteHeader() {
   }, [pathname]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-20 border-b border-[color-mix(in_srgb,var(--border)_54%,transparent)] bg-[color-mix(in_srgb,var(--background)_88%,var(--surface))]/90 backdrop-blur-2xl supports-[backdrop-filter]:bg-[color-mix(in_srgb,var(--background)_82%,var(--surface))]/82">
+    <header className="subtle-shadow fixed inset-x-0 top-0 z-20 border-b border-[color-mix(in_srgb,var(--border)_54%,transparent)] bg-[color-mix(in_srgb,var(--background)_88%,var(--surface))]/90 backdrop-blur-2xl supports-[backdrop-filter]:bg-[color-mix(in_srgb,var(--background)_82%,var(--surface))]/82">
       <div className="mx-auto flex min-h-16 w-[calc(100%_-_32px)] min-w-0 items-center justify-between gap-4 md:min-h-20 md:w-[min(1120px,calc(100%_-_48px))] md:gap-6 lg:w-[min(1120px,calc(100%_-_32px))]">
         <BrandLink />
 

@@ -47,14 +47,14 @@ export default function SekolyAlahadyPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="#contact"
-                className="inline-flex h-12 items-center gap-3 bg-[var(--foreground)] px-5 text-xs font-bold uppercase tracking-[0.16em] text-[var(--background)] transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_86%,var(--background))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
+                className="subtle-shadow inline-flex h-12 items-center gap-3 bg-[var(--foreground)] px-5 text-xs font-bold uppercase tracking-[0.16em] text-[var(--background)] transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_86%,var(--background))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
               >
                 <Mail className="size-4" aria-hidden="true" />
                 Fifandraisana
               </Link>
               <Link
                 href="/calendrier"
-                className="inline-flex h-12 items-center gap-3 bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-5 text-xs font-bold uppercase tracking-[0.16em] text-foreground transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_12%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
+                className="subtle-shadow inline-flex h-12 items-center gap-3 bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-5 text-xs font-bold uppercase tracking-[0.16em] text-foreground transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_12%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
               >
                 <CalendarDays className="size-4" aria-hidden="true" />
                 Alimanaka
@@ -63,7 +63,7 @@ export default function SekolyAlahadyPage() {
           </FadeReveal>
 
           <FadeReveal
-            className="order-1 relative aspect-square w-full overflow-hidden border border-border bg-[var(--background)] [border-radius:24px] lg:order-2"
+            className="soft-shadow order-1 relative aspect-square w-full overflow-hidden border border-border bg-[var(--background)] [border-radius:24px] lg:order-2"
             delay={160}
           >
             <Image
@@ -149,7 +149,7 @@ export default function SekolyAlahadyPage() {
               {ssaPage.members.title.mg}
             </SubsectionTitle>
           </SectionHeading>
-          <dl className="grid border-l border-t border-border sm:grid-cols-2">
+          <dl className="subtle-shadow grid border-l border-t border-border bg-[var(--background)] sm:grid-cols-2">
             {ssaPage.members.stats.map((stat) => (
               <div
                 className="flex items-baseline justify-between gap-4 border-b border-r border-border p-4"
@@ -174,7 +174,7 @@ export default function SekolyAlahadyPage() {
               {ssaPage.members.classesTitle.mg}
             </SubsectionTitle>
           </SectionHeading>
-          <ul className="grid border-l border-t border-border sm:grid-cols-2">
+          <ul className="subtle-shadow grid border-l border-t border-border bg-[var(--background)] sm:grid-cols-2">
             {ssaPage.members.classLevels.map((level) => (
               <li
                 className="grid grid-cols-[44px_minmax(0,1fr)] items-baseline gap-3 border-b border-r border-border p-4"

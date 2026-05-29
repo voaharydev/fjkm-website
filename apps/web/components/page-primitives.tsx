@@ -5,7 +5,7 @@ export function PageShell({ className, ...props }: ComponentPropsWithoutRef<"mai
   return (
     <main
       className={cn(
-        "min-h-[calc(100svh-var(--site-header-height))] bg-[var(--background)] text-foreground dark:bg-[radial-gradient(circle_at_14%_8%,color-mix(in_srgb,var(--primary)_8%,transparent),transparent_28rem)] [@media(prefers-color-scheme:dark)]:bg-[radial-gradient(circle_at_14%_8%,color-mix(in_srgb,var(--primary)_8%,transparent),transparent_28rem)]",
+        "app-gradient-bg min-h-[calc(100svh-var(--site-header-height))] text-foreground",
         className
       )}
       {...props}
@@ -25,9 +25,9 @@ export function HomeSection({
   ...props
 }: HomeSectionProps) {
   const toneClass = {
-    background: "bg-[var(--background)]",
-    soft: "bg-[var(--section-soft)]",
-    tint: "bg-[var(--section-tint)]",
+    background: "section-background-bg",
+    soft: "section-soft-bg",
+    tint: "section-tint-bg",
   }[tone];
 
   return (

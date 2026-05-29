@@ -12,7 +12,7 @@ export type BranchItem = {
 };
 
 const cardClassName =
-  "group relative grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 border-b border-r border-border bg-[var(--background)] px-4 py-5 sm:grid-cols-[88px_minmax(0,1fr)_auto] sm:gap-5 sm:px-6 sm:py-6 lg:grid-cols-[96px_minmax(0,1fr)_auto] lg:px-7 lg:py-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]";
+  "subtle-shadow group relative grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 border-b border-r border-border bg-[var(--background)] px-4 py-5 sm:grid-cols-[88px_minmax(0,1fr)_auto] sm:gap-5 sm:px-6 sm:py-6 lg:grid-cols-[96px_minmax(0,1fr)_auto] lg:px-7 lg:py-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]";
 
 export function BranchCard({ code, name, shortName, href, image, imageAlt }: BranchItem) {
   const content = (

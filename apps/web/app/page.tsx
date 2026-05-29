@@ -54,7 +54,10 @@ export default function Home() {
           className="mx-auto flex w-[min(1120px,calc(100%_-_48px))] flex-col gap-4 py-14 sm:w-[min(1120px,calc(100%_-_32px))] sm:gap-5 sm:py-16 md:py-20 lg:py-24"
           delay={120}
         >
-          <FadeReveal className="bg-[var(--background)] p-5 sm:p-6 lg:p-8" delay={180}>
+          <FadeReveal
+            className="subtle-shadow bg-[var(--background)] p-5 sm:p-6 lg:p-8"
+            delay={180}
+          >
             <article>
               <SectionKicker>Lohahevitra ny volana</SectionKicker>
               <SubsectionTitle className="mt-2 text-foreground">
@@ -85,7 +88,7 @@ export default function Home() {
             className="w-full md:mx-0 md:max-w-none lg:sticky lg:top-[calc(var(--site-header-height)+32px)]"
             delay={380}
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--background)]">
+            <div className="soft-shadow relative aspect-[4/5] w-full overflow-hidden bg-[var(--background)]">
               <Image
                 src="/images/pasteur.png"
                 alt="Pasteur Rakotondrabe Andrianaharijaona Ndrianja"
