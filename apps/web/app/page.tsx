@@ -161,9 +161,13 @@ export default function Home() {
             </div>
           </FadeReveal>
 
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-4">
             {events.map((event, index) => (
-              <FadeReveal delay={680 + index * 80} key={event.title}>
+              <FadeReveal
+                className={index > 0 ? "-mt-px" : ""}
+                delay={680 + index * 80}
+                key={event.title}
+              >
                 <HomepageEventRow event={event} />
               </FadeReveal>
             ))}
